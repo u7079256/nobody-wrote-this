@@ -1,0 +1,29 @@
+@import "../lib/street.css";
+/* a lit window high up in a dark wall, somebody behind the blind, a price under it */
+.sl-win{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;width:min(100%,360px);margin:0 auto;padding:30px 26px 22px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(0,0,0,.34) 0 2px,transparent 2px 58px),linear-gradient(#15141d,#0b0a10);font-family:var(--play-shout);-webkit-tap-highlight-color:transparent;position:relative}
+.sl-win *{box-sizing:border-box}.sl-win:focus-visible{outline:3px solid var(--play-gold);outline-offset:3px}
+.sl-glass{position:relative;display:grid;align-content:center;justify-items:center;width:100%;aspect-ratio:4/3;overflow:hidden;color:#14121b;background:repeating-linear-gradient(0deg,rgba(120,84,20,.22) 0 2px,transparent 2px 13px),radial-gradient(90% 90% at 50% 34%,#FFF0BE,#FFCB57 52%,#D98A22);border:7px solid #2b2935;border-bottom-width:13px;box-shadow:0 0 0 1px #000,0 0 54px rgba(255,190,80,.34),0 0 140px rgba(255,180,70,.16);transition:box-shadow .3s}
+.sl-glass::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 48.600%,#2b2935 48.600% 51.400%,transparent 51.400%)}
+.sl-who{position:absolute;bottom:-6%;left:57%;width:38%;height:74%;background:radial-gradient(circle at 50% 22%,rgba(70,40,8,.5) 0 19%,transparent 20%),radial-gradient(ellipse 44% 62% at 50% 100%,rgba(70,40,8,.5) 98%,transparent);animation:sl-walk 11s ease-in-out infinite alternate}@keyframes sl-walk{0%,30%{transform:none}60%,100%{transform:translateX(-128%)}}
+.sl-sign{position:relative;z-index:1;font:800 clamp(44px,13vw,64px)/.9 var(--play-shout);letter-spacing:.005em;background:#07060A;color:#FFE7A6;padding:.05em .18em .09em;transform:rotate(-2.5deg)}.sl-win:lang(zh-CN) .sl-sign{letter-spacing:.16em;padding-left:.32em}
+.sl-n{position:relative;z-index:1;margin-top:7px;font:800 27px/1 var(--play-shout);background:#FFF7DE;color:#14121b;padding:.14em .4em .2em;transform:rotate(1.2deg)}
+.sl-text{margin-top:15px;font:600 18px/1.28 var(--play-shout);letter-spacing:.01em;color:#E4DDCD;text-align:center;text-wrap:balance}
+.sl-tag{margin-top:14px;display:block;background:#AFC6FF;color:#0a1230;font:800 23px/1.12 var(--play-shout);letter-spacing:.01em;padding:.5em .8em .58em;border-radius:.44em;text-align:center;text-wrap:balance;transition:background .2s}
+@media (hover:hover){.sl-win:hover .sl-glass{box-shadow:0 0 0 1px #000,0 0 70px rgba(255,190,80,.6),0 0 180px rgba(255,180,70,.3)}.sl-win:hover .sl-tag{background:#fff}}
+/* bought */
+.sl-front{position:fixed;inset:0;z-index:2147483000;overflow:hidden;touch-action:none;color:#fff;font-family:var(--play-shout);opacity:0;transition:opacity .5s}.sl-front *{box-sizing:border-box}.sl-front.there{opacity:1}
+.sl-front.ends{transition:opacity .4s}
+/* nothing of the page shines through; it lies under the lamps, so that they alone are left */
+.sl-dark{position:fixed;inset:0;z-index:2147481999;pointer-events:none;background:radial-gradient(130% 62% at 50% 45%,rgba(4,7,26,.988) 30%,rgba(5,9,34,.972) 78%);opacity:0;transition:opacity 1s}.sl-dark.there{opacity:1;transition-duration:.5s}
+.sl-rain{position:absolute;inset:0;width:100%;height:100%}.sl-front.ends .sl-rain{opacity:0;transition:opacity 1.3s .5s}
+.sl-line{position:absolute;left:0;right:0;top:50%;transform:translateY(-54%);margin:0 auto;padding:0 clamp(22px,7vw,90px);max-width:1060px;opacity:0;transition:opacity 1.6s}.sl-line.there{opacity:1}.sl-front.falls .sl-line{transition-duration:.35s}
+.sl-line blockquote{margin:0;font:600 clamp(31px,8.400vw,66px)/1.1 var(--play-shout);letter-spacing:-.002em;text-wrap:balance;text-shadow:0 2px 26px rgba(4,8,30,.85)}.sl-front:lang(zh-CN) blockquote{font-size:clamp(28px,7.400vw,56px);line-height:1.3}
+.sl-orig{margin:14px 0 0;max-width:44ch;font:400 clamp(16px,4.300vw,23px)/1.42 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#C6D3FF}
+.sl-line figcaption{margin-top:20px;font:600 19px/1.3 var(--play-shout);letter-spacing:.01em;color:#B9C8FF}.sl-line b{color:#fff;font-weight:600}
+.sl-count{position:absolute;left:clamp(20px,5vw,60px);bottom:max(18px,env(safe-area-inset-bottom));font:800 clamp(96px,28vw,220px)/.8 var(--play-shout);letter-spacing:.01em;color:transparent;-webkit-text-stroke:clamp(1.600px,.42vw,3px) #DCE5FF;paint-order:stroke;opacity:.95}
+.sl-post{position:absolute;left:clamp(20px,5vw,60px);right:clamp(20px,5vw,60px);top:max(22px,env(safe-area-inset-top));margin:0;max-width:none;font:600 clamp(19px,5.200vw,28px)/1.2 var(--play-shout);color:#EAF0FF;opacity:0;transition:opacity .5s}.sl-post.there{opacity:1}.sl-post b{display:block;font:600 17px/1.3 var(--play-shout);letter-spacing:.01em;color:#9DB3FF}
+.falls .sl-post{top:auto;bottom:max(34px,env(safe-area-inset-bottom));background:#0a1230;right:auto;max-width:calc(100vw - 40px);padding:12px 18px 14px}.falls .sl-count{opacity:0;transition:opacity .3s}.falls .sl-stop{display:none}
+.sl-stop{text-align:center;position:absolute;right:clamp(14px,4vw,56px);bottom:max(22px,env(safe-area-inset-bottom));appearance:none;border:1px solid rgba(190,206,255,.6);border-radius:.44em;background:rgba(8,14,44,.6);color:#DCE5FF;font:600 17px/1 var(--play-shout);letter-spacing:.05em;padding:12px 18px;min-height:44px;cursor:pointer}.sl-stop:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sl-deep{position:absolute;right:clamp(14px,4vw,56px);bottom:88px;margin:0;width:min(58vw,360px);font:400 14px/1.45 system-ui,-apple-system,"PingFang SC",sans-serif;color:#B9C8FF;text-align:right}
+.play-calm .sl-who{animation:none}
+@media (max-height:480px){.sl-line{transform:translateY(-62%)}.sl-line blockquote{font-size:27px}.sl-count{font-size:76px}}

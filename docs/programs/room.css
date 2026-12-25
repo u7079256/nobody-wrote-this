@@ -1,0 +1,170 @@
+@font-face{font-family:StreetHan;font-weight:800;font-display:swap;src:url(RoomHan.woff2) format("woff2");unicode-range:U+B7,U+2014,U+2026,U+3001,U+3002,U+300A,U+300B,U+300C,U+300D,U+4E00,U+4E09,U+4E0A,U+4E0B,U+4E0D,U+4E1C,U+4E24,U+4E2A,U+4E2D,U+4E32,U+4E3A,U+4E3B,U+4E45,U+4E48,U+4E4B,U+4E5D,U+4E5F,U+4E86,U+4E8B,U+4E8C,U+4E94,U+4E9B,U+4EA4,U+4EAE,U+4EBA,U+4EC0,U+4ECE,U+4ED6,U+4EE5,U+4EEC,U+4EF6,U+4F0E,U+4F1A,U+4F24,U+4F4D,U+4F4E,U+4F4F,U+4F53,U+4F60,U+4F63,U+4F8B,U+5019,U+503C,U+505A,U+505C,U+513F,U+5148,U+5149,U+514B,U+5168,U+516C,U+516D,U+5171,U+5173,U+5175,U+5176,U+5185,U+518D,U+5199,U+51C6,U+51E0,U+51FA,U+5206,U+5219,U+521A,U+521B,U+522B,U+5230,U+5236,U+523B,U+524D,U+52A0,U+52A1,U+52A8,U+5305,U+533A,U+5341,U+534A,U+5361,U+539F,U+53A2,U+53A8,U+53BB,U+53C8,U+53CA,U+53D1,U+53D8,U+53E3,U+53E5,U+53E6,U+53EA,U+53EB,U+53F0,U+53F8,U+540C,U+540D,U+540E,U+5417,U+542C,U+544A,U+5458,U+548C,U+54EA,U+558A,U+56DB,U+56DE,U+56F4,U+5728,U+5730,U+573A,U+573E,U+575B,U+5783,U+58EB,U+58F0,U+5916,U+591A,U+591C,U+5927,U+5929,U+5934,U+5939,U+5957,U+5973,U+5979,U+597D,U+59CB,U+5B50,U+5B57,U+5B83,U+5B8C,U+5B9A,U+5B9E,U+5BC4,U+5BF9,U+5C0F,U+5C31,U+5C3E,U+5C40,U+5C4F,U+5C81,U+5DEE,U+5DF1,U+5DF2,U+5E26,U+5E55,U+5E72,U+5E74,U+5E7F,U+5E8F,U+5E95,U+5F00,U+5F0F,U+5F20,U+5F39,U+5F52,U+5F53,U+5F55,U+5F80,U+5F85,U+5F97,U+5FC3,U+5FEB,U+5FF5,U+600E,U+601D,U+603B,U+60F3,U+610F,U+6211,U+623F,U+6240,U+624B,U+624D,U+6253,U+628A,U+62A4,U+62A5,U+62F3,U+62FF,U+6307,U+6309,U+6311,U+6328,U+6362,U+6389,U+6392,U+63A5,U+63A7,U+63D0,U+63E1,U+642D,U+644A,U+649E,U+6536,U+653E,U+6563,U+6570,U+6574,U+6587,U+6599,U+65AD,U+65B0,U+65B9,U+65C1,U+65E7,U+65F6,U+662F,U+665A,U+6700,U+6709,U+670D,U+671D,U+672C,U+673A,U+6761,U+6765,U+677E,U+67AA,U+67B6,U+67F1,U+6807,U+680F,U+6837,U+6839,U+683C,U+6876,U+68D5,U+6B21,U+6B4C,U+6B62,U+6B64,U+6BB5,U+6BCF,U+6BD4,U+6C34,U+6CA1,U+6CE5,U+6D3B,U+6F02,U+706D,U+706F,U+7070,U+70B9,U+7167,U+7231,U+7247,U+724C,U+7275,U+73B0,U+73ED,U+751F,U+7528,U+7535,U+7559,U+767D,U+7684,U+76AE,U+76D2,U+76F4,U+76FE,U+770B,U+771F,U+773C,U+7740,U+775B,U+7784,U+7792,U+77E5,U+78B0,U+79BB,U+79D2,U+79DF,U+7A0B,U+7A7F,U+7AD9,U+7B14,U+7B2C,U+7B49,U+7B54,U+7B97,U+7C73,U+7CFB,U+7D27,U+7EA2,U+7EAF,U+7EBF,U+7EC4,U+7ECF,U+7ED3,U+7ED9,U+7EFF,U+7F6E,U+80CC,U+80FD,U+8111,U+811A,U+8138,U+8155,U+81C2,U+81EA,U+821E,U+8272,U+82B1,U+82F1,U+84DD,U+884C,U+8857,U+8863,U+8868,U+88AB,U+88C5,U+897F,U+8981,U+89C1,U+89C4,U+89D2,U+8BA9,U+8BB0,U+8BB8,U+8BC9,U+8BCD,U+8BDD,U+8BE6,U+8BF4,U+8BFB,U+8C01,U+8D27,U+8D34,U+8D70,U+8D76,U+8D77,U+8DD1,U+8DDF,U+8DEF,U+8DF3,U+8E22,U+8EAB,U+8F66,U+8F7F,U+8F86,U+8FB9,U+8FC7,U+8FD1,U+8FD8,U+8FD9,U+8FDB,U+9001,U+901A,U+904D,U+9053,U+90A3,U+90E8,U+90FD,U+914D,U+9192,U+91CC,U+91D1,U+94A2,U+94F6,U+957F,U+95E8,U+95EE,U+95F4,U+96C7,U+96F6,U+9759,U+9762,U+97F3,U+9875,U+9876,U+98DE,U+996E,U+9986,U+9A6C,U+9EC4,U+9ED1,U+FF01,U+FF08,U+FF09,U+FF0C,U+FF1A,U+FF1B,U+FF1F}
+/* the two rooms to read: evidence/ and programs/. The page is the road seen from above: the time stands painted on it, a dashed line runs down it,
+   left of the line what came out of the six heads, right of it what the street did. */
+.room .n{--c:var(--noor)}.room .s{--c:var(--sunday)}.room .t{--c:var(--teague)}.room .v{--c:var(--v)}.room .g{--c:var(--shift)}.room .i{--c:var(--it)}.room .o{--c:#8FA6FF}
+.room #top::before,.room #top::after{content:none}
+.room #top{min-height:0;display:block;padding-bottom:clamp(34px,5vw,70px)}
+.room #top h1{padding:0;font:800 clamp(64px,17vw,250px)/.84 var(--shout);letter-spacing:-.012em;text-transform:uppercase;text-wrap:balance}
+html[lang^=zh] .room #top h1{font-size:clamp(58px,14.6vw,200px);line-height:1.02}
+.room.programs #top h1{font-size:clamp(64px,12.8vw,186px)}html[lang^=zh] .room.programs #top h1{font-size:clamp(58px,11vw,160px)}
+.room #top h1 .en,.room #top h1 .zh{margin:0;white-space:normal;font-size:inherit}
+.room .lead{margin-top:22px}.room .lead+.lead{margin-top:12px}.room .lead.small,.room .sum.small{font-size:16px;color:var(--gold);font-family:var(--code)}
+.room .do{display:flex;flex-wrap:wrap;gap:10px 14px;margin:18px -12px 0}.room .do .ring{font-size:clamp(21px,1.9vw,29px)}
+.room .last{padding-bottom:40px}
+.room a{text-underline-offset:.2em}
+.room .take{margin-top:16px;font-size:16px}.room .take a{color:var(--gold)}.room .take small{opacity:.7}
+
+/* who speaks when, a whole night in one strip */
+.strip{width:100%;height:100%;overflow:visible}.strip path{stroke:var(--c);stroke-width:3.4;fill:none}.strip .w{stroke-width:1.3}
+.bigstrip{height:clamp(84px,12vw,150px);margin:28px 0 4px;border-top:2px solid rgba(245,240,228,.25);border-bottom:2px solid rgba(245,240,228,.25);padding:6px 0}
+
+/* the honest line in front of it */
+.ending{margin-top:30px}.ending .torn{font-size:clamp(21px,2.2vw,33px)}
+.js .night:not(.seen) #read,.js .night:not(.seen) #tools{display:none}
+.night.seen .ending{display:none}
+.room.night:not(.seen) #top{min-height:100svh}
+
+/* ---------- a moment: its second, what came out of the heads, what the street did ---------- */
+.half{position:relative;content-visibility:auto;contain-intrinsic-size:auto 7000px;padding:0 var(--side) 30px}
+.half::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--side) + 47px);width:3px;background:repeating-linear-gradient(rgba(242,174,28,.62) 0 34px,transparent 34px 62px)}
+.half>h2{font-size:clamp(92px,27vw,330px);line-height:.8;letter-spacing:-.03em;padding:.34em 0 .22em;text-align:right;color:rgba(239,230,207,.34);pointer-events:none}
+.m{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 18px;padding:7px 0;scroll-margin-top:calc(var(--under) + 14px)}
+.m>a{grid-column:1;grid-row:1/9;font:500 11.5px/1 var(--code);letter-spacing:-.03em;color:rgba(245,240,228,.66);text-decoration:none;padding-top:7px}.m>a:hover{color:var(--gold)}
+.m>div{grid-column:2;min-width:0}
+.m.hit::after{content:"";position:absolute;inset:0 -10px;border:2.5px solid var(--gold);border-radius:12px;animation:out3 1.7s forwards;pointer-events:none}
+@keyframes out3{0%{inset:0 -8px;opacity:1}100%{inset:-14px -22px;opacity:0}}
+.m p,.m .d{margin:0 0 9px}.m q{quotes:none;display:block}
+.m b{font:800 17px/1.1 var(--shout);color:var(--c);margin-right:.42em}.m i{font:600 14.5px/1.2 var(--plate);color:rgba(245,240,228,.62)}
+html[lang^=zh] .m i{font-family:var(--han);font-weight:400;font-size:13px}
+/* said: the loudest thing on the page */
+.m .a q{font:600 clamp(21px,1.75vw,27px)/1.2 var(--plate);color:var(--bone);margin-top:1px;text-wrap:pretty}
+.m .a.i q{font:500 clamp(16.5px,1.35vw,20px)/1.4 var(--code);color:#FF8791}
+/* thought: in the colour of the one who thinks it, leaning */
+.m .b{padding-left:14px}.m .b b{font-size:15px}
+.m .b q{font:600 italic clamp(18px,1.4vw,22px)/1.25 var(--plate);color:color-mix(in srgb,var(--c) 62%,#fff)}
+/* a decision: an arrow. A plan that comes true: the arrow has been lying ready */
+.m .c{padding-left:30px;position:relative;color:rgba(245,240,228,.86)}
+.m .c::before{content:"\2192";position:absolute;left:4px;top:-1px;font:800 20px/1.1 var(--shout);color:var(--c)}
+.m .c b{font-size:15px}.m .c q{font:500 15.5px/1.42 var(--read)}
+.m .c small,.m .d small{display:block;font:500 13.5px/1.4 var(--read);color:#FFA9A0;margin-top:2px}.m .c small::before{content:"\00d7  ";font-weight:600}
+.m .z{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 24%,#000),transparent 92%);border-left:4px solid var(--c);padding:7px 10px 8px 12px;border-radius:0 6px 6px 0}
+.m .z::before{content:none}.m .z u{text-decoration:none;color:var(--bone);opacity:.72}.m .z s{text-decoration:none}.m .z s::before{content:" \2192  ";font-weight:800;color:var(--c)}.m .z q{font-size:16.5px;color:var(--bone)}
+/* a program */
+.room pre.code{border-left-color:var(--c,var(--gold));color:var(--gold);margin-top:5px;font-size:clamp(12.5px,1vw,15px)}
+.room .i pre.code{color:#FF7682}.room pre.told{color:#C9D5F5;border-left-color:var(--blue);white-space:pre-wrap}
+.js .long:not(.open) pre.code{max-height:15.6em;overflow:hidden;-webkit-mask:linear-gradient(#000 66%,transparent);mask:linear-gradient(#000 66%,transparent)}
+.room .more{font:800 16px/1 var(--shout);color:var(--c);padding:9px 10px 10px 0}.room .more::before{content:"+ "}.open>.more{display:none}
+.room .more:hover{text-decoration:underline}
+/* what the street lets them know, and what it does */
+.m .e{padding-left:14px}.m .e i b{font-size:14px;margin:0 .1em 0 0}.m .e q{font:500 15px/1.45 var(--read);color:#B9C5E8}
+.m .e i{color:#8FA6FF}
+.m .x q{font:600 16.5px/1.25 var(--plate);color:#8FA6FF}html[lang^=zh] .m .x q{font-family:var(--han);font-weight:500;font-size:14.5px}
+.deep .m .x q,.m .f{font:500 11.5px/1.45 var(--code);color:rgba(196,207,238,.84);overflow-wrap:anywhere}.m .f{margin:0 0 3px 14px}
+/* a raw answer */
+.m .raw{margin:0 0 9px}.m .raw summary{cursor:pointer;list-style:none;color:rgba(245,240,228,.74);font:500 12.5px/1.4 var(--code)}.m .raw summary::before{content:"+ "}.m .raw[open] summary::before{content:"\2212  "}.m .raw summary::-webkit-details-marker{display:none}
+.m .raw pre{font:500 12.5px/1.5 var(--code);white-space:pre-wrap;color:#E9E1CF;background:#0b0a0b;border-left:3px solid var(--c);padding:10px 12px;margin:5px 0 0;overflow-wrap:anywhere}.m .raw.g pre{color:var(--gold)}.m .raw.i pre{color:#FF7682}.m .raw pre.cd{white-space:pre;overflow-x:auto}.m .raw b{font-size:14px}
+/* in Chinese the Chinese comes first, the original stands under it */
+html[lang^=zh] .m .a,html[lang^=zh] .m .b,html[lang^=zh] .m .c{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;justify-items:start}
+html[lang^=zh] .m .a>b,html[lang^=zh] .m .b>b,html[lang^=zh] .m .c>b{grid-column:1}
+html[lang^=zh] .m .a>i,html[lang^=zh] .m .b>i,html[lang^=zh] .m .c>i{grid-column:2}
+html[lang^=zh] .m .a>q,html[lang^=zh] .m .b>q,html[lang^=zh] .m .c>q,html[lang^=zh] .m .c>small{grid-column:1/4}html[lang^=zh] .m .c>small{order:3}
+html[lang^=zh] .m .a q.zh{order:1;font:600 20px/1.5 var(--han)}html[lang^=zh] .m .b q.zh{order:1;font:500 17.5px/1.6 var(--han)}html[lang^=zh] .m .c q.zh{order:1;font:500 16px/1.6 var(--han)}html[lang^=zh] .m .e:has(q.zh){display:flex;flex-direction:column}html[lang^=zh] .m .e q.zh{order:1;font:500 15.5px/1.6 var(--han)}
+/* no Chinese for it: one short line that says what it is and whose, the English inside */
+.see{font:600 12.5px/1 var(--han)!important;margin-left:.7em;padding:5px 8px;border-radius:6px;color:rgba(245,240,228,.8);box-shadow:0 0 0 1px rgba(245,240,228,.3)}.see::after{content:" +"}.open>.see::after{content:" \2212"}
+html.js[lang^=zh] .m .no:not(.open)>q,html.js[lang^=zh] .m .no:not(.open)>small{display:none}html[lang^=zh] .m .no.c{grid-template-columns:auto auto 1fr}html[lang^=zh] .m .no{margin-bottom:5px}
+html[lang^=zh] .m q:not(.zh):has(+q.zh){order:2;font:500 14px/1.4 var(--read);color:rgba(245,240,228,.62)}
+
+/* ---------- one head alone ---------- */
+.legend{padding-top:14px}.stripnote{font-size:16px;color:rgba(245,240,228,.8)}
+.heads{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.heads span{margin-right:4px}
+.heads button span{margin:0}
+.heads button,.sieve button{font:800 18px/1 var(--shout);padding:10px 12px 11px;border-radius:8px;background:#151417;color:var(--c,var(--bone));box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c,var(--bone)) 55%,transparent)}
+.heads button[aria-pressed=true],.sieve button[aria-pressed=true]{background:var(--c,var(--bone));color:#0a0a0b}
+.heads .i[aria-pressed=true],.sieve .i[aria-pressed=true]{color:#fff}
+
+/* ---------- the plate at the foot of the street: what is lit, and where one is ---------- */
+#tools{position:fixed;z-index:55;left:0;right:0;bottom:0;padding:26px max(10px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(0,0,0,.9) 30%,#000 60%)}
+.kinds{display:flex;gap:5px;max-width:900px;margin:0 auto 7px}
+.kinds button{flex:1 1 auto;text-align:center;font:800 16px/1 var(--shout);min-height:36px;padding:0 4px;border-radius:6px;background:var(--bone);color:#0a0a0b;white-space:nowrap}
+.kinds button[aria-pressed=false]{background:#1b1a1d;color:rgba(245,240,228,.72)}
+.ruler{position:relative;height:46px;max-width:900px;margin:0 auto}
+.ruler .strip{position:absolute;inset:0 0 14px;height:32px}
+.ruler a{position:absolute;top:0;bottom:0;text-decoration:none;border-left:1px solid rgba(245,240,228,.3);touch-action:manipulation}
+.ruler a span{position:absolute;left:3px;bottom:0;font:600 11.5px/1 var(--plate);color:rgba(245,240,228,.8)}.ruler a.at span{color:var(--gold)}
+#now{position:absolute;top:-3px;bottom:12px;width:3px;margin-left:-1px;background:var(--bone);border-radius:2px;pointer-events:none;box-shadow:0 0 10px var(--bone)}
+.ones{max-width:900px;margin:0 auto 7px}.ones button{font:800 16px/1 var(--shout);padding:8px 11px 9px;border-radius:7px;background:var(--c);color:#0a0a0b}.ones .i{color:#fff}
+.ones i::before{content:"\00d7";font:800 19px/0 var(--shout);margin-left:.4em}
+html:not(.js) #tools{display:none}
+/* before one has said yes, the last minute stays in the dark */
+.mini .strip,.night:not(.seen) .bigstrip .strip{-webkit-mask:linear-gradient(90deg,#000 70%,transparent 81%);mask:linear-gradient(90deg,#000 70%,transparent 81%)}
+.night footer{padding-bottom:180px}
+.after{padding-top:40px}
+
+/* ---------- four doors ---------- */
+.sum{font:600 clamp(21px,2.1vw,31px)/1.3 var(--plate);max-width:34em}html[lang^=zh] .sum{font-family:var(--han);font-weight:600;font-size:clamp(17px,1.6vw,23px);line-height:1.6}.sum+.sum{margin-top:10px}
+.doors ol{display:grid;gap:46px 22px;margin-top:44px}
+@media (min-width:620px){.doors ol{grid-template-columns:1fr 1fr}}@media (min-width:1080px){.doors ol{grid-template-columns:repeat(4,1fr)}}
+.door .in2{position:relative;display:block;height:clamp(380px,46vw,500px);overflow:hidden;text-decoration:none;background:#0d0a05;border:solid #26242a;border-width:10px 9px 0;border-radius:4px 4px 0 0}
+.door .shut{position:absolute;z-index:2;inset:0 0 auto;height:54%;background:repeating-linear-gradient(#3a383d 0 3px,#29272c 3px 17px,#121114 17px 20px);display:flex;align-items:flex-end;justify-content:center;transition:height .38s cubic-bezier(.3,1.3,.5,1);box-shadow:0 5px 0 #0a0a0b,0 6px 44px 10px rgba(255,214,140,.55);overflow:hidden}
+.door .shut .road{font:800 230px/.7 var(--shout);padding-bottom:26px;color:#EFE6CF}
+.door .light{position:absolute;inset:54% 0 0;transition:inset .38s cubic-bezier(.3,1.3,.5,1);padding:22px 16px 14px;background:linear-gradient(rgba(255,214,140,.62),rgba(255,190,90,.16) 60%,rgba(255,190,90,.04));color:var(--bone);display:flex;flex-direction:column;justify-content:flex-end;text-shadow:0 1px 2px #000,0 0 12px rgba(0,0,0,.9)}
+.door .dnm{position:absolute;left:-9999px}
+.door .fw{font:600 15px/1.2 var(--plate)}html[lang^=zh] .door .fw{font-family:var(--han);font-weight:500;font-size:13.5px}
+.door .say b{display:block;font:800 19px/1.2 var(--shout);color:var(--c)}.door .say q{quotes:none;display:block;font:600 23px/1.15 var(--plate)}
+html[lang^=zh] .door .say{display:flex;flex-direction:column}html[lang^=zh] .door .say q.zh{order:1;font:600 18px/1.45 var(--han)}html[lang^=zh] .door .say q:not(.zh){order:2;font:500 13px/1.35 var(--read);opacity:.85;margin-top:4px}
+.door .in2:hover .shut,.door .in2:focus-visible .shut{height:30%}.door .in2:hover .light,.door .in2:focus-visible .light{inset:30% 0 0}
+.door dl{display:grid;grid-template-columns:auto auto 1fr;gap:8px 18px;margin-top:16px}.door dl div{display:block}
+.door dt{font:800 32px/1 var(--shout);font-variant-numeric:tabular-nums}.door dd{font:600 15px/1.2 var(--plate);color:rgba(245,240,228,.76)}html[lang^=zh] .door dd{font-family:var(--han);font-weight:400;font-size:13px}
+.door .mini{height:44px;margin-top:14px}.deepnote{font:500 12.5px/1.5 var(--code);color:var(--gold);margin-top:10px}
+
+/* ---------- how to read it ---------- */
+.legendrows{margin-top:36px;display:grid;gap:30px 60px}@media (min-width:900px){.legendrows{grid-template-columns:1fr 1fr}}
+.legendrows .why{font-size:18px;line-height:1.45;margin-bottom:6px;max-width:30em}
+.legendrows .m{background:#070709;padding:12px 14px 6px 10px;border-radius:0 8px 8px 0;border-left:3px dashed rgba(242,174,28,.62)}
+.legendrows .m>a small{display:block;margin-top:6px;font:600 13px/1.1 var(--plate);letter-spacing:0}html[lang^=zh] .legendrows .m>a small{font-family:var(--han);font-weight:400;font-size:12px}
+.pair{display:grid;gap:26px;margin-top:30px}@media (min-width:900px){.pair{grid-template-columns:1.2fr 1fr}}.pair h3{font-size:30px}.pair pre.code{white-space:pre-wrap}
+
+/* ---------- programs ---------- */
+.xpl{padding:clamp(40px,7vw,110px) 0}.xpl+.xpl{border-top:3px dashed rgba(242,174,28,.5)}
+.room .xpl h3.name{color:var(--c);font:500 clamp(50px,12vw,150px)/1 var(--code);letter-spacing:-.05em}
+.some{padding-top:clamp(50px,7vw,110px);scroll-margin-top:calc(var(--under) - 8px)}.some h2{font-size:clamp(46px,8.6vw,132px)}html[lang^=zh] .some h2{font-size:clamp(42px,7.6vw,110px)}.all h2{font-size:clamp(46px,8.6vw,132px)}html[lang^=zh] .all h2{font-size:clamp(40px,7vw,104px)}
+.room .meta{font:600 17px/1.4 var(--plate);color:rgba(245,240,228,.8)}html[lang^=zh] .room .meta{font-family:var(--han);font-weight:400;font-size:14.5px}.room .meta b{color:var(--c)}
+.xpl .for{font:800 clamp(30px,4.4vw,60px)/1 var(--shout);margin-top:12px}html[lang^=zh] .xpl .for{line-height:1.2;font-size:clamp(27px,3.8vw,50px)}
+.lines{margin-top:30px;border-left:4px solid var(--c)}
+.lines li{padding:11px 0 12px 16px;border-bottom:1px solid rgba(245,240,228,.13)}.lines li.cut{padding-block:0;border:0;opacity:.5}
+.lines code{display:block;white-space:pre-wrap;color:var(--gold);font-size:13.5px;line-height:1.5}.i .lines code{color:#FF7682}
+.lines span{font:600 19px/1.35 var(--plate)}html[lang^=zh] .lines span{font:500 16.5px/1.6 var(--han)}
+@media (min-width:860px){.lines li{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:center}.lines code{font-size:16px}.lines>li>span,.lines>li>span span{font-size:22px}}
+.street{margin-top:28px;max-width:44em}.street h4{margin:0;font:800 clamp(28px,3vw,42px)/1 var(--shout);color:#8FA6FF}.street p{font-size:clamp(19px,1.7vw,24px);line-height:1.45;margin-top:8px}html[lang^=zh] .street p{line-height:1.7;font-size:18px}
+.whole{margin-top:22px}.whole summary{cursor:pointer;font:800 22px/1.2 var(--shout);color:var(--c)}
+.sieve{position:sticky;top:calc(var(--under) - 4px);z-index:5;background:linear-gradient(transparent,rgba(0,0,0,.9) 12px,rgba(0,0,0,.9) calc(100% - 18px),transparent);padding:14px var(--side) 22px;margin:22px calc(-1*var(--side)) 0;display:flex;flex-wrap:wrap;gap:10px 26px}
+.sieve p{display:flex;gap:7px;align-items:center}.sieve span{font:600 15px/1 var(--plate)}html[lang^=zh] .sieve p>span{font-family:var(--han)}.sieve button span{font:inherit}.sieve .count b{font:800 24px/1 var(--shout)}
+.progs{display:grid;gap:52px 40px;margin-top:20px;align-items:start}@media (min-width:1000px){.progs{grid-template-columns:1fr 1fr}}
+.pgm{min-width:0;content-visibility:auto;contain-intrinsic-size:auto 480px;scroll-margin-top:130px}
+.pgm h3{color:var(--c);font:500 clamp(28px,3vw,40px)/1.1 var(--code);letter-spacing:-.03em}html[lang^=zh] .pgm h3{font-size:clamp(28px,3vw,40px)}
+.pgm .did{margin-top:10px;font-size:16.5px;line-height:1.5;color:#C9D3F2}.pgm .did>b{color:#8FA6FF;font-weight:600}.pgm .no{color:#FFA9A0}.pgm .did.no>b{color:inherit}
+.pgm h3.anon{font:600 clamp(23px,2vw,28px)/1.2 var(--plate);letter-spacing:0;opacity:.75}
+.refused{margin-top:90px}
+@media (max-width:700px){.sieve{gap:7px 0;padding:12px var(--side) 18px}.sieve p{gap:6px}.sieve p>span{display:none}.sieve button{font-size:16px;padding:9px 10px}.sieve .count{margin-left:auto}}
+
+/* ---------- wide: two lanes with the line between them ---------- */
+@media (min-width:1000px){
+  .half::before{left:58%}
+  .half>h2{text-align:left;font-size:clamp(200px,19vw,330px);padding-left:74px}
+  .m{grid-template-columns:62px calc(58% - 62px - 60px) minmax(0,1fr);gap:0 0;padding:9px 0}
+  .m>a{font-size:14px}.m>.us{grid-column:2;grid-row:1}.m>.it{grid-column:3;grid-row:1;padding-left:92px}
+  .legendrows .m{grid-template-columns:62px minmax(0,1fr)}.legendrows .m>.it{grid-column:2;padding:0}
+  .m .e{padding-left:0}.m .f{margin-left:0}
+}
+@media (max-width:420px){.kinds{gap:4px}.kinds button{font-size:15px;padding:0 2px}.ruler a span{font-size:10.5px;left:2px}}
+
+/* ---------- the cards: paper on the wet road ---------- */
+.tocards{margin-top:24px;font:600 clamp(20px,1.9vw,28px)/1.25 var(--plate)}html[lang^=zh] .tocards{font-family:StreetHan,var(--han);font-weight:800;font-size:clamp(18px,1.7vw,25px)}.tocards a{color:var(--gold)}
+.given{padding-top:clamp(70px,9vw,140px);scroll-margin-top:0}
+.given h2{color:var(--c)}.given .many{font:600 clamp(19px,1.8vw,26px)/1.2 var(--plate);margin:8px 0 16px}html[lang^=zh] .given .many{font-family:var(--han);font-size:17px}
+.gist{margin-bottom:18px;max-width:46em}.gist .lead{margin:0 0 8px;font-weight:600}.gist b{color:var(--c)}
+.paper{background:var(--bone);color:#0a0a0b;border-top:12px solid var(--c);padding:clamp(20px,3.2vw,48px) clamp(18px,3.4vw,54px) clamp(34px,4vw,60px);font:500 clamp(17.5px,1.35vw,20px)/1.55 var(--read);max-width:1240px;clip-path:polygon(0 0,100% 0,100% calc(100% - 12px),88% 100%,74% calc(100% - 9px),61% calc(100% - 1px),45% calc(100% - 12px),31% calc(100% - 2px),16% calc(100% - 10px),0 100%)}
+.paper p+p{margin-top:.85em}@media (min-width:1000px){.paper{columns:2;column-gap:56px}}
+.came{margin-top:16px;font:600 clamp(19px,1.6vw,24px)/1.3 var(--plate)}html[lang^=zh] .came{font-family:var(--han);font-size:17px}.came a{display:inline-block;min-width:44px;padding:9px 0;margin:0 2px;text-align:center;border-radius:8px;background:var(--c);color:#0a0a0b;font:800 22px/1 var(--shout);text-decoration:none}.came a:hover{filter:brightness(1.15)}.i .came a{color:#fff}
+.common{padding-top:clamp(90px,11vw,170px)}.common h2{font-size:clamp(44px,7.4vw,112px);line-height:.9}html[lang^=zh] .common h2{font-size:clamp(38px,6vw,88px);line-height:1.08}.common pre.code{margin-top:22px;max-width:1240px}.justfor{margin-top:26px;font:600 19px/1.3 var(--plate);color:var(--c)}html[lang^=zh] .justfor{font-family:var(--han);font-size:16px}.common pre.code.g{border-left-color:var(--c);color:var(--gold)}.common pre.code.i{border-left-color:var(--c);color:#FF7682}.common pre.code.v{border-left-color:var(--c);color:#BFE0FF}
+.cards footer{padding-bottom:110px}

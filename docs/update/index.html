@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRIVER UPDATE: they are the only ones who don't know</title>
+<meta name="description" content="Everything that happens tonight is planned. The three AI minds in this film are the only ones who don't know. A film shot inside Cyberpunk 2077, with who knew what, second by second.">
+<meta property="og:url" content="https://u7079256.github.io/nobody-wrote-this/update/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DRIVER UPDATE">
+<meta property="og:description" content="Everything that happens tonight is planned. They are the only ones who don't know.">
+<meta property="og:image" content="https://u7079256.github.io/nobody-wrote-this/update/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cpath d='M2 32 9 18h4L8 32zM13 32l3-14h4l-1 14zM24 32l-1-14h4l3 14z' fill='%23f0a830'/%3E%3Crect x='4' y='6' width='24' height='8' rx='4' fill='%23fff'/%3E%3Crect x='6' y='8' width='17' height='4' rx='2' fill='%232268ff'/%3E%3C/svg%3E">
+<script>
+(() => { let l; try { l = localStorage.getItem('drive-lang'); } catch { } if (/lang=en/.test(location.search)) l = 'en'; if (/lang=zh/.test(location.search)) l = 'zh'; document.documentElement.lang = (l || (/^zh/i.test(navigator.language) ? 'zh' : 'en')) === 'en' ? 'en' : 'zh-CN'; document.documentElement.classList.add('js'); })();
+</script>
+<style>
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/Inter-Medium.woff)}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/Inter-SemiBold.woff)}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/Inter-Bold.woff)}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(fonts/Inter-ExtraBold.woff)}
+@font-face{font-family:Watch;font-weight:800;font-display:swap;src:url(fonts/BarlowCondensed-ExtraBold.woff)}
+@font-face{font-family:Order;font-weight:500;font-display:swap;src:url(fonts/StreetCode.woff2)}
+/* two worlds. White windows are ours: they know everything. The black road is theirs. */
+:root{
+  --road:#000;--paint:#f0a830;--paper:#fff;--paper2:#eef2f8;--ink:#0e121a;--grey:#59626f;--track:#dbe2ec;
+  --blue:#2268ff;--hi:#76b2ff;--lo:#0c42de;--red:#ff4e3e;
+  --v:#f0f5fa;--shift:#ffc454;--claw:#ff7a6b;
+  --dim:rgba(255,255,255,.66);
+  --en:Inter,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --zh:Inter,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --side:clamp(18px,4.4vw,72px);--wide:1312px;
+  --candy:linear-gradient(180deg,#a9ccff 0,#4c88ff 14%,var(--blue) 48%,var(--lo) 84%,#1b55ea 100%);
+}
+html[lang^=zh] .en,html[lang=en] .zh,html[lang=en] .tr{display:none!important}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--road);-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--road);color:#fff;font:500 17px/1.6 var(--en);letter-spacing:-.011em;overflow-x:hidden}
+html[lang^=zh] body{letter-spacing:0;line-height:1.75}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit}
+h1,h2,h3,p,ol,ul,figure,blockquote,pre{margin:0;padding:0}
+ol,ul{list-style:none}
+:focus-visible{outline:3px solid var(--hi);outline-offset:3px;border-radius:6px}
+.wrap{max-width:calc(var(--wide) + 2*var(--side));margin:0 auto;padding:0 var(--side)}
+h2{font-weight:800;font-size:clamp(38px,5.3vw,78px);line-height:.98;letter-spacing:-.045em;text-wrap:balance}
+html[lang^=zh] h2{letter-spacing:-.01em;line-height:1.14;font-size:clamp(33px,4.5vw,64px)}
+.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:37em;color:rgba(255,255,255,.86);text-wrap:balance}
+html[lang^=zh] .lead{line-height:1.75;max-width:34em}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* a window of the installer */
+.win{background:linear-gradient(180deg,var(--paper),var(--paper2));color:var(--ink);border-radius:34px;box-shadow:0 0 0 1px rgba(214,230,255,.5),0 0 90px rgba(214,230,255,.2),0 40px 80px rgba(0,0,0,.7)}
+@supports (corner-shape:squircle){.win{border-radius:54px;corner-shape:superellipse(1.4)}}
+.maker{display:flex;align-items:center;gap:.5em;font-weight:800;font-size:15px;letter-spacing:.17em;line-height:1}
+.maker svg{width:1.35em;height:1.35em}
+.prog{position:relative;height:var(--h,26px);border-radius:99px;background:linear-gradient(180deg,#cdd5e1,#e4eaf3)}
+.prog i{position:absolute;inset:0 auto 0 0;width:max(var(--h,26px),calc(var(--p,0)*1%));border-radius:99px;background:var(--candy);box-shadow:inset 0 0 0 .5px rgba(12,66,222,.5)}
+.prog i::after{content:"";position:absolute;left:.3em;right:.3em;top:9%;height:34%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.12))}
+.btn{display:inline-block;border-radius:17px;padding:14px 26px 13px;line-height:1.2;text-decoration:none;font-weight:600;font-size:22px;letter-spacing:-.025em;background:linear-gradient(180deg,#4a84ff,var(--blue));color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.3);transition:transform .12s,filter .12s}
+.btn small{display:block;font-weight:500;font-size:14px;letter-spacing:-.01em;opacity:.9;margin-top:2px}
+.btn:hover{filter:brightness(1.1)}.btn:active{transform:scale(.975)}
+.btn.pale{background:linear-gradient(180deg,#fff,#f5f7fb);color:var(--ink);box-shadow:0 0 0 1.5px #c6cfdc,0 8px 20px rgba(20,30,60,.12)}
+.btn.pale:hover{filter:none;box-shadow:0 0 0 2px var(--blue),0 8px 20px rgba(20,30,60,.12)}
+html[lang^=zh] .btn,html[lang^=zh] .btn small{letter-spacing:0}
+
+/* the film's own voice: a watch and a plate with one corner cut */
+.w{font-family:Watch,Impact,sans-serif;font-weight:800;line-height:.86;letter-spacing:-.005em;font-variant-numeric:tabular-nums}
+.plate{display:inline-block;white-space:nowrap;font:800 21px/1 Watch,var(--zh);letter-spacing:.02em;background:var(--c,#fff);color:#0c0d10;padding:.22em .5em .2em .42em;clip-path:polygon(0 0,100% 0,100% calc(100% - .36em),calc(100% - .36em) 100%,0 100%)}
+html[lang^=zh] .plate{font-weight:700;letter-spacing:.02em;line-height:1.1}
+.c-v{--c:var(--v)}.c-shift{--c:var(--shift)}.c-claw{--c:var(--claw)}
+.name{color:var(--c);font-weight:700}
+.verb{color:var(--c);font-weight:600}
+.tr{display:block;color:var(--dim);font-size:.86em;line-height:1.6;margin-top:.15em;letter-spacing:0}
+
+/* ---------- the opening ---------- */
+#deck{position:relative}
+.slot{position:relative;z-index:5;width:100%;height:min(56.25vw,calc(100vh - 34px));background:#000}
+#film{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;background:#000}
+#film.moves{transition:left .38s cubic-bezier(.3,.8,.3,1),top .38s cubic-bezier(.3,.8,.3,1),width .38s cubic-bezier(.3,.8,.3,1),height .38s cubic-bezier(.3,.8,.3,1),border-radius .38s}
+#film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+#film.docked{border-radius:20px}
+.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.62) 24%,rgba(0,0,0,.18) 45%,transparent 58%);pointer-events:none}
+#film.docked .shade{display:none}
+#film.on .still,#film.on .shade{opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.lost{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#0c0f14;padding:20px;font-size:16px}
+.title{position:absolute;z-index:6;left:var(--side);top:clamp(58px,9.5vh,104px);width:min(74vw,1080px);transition:opacity .3s,visibility .3s}
+#deck.play .title{opacity:0;visibility:hidden}
+h1{font-weight:800;font-size:clamp(50px,8.15vw,152px);line-height:.92;letter-spacing:-.055em;white-space:nowrap;margin-left:-.045em}
+.logo{width:max-content;max-width:100%}
+.tbar{position:relative;margin:clamp(12px,1.7vh,20px) 0 clamp(16px,2.6vh,28px)}
+.tbar .prog{--h:18px;background:rgba(220,228,240,.42)}
+.tbar b{position:absolute;left:calc(100% + 16px);top:-2px;font-weight:700;font-size:22px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}
+.tag{font-weight:600;font-size:clamp(21px,2.25vw,36px);line-height:1.2;letter-spacing:-.032em}
+.tag span{display:block}
+html[lang^=zh] .tag{letter-spacing:0;line-height:1.4}
+.sub{max-width:33em;margin:clamp(10px,1.6vh,18px) 0 clamp(16px,2.6vh,28px);line-height:1.5;color:rgba(255,255,255,.88);text-shadow:0 0 18px #000,0 0 5px rgba(0,0,0,.8)}
+html[lang^=zh] .sub{line-height:1.7;max-width:31em}
+
+/* the road goes on where the picture ends */
+.road{position:relative;height:clamp(150px,19vw,330px);overflow:hidden;background:#000}
+.road svg{position:absolute;left:0;top:0;width:100%;height:auto;display:block}
+.road::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.42) 40%,#000 96%)}
+
+/* the window that comes at a bad moment, and what it becomes */
+#hello{position:absolute;z-index:8;right:var(--side);top:calc(min(56.25vw,100vh - 34px)*.45);width:min(520px,44vw);padding:26px 30px 24px;overflow:hidden}
+#hello .top{display:flex;justify-content:space-between;align-items:center;color:var(--ink);font-size:14px}
+#hello .top span{color:var(--grey)}
+#hello .in{display:grid;grid-template-columns:auto 1fr;gap:4px 24px;align-items:center;margin:20px 0 16px}
+#hello .legs{width:62px;height:118px;grid-row:1/4}
+#hello strong{font-weight:600;font-size:clamp(23px,2.2vw,32px);letter-spacing:-.036em;line-height:1.1}
+#hello .in p{color:var(--grey);font-size:19px;letter-spacing:-.02em;line-height:1.3}
+#hello .row{display:flex;gap:16px;align-items:center;font-weight:600;font-size:23px;letter-spacing:-.03em}
+#hello .row .prog{flex:1;--h:28px}
+#hello .note{color:var(--grey);font-size:16px;margin-top:12px}
+html[lang^=zh] #hello strong,html[lang^=zh] #hello .in p{letter-spacing:0}
+
+/* the one bar of this page */
+#pill{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#fff,#e9eef6);color:var(--ink);padding:4px 14px calc(4px + env(safe-area-inset-bottom,0px)) 5px;box-shadow:0 -10px 40px rgba(0,0,0,.65);transition:transform .25s,visibility .25s;transform:translateY(110%);visibility:hidden}
+#pill.on{transform:none;visibility:visible}
+#pill .prog{flex:1;--h:16px}
+#pill b{font-weight:700;font-size:14.5px;letter-spacing:-.02em;line-height:1;min-width:2.7em;text-align:right;font-variant-numeric:tabular-nums}
+#toast{position:fixed;z-index:29;left:18px;bottom:42px;padding:13px 20px;border-radius:17px;font-weight:600;font-size:17px;letter-spacing:-.025em;line-height:1.3;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+#toast.on{opacity:1;visibility:visible}
+#lang{position:fixed;z-index:31;top:13px;right:16px;background:rgba(0,0,0,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.36);border-radius:99px;font-size:14px;line-height:1;padding:10px 15px;letter-spacing:0}
+#lang:hover{background:#fff;color:#000}
+
+/* ---------- who knows what ---------- */
+#who{position:relative;z-index:2;padding-top:30px}
+#who h2{font-size:clamp(36px,4.3vw,64px)}
+#who .head{grid-template-columns:auto minmax(0,1fr);margin-bottom:26px;align-items:center}
+#who .lead{font-size:clamp(16.5px,1.25vw,18.5px);max-width:min(43em,100% - 84px);line-height:1.46}
+html[lang^=zh] #who h2{font-size:clamp(34px,4.1vw,60px)}
+html[lang^=zh] h2,html[lang^=zh] h3,html[lang^=zh] .btn small,html[lang^=zh] .two small{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px 56px;align-items:end;margin-bottom:38px}
+.plan{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:32px;padding:18px;position:relative}
+.dock{aspect-ratio:16/9;border-radius:20px;background:#000}
+.info{padding:6px 14px 2px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);grid-template-rows:auto auto auto 1fr auto;column-gap:30px;align-content:start}
+.info .top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--grey);font-size:16px;line-height:1.2}
+.info .top b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+#run{flex:none;border-radius:13px;background:linear-gradient(180deg,#4a84ff,var(--blue));color:#fff;font-weight:600;font-size:16px;line-height:1;padding:12px 18px;min-width:92px;text-align:center;letter-spacing:-.01em}
+#run:hover{filter:brightness(1.1)}
+#state{grid-column:1/-1;margin-top:4px;color:var(--grey);font-size:18px;letter-spacing:-.02em;line-height:1.3}
+#ename{font-weight:600;font-size:clamp(25px,2.35vw,35px);line-height:1.12;letter-spacing:-.04em;margin-top:2px;text-wrap:balance;grid-column:1/-1}
+#count{grid-column:1;font-weight:700;font-size:clamp(50px,5.6vw,84px);line-height:1;letter-spacing:-.065em;margin:6px 0 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#count small{font-weight:500;font-size:.36em;letter-spacing:-.03em;color:var(--grey)}
+html[lang^=zh] #ename,html[lang^=zh] #state{letter-spacing:0}html[lang^=zh] #count small{letter-spacing:0}
+#told{min-height:32px;grid-column:1}
+#later{grid-column:2;grid-row:4/6;align-self:end;max-width:21em;color:var(--grey);font-size:15.5px;line-height:1.55;font-variant-numeric:tabular-nums}
+#later li{display:flex;gap:12px}#later li span:first-child{min-width:2.7em}
+#ruler{position:relative;margin-top:24px;height:122px;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+#ruler:focus-visible{outline-offset:-3px}
+#ruler .bars{position:absolute;left:0;right:0;top:44px;height:56px;--pitch:11.7px;background:repeating-linear-gradient(105deg,#33260e 0 calc(var(--pitch)*.54),transparent calc(var(--pitch)*.54) var(--pitch))}
+#ruler .lit{background:repeating-linear-gradient(105deg,var(--paint) 0 calc(var(--pitch)*.54),transparent calc(var(--pitch)*.54) var(--pitch));clip-path:inset(0 calc(100% - var(--x,0)*1%) 0 0)}
+#ruler .mk{position:absolute;top:6px;transform:translateX(calc(-50% + var(--dx,0px)));background:linear-gradient(180deg,#fff,#eef2f8);color:var(--ink);font-size:13.5px;font-weight:600;letter-spacing:-.02em;line-height:1;padding:6px 10px;border-radius:99px;white-space:nowrap}
+#ruler .mk::after{content:"";position:absolute;left:calc(50% - var(--dx,0px));top:100%;width:2px;height:70px;margin-left:-1px;background:rgba(255,255,255,.75)}
+#ruler .mk.past{opacity:.5}#ruler .mk:hover{opacity:1;box-shadow:0 0 0 3px var(--blue)}
+#ruler .now{position:absolute;top:36px;bottom:20px;left:calc(var(--x,0)*1%);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+#ruler .now::before{content:"";position:absolute;left:50%;top:36px;width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(circle at 50% 24%,#d3e5ff 0 12%,#6ea3ff 26%,var(--blue) 56%,var(--lo));box-shadow:0 0 0 4px #fff,0 4px 14px rgba(0,0,0,.6)}
+.minds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;padding-top:14px}
+.mind h3{font-size:27px;line-height:1.1;letter-spacing:-.04em;color:var(--c);font-weight:700}
+.mind .bio{color:var(--dim);font-size:15.5px;line-height:1.4;margin:3px 0 0}
+.about{margin-top:13px;min-height:292px}
+html[lang^=zh] .about{min-height:380px}
+.about .q{color:var(--dim);font-size:15.5px;line-height:1.4}
+.about .no{font-weight:600;font-size:clamp(38px,4.2vw,62px);line-height:1.02;letter-spacing:-.055em;margin-top:4px}
+html[lang^=zh] .about .no{letter-spacing:0;line-height:1.2;font-size:clamp(29px,2.9vw,42px)}
+.about .got{font-size:20px;line-height:1.36;letter-spacing:-.02em;margin-top:5px;text-wrap:pretty}
+.ans{display:grid;grid-template-columns:auto 1fr;gap:4px 13px;margin-top:13px;align-items:start;line-height:1.38}
+.ans .plate{font-size:25px;min-width:3.05em}
+.ans.live .plate{background:none;color:#fff;clip-path:none;padding-left:0}
+.last{font-size:15.5px;line-height:1.42;color:rgba(255,255,255,.72);margin-top:9px;text-wrap:pretty}
+.last .verb{opacity:.85}
+.no+.last{margin-top:16px}
+
+/* ---------- the same night, four times: a crossing ---------- */
+#nights{padding-top:clamp(90px,12vw,170px)}
+#nights .head{margin-bottom:56px}
+.stripe{position:relative;background-color:var(--paint);color:#160f02;font-weight:700;font-size:clamp(21px,2.4vw,34px);letter-spacing:-.04em;line-height:1.1;background-image:radial-gradient(60% 160% at 72% 40%,rgba(255,232,180,.4),transparent 60%),linear-gradient(90deg,rgba(0,0,0,.24),transparent 22%,transparent 80%,rgba(0,0,0,.3))}
+.stripe .wrap{padding-top:19px;padding-bottom:19px;position:relative}
+html[lang^=zh] .stripe{letter-spacing:0}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;padding-top:38px;padding-bottom:50px}
+.cell summary{list-style:none;cursor:pointer;display:block;position:relative;border-radius:8px}
+.cell summary::-webkit-details-marker{display:none}
+.cell .n{color:var(--dim);font-size:15px;line-height:1.3;display:block}
+.cell .w{display:block;color:var(--c);font-size:66px;margin:7px 0 11px}
+.cell .w small{font-size:.5em;margin-left:.1em}
+.cell .what{display:block;font-size:16.5px;line-height:1.42;color:rgba(255,255,255,.86);text-wrap:pretty}
+.cell .said{display:block;font-weight:600;font-size:21px;line-height:1.26;letter-spacing:-.03em;margin-top:12px;color:var(--c);text-wrap:pretty}
+.cell .said .tr{font-weight:500;font-size:15px}
+.cell .by{display:block;font-size:14.5px;color:var(--dim);margin-top:3px}
+.cell .more{display:inline-block;margin-top:13px;font-size:15px;line-height:1.3;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.4)}
+.cell summary:hover .more{text-decoration-color:var(--paint);color:var(--paint)}
+.cell[open] .more .o,.cell:not([open]) .more .c{display:none}
+.log{margin-top:14px;padding-left:14px;border-left:3px solid var(--paint);font-size:15.5px;line-height:1.42}
+.log li{margin-bottom:12px}
+.log .at{color:var(--dim);font-variant-numeric:tabular-nums;font-size:14px;margin-right:.35em}
+.ask{position:relative;z-index:1;margin:46px auto 0;width:min(720px,100%);padding:26px 30px 30px;text-align:center}
+.ask .maker{justify-content:flex-start}
+.ask .big{font-weight:700;font-size:clamp(56px,8vw,100px);letter-spacing:-.05em;line-height:1;margin:2px 0 24px}
+.ask .l{font-weight:600;font-size:clamp(20px,2.6vw,30px);letter-spacing:-.036em;line-height:1.2;margin-top:20px}
+html[lang^=zh] .head.broad h2{font-size:clamp(30px,3.9vw,54px)}
+html[lang^=zh] .ask .l,html[lang^=zh] .ask .big{letter-spacing:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two>*{border-radius:20px;padding:17px 12px 15px;font-weight:600;font-size:clamp(21px,2.6vw,29px);line-height:1.15;letter-spacing:-.036em;text-align:center}
+.two small{display:block;font-weight:500;font-size:clamp(13px,1.35vw,16px);letter-spacing:-.015em;margin-top:4px}
+html[lang^=zh] .two>*,html[lang^=zh] .two small{letter-spacing:0}
+.two .off{background:#dee3ec;color:#77818f}
+.two .down{background:var(--ink);color:#fff}
+.head.broad{margin:64px 0 0;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.head.broad h2{font-size:clamp(34px,4.5vw,66px)}
+.four.no{padding-top:46px;gap:40px 34px}
+.no .cell .w{font-size:44px;margin:6px 0 16px}
+.no .ex{font-size:16.5px;line-height:1.42;margin-bottom:12px;color:rgba(255,255,255,.86)}
+.no .huge{font-weight:700;font-size:clamp(29px,2.75vw,41px);line-height:1.06;letter-spacing:-.05em;margin:4px 0 18px;text-wrap:balance}
+.no .huge .tr{font-weight:500;font-size:16px;margin-top:10px;line-height:1.55}
+.once{margin-top:24px;padding-top:30px;border-top:12px solid var(--paint)}
+.once p{font-size:clamp(20px,2vw,27px);line-height:1.36;letter-spacing:-.028em;max-width:31em;font-weight:600;text-wrap:pretty}
+html[lang^=zh] .once p{letter-spacing:0;line-height:1.6}
+
+/* ---------- how it works ---------- */
+#how{padding-top:clamp(100px,13vw,190px)}
+#how h2{margin-bottom:26px}
+.b{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px 72px;padding:46px 0;align-items:start}
+.b+.b{border-top:1px solid rgba(255,255,255,.2)}
+.b h3{font-weight:700;font-size:clamp(25px,2.5vw,36px);letter-spacing:-.042em;line-height:1.1;margin-bottom:14px;text-wrap:balance}
+html[lang^=zh] .b h3{letter-spacing:0;line-height:1.3}
+.b p{max-width:36em;text-wrap:pretty}
+.b p+p{margin-top:.9em}
+.chain li{display:grid;grid-template-columns:4.1em 1fr;gap:6px;padding:9px 0;line-height:1.45;border-bottom:1px solid rgba(255,255,255,.14)}
+.chain li>span:first-child{font-variant-numeric:tabular-nums;color:var(--paint);font-weight:600}
+.eyes{display:grid;gap:20px}
+.eyes>div{display:grid;grid-template-columns:7.4em 1fr;gap:14px;line-height:1.4}
+.eyes .name{line-height:1.3}
+.eyes q{quotes:none;font-size:19px;letter-spacing:-.018em;display:block}
+.eyes .none{font-size:19px;color:rgba(255,255,255,.55)}
+.eyes .at{color:var(--dim);font-variant-numeric:tabular-nums}
+.b.wide{display:block}.b.wide h3{margin-bottom:24px}
+.deal{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:stretch}
+.deal>div{padding:24px 0 0}.deal>.win{padding:24px 28px 26px}
+.deal h4{margin:0 0 16px;font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.15;color:var(--c)}
+.deal li{display:grid;grid-template-columns:var(--n,1.02em) 1fr;gap:0 .32em;align-items:center;font-size:54px;min-height:1.12em}.deal li .w{justify-self:start}
+.deal li span+span{font-size:17px;line-height:1.36;letter-spacing:-.015em}
+.deal .c-v li{--n:1.44em}.deal .c-shift li{--n:.56em}.deal .win .w{color:var(--blue)}.deal .plus{font-size:17px;line-height:1.4;letter-spacing:-.015em;border-top:1.5px solid #cfd8e5;margin-top:14px;padding-top:14px;max-width:none}
+html[lang^=zh] .deal h4,html[lang^=zh] .deal li span+span,html[lang^=zh] .deal .plus{letter-spacing:0;line-height:1.55}
+/* her sentence, the code it became with subtitles, and the street from above: one second drives all three */
+.says .q0{font-size:17px;line-height:1.3;color:var(--dim)}.says .q0 b{color:var(--shift);font-weight:700}.says .q0 .at{color:#fff;font-variant-numeric:tabular-nums;font-weight:700;margin-right:.5em}
+.says .big{color:var(--shift);font-weight:700;font-size:clamp(27px,3vw,44px);line-height:1.09;letter-spacing:-.045em;margin-top:8px;max-width:none;text-wrap:balance}
+.says .big .tr{font-size:18px;font-weight:500;letter-spacing:0;margin-top:9px}
+.says .sit{font-size:clamp(18px,1.5vw,21px);line-height:1.35;font-weight:600;letter-spacing:-.025em;margin-top:5px;max-width:none}
+html[lang^=zh] .says .sit{letter-spacing:0;line-height:1.55}
+.says .aft{margin-top:20px;max-width:34em}.says .aft+.small{margin-top:12px}
+.ordr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px 48px;align-items:start;padding:46px 0}
+.ordr+.ordr{border-top:1px solid rgba(255,255,255,.2)}.reeled{padding:20px 0 0}.steps+.ordr{border:0;padding-top:70px}
+.ordr.only{grid-template-columns:minmax(0,1fr);padding:64px 0 40px}.ordr.only .aft{max-width:none}.ordr.only .big{font-size:clamp(34px,5vw,74px);line-height:1.02;letter-spacing:-.055em}
+html[lang^=zh] .ordr.only .big .tr{font-size:22px}
+.src{background:#0b0d12;border-radius:18px;padding:18px 20px 17px 12px;font:500 12.9px/1.5 Order,Menlo,monospace;letter-spacing:0;color:#8791a3}
+.src li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;border-radius:5px}
+.src .n{text-align:right;color:#566074}.src .c{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;padding-left:1.2em;text-indent:-1.2em}
+.src em{font-style:normal;color:#6d778a}
+.src .gl{font:500 15.5px/1.3 var(--en);letter-spacing:-.012em;color:#7d8696;padding:1px 0 8px}.src .gl span{grid-column:2}
+html[lang^=zh] .src .gl{letter-spacing:0}
+.src.on li,.src li.lit{color:#ffe6b4}.src.on em{color:#a5afc0}.src.on .gl,.src .gl.lit{color:#fff}.src li.lit .n,.src.on .n{color:#a08a5c}
+.src li.hot{background:var(--shift);color:#241a02}.src li.hot .n{color:#6b5110}.src .gl.hot{background:none;color:var(--shift);font-weight:600}
+.src mark{background:none;color:#ffdf9e}
+.view{margin-top:20px}
+.tell{min-height:96px}.tell .now2{font-size:clamp(19px,1.62vw,23px);line-height:1.34;letter-spacing:-.025em;font-weight:600;max-width:none;text-wrap:pretty}
+html[lang^=zh] .tell{min-height:100px}html[lang^=zh] .tell .now2{letter-spacing:0;line-height:1.55}
+.tell .own{margin-top:8px!important;color:var(--shift);font-size:18px;line-height:1.35}
+#map{display:block;width:100%;height:auto;margin:10px 0 0;border-radius:18px;background:#0a0b0e}
+#map text{font-family:var(--en);font-weight:700;letter-spacing:-.02em}
+#map .paint{fill:var(--paint);transition:opacity .5s}#map.dark .paint{opacity:.2}
+.hand{min-height:74px;padding-top:12px;font-size:16.5px;line-height:1.35;color:var(--shift);max-width:none!important}.hand .plate{font-size:19px;margin:5px 0 0;display:table}.hand .at{color:#fff;font-weight:700;font-variant-numeric:tabular-nums;margin-right:.4em}
+.steps{margin:26px calc(50% - 50vw) 0;padding:0 max(var(--side),calc(50vw - var(--wide)/2));display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:linear-gradient(90deg,rgba(0,0,0,.24),transparent 22%,transparent 80%,rgba(0,0,0,.3)),var(--paint);color:#160f02}
+.steps button{padding:11px 0 10px;line-height:1.05;min-width:0;opacity:.62;position:relative}
+.steps button .w{display:block;font-size:31px}.steps button span+span{display:block;font-size:14.5px;font-weight:700;letter-spacing:-.025em;margin-top:3px;white-space:nowrap}
+html[lang^=zh] .steps button span+span{letter-spacing:0}
+.steps button:hover{opacity:.9}.steps button[aria-current]{opacity:1}.steps button[aria-current]::before{content:"";position:absolute;left:0;top:-7px;width:54px;height:7px;background:#fff}
+.steps .go{opacity:1;align-self:center;justify-self:start;background:#160f02;color:#fff;border-radius:13px;padding:12px 18px;font-size:16px;font-weight:600;white-space:nowrap}
+.steps :focus-visible{outline-color:#160f02;outline-offset:-3px}
+.b .small{font-size:15.5px;color:var(--dim);margin-top:14px;line-height:1.55}
+/* one stripe of paint on a wet road: what was said stands above it, what was kept lies under it */
+.keep{padding-bottom:0}
+#breath{overflow:hidden;padding-top:clamp(40px,4.6vw,72px)}
+.lane{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:auto 60px auto;column-gap:34px;--n:4}
+.n3{--n:3}
+.lane::before,.lane::after{content:"";margin-inline:calc(50% - 50vw);background:radial-gradient(60% 160% at 72% 40%,rgba(255,232,180,.4),transparent 60%) 0 0/100% 60px no-repeat,linear-gradient(90deg,rgba(0,0,0,.24),transparent 22%,transparent 80%,rgba(0,0,0,.3)) 0 0/100% 60px no-repeat,linear-gradient(var(--paint),var(--paint)) 0 0/100% 60px no-repeat,linear-gradient(90deg,#000,transparent 26%,transparent 78%,#000) 0 60px/100% calc(100% - 60px) no-repeat,linear-gradient(180deg,rgba(240,168,48,.3),rgba(240,168,48,.09) 46%,transparent) 0 60px/100% calc(100% - 60px) no-repeat}
+.lane::before{grid-area:2/1/4/-1}.lane::after{display:none;grid-area:5/1/7/-1}
+.bit{display:grid;grid-row:1/4;grid-column:var(--i);grid-template-rows:subgrid;position:relative}
+.bit .tick{grid-row:2;color:#160f02;display:flex;align-items:baseline;align-self:center;gap:.55em;font-weight:700;font-size:19px;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.bit .tick .w{font-size:42px}
+.bit .up{grid-row:1;align-self:end;padding-bottom:20px}.bit .down{grid-row:3;padding:18px 0 30px;position:relative}
+.bit .down::before{content:attr(data-up);position:absolute;left:0;right:0;top:4px;transform:scaleY(-1);filter:blur(5px);opacity:.3;font-size:clamp(20px,1.95vw,28px);line-height:1.19;letter-spacing:-.036em;font-weight:700;color:var(--c);pointer-events:none}.bit .down>*{position:relative}
+.bit .verb{display:block;font-size:15.5px;line-height:1.2;margin-bottom:5px;opacity:.8}
+.bit .s,.bit .m{font-size:clamp(20px,1.95vw,28px);line-height:1.19;letter-spacing:-.036em;color:var(--c);text-wrap:pretty}
+.bit .s{font-weight:700}.bit .m{font-weight:500;opacity:.86}
+.bit .none{color:rgba(255,255,255,.4);font-weight:500}
+.bit .tr{font-size:15.5px;font-weight:500;letter-spacing:0;line-height:1.5;margin-top:.35em}
+html[lang^=zh] .bit .none{letter-spacing:0}
+.bit mark{color:#160f02;white-space:nowrap;background:linear-gradient(transparent 9%,var(--paint) 9% 95%,transparent 95%);padding:0 .13em;margin:0 -.13em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.bit .m:has(mark){opacity:1}
+.later{color:var(--dim);font-size:16px;margin-top:clamp(44px,5vw,76px);margin-bottom:clamp(20px,2.4vw,36px)}
+
+/* ---------- one question, and the end ---------- */
+#end{padding:clamp(90px,12vw,170px) 0 0}
+#ask{margin:0 auto;width:min(760px,100%);padding:28px 34px 34px;position:relative}
+#ask .row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+#ask .row .prog{width:170px;--h:18px}
+#ask .row b{white-space:nowrap;font-size:17px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#ask h2{font-weight:600;font-size:clamp(38px,5vw,56px);letter-spacing:-.045em;margin:26px 0 12px;line-height:1.05}
+html[lang^=zh] #ask h2{letter-spacing:0;line-height:1.2;font-size:clamp(33px,4.4vw,48px)}
+#ask p{font-size:clamp(18px,2vw,22px);line-height:1.4;letter-spacing:-.02em;color:var(--grey)}
+html[lang^=zh] #ask p{letter-spacing:0;line-height:1.6}
+#ask p.dr{color:var(--ink);font-weight:500}
+#ask .one{display:inline-block;background:linear-gradient(180deg,#ffd270,#ffc454);color:#342200;font-weight:700;border-radius:99px;padding:0 .55em;margin-left:.3em}
+#ask .two{margin-top:26px}
+#ask .two button{transition:transform .12s,background .15s,color .15s}
+#ask .two .y{background:linear-gradient(180deg,#4a84ff,var(--blue));color:#fff}
+#ask .two .y small{color:#dee9ff}
+#ask .two .n{background:linear-gradient(180deg,#fff,#f5f7fb);color:var(--ink);box-shadow:0 0 0 2px #c6cfdc}
+#ask .two .n small{color:var(--grey)}
+#ask .two button:hover{filter:brightness(1.06)}#ask .two .n:hover{box-shadow:0 0 0 3px var(--blue)}
+#ask .two button:active{transform:scale(.98)}
+#ask .two .n:active{background:var(--ink);color:#fff}
+.after{min-height:92px;max-width:760px;margin:26px auto 0;font-size:21px;line-height:1.35;letter-spacing:-.022em;text-align:center;color:var(--shift);font-weight:600}
+.black{position:fixed;inset:0;z-index:60;background:#000}
+.bye{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px 60px;align-items:center;margin-top:clamp(50px,8vw,110px);padding-bottom:70px}
+.bye h2{font-size:clamp(28px,3.4vw,48px)}
+.bye p{margin-top:12px;max-width:34em;color:rgba(255,255,255,.8)}
+footer{border-top:1px solid rgba(255,255,255,.2);padding:26px 0 84px;font-size:14.5px;line-height:1.6;color:var(--dim)}
+footer p+p{margin-top:4px}
+
+/* after RESTART nothing of her is left on this page */
+html.gone .c-shift,html.gone .shift-only{visibility:hidden}html.gone #orders{display:none}
+html.gone .mind.c-shift{visibility:visible;color:var(--dim)}
+html.gone .mind.c-shift>*{visibility:hidden}
+html.gone .mind.c-shift::before{content:attr(data-gone);display:block;font-size:20px;line-height:1.4;grid-column:1/-1}
+
+@media (max-width:1100px){
+  .four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .minds{gap:28px}
+  .deal{gap:28px}.steps button .w{font-size:25px}.steps button span+span{font-size:12.5px}
+  .n4{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto 60px auto auto 60px auto}.n4::after{display:block}.n4 .bit{grid-column:var(--c2);grid-row:var(--r2)/span 3}.n4 .bit:nth-child(n+3) .up{padding-top:52px}
+  .about .got{font-size:18px}
+  #ruler .mk{font-size:0;padding:0;width:14px;height:14px;top:12px}
+  #ruler .mk::after{height:60px}
+  #ruler .bars{--pitch:9.2px}
+}
+/* the opening stands on end: title, film, road, button */
+@media (max-width:820px){
+  body{font-size:16.5px}
+  #deck{display:flex;flex-direction:column}
+  .slot{order:-3;height:56.25vw}
+  .title{display:contents}
+  #deck.play .title{opacity:1;visibility:visible}
+  .logo{order:-5;width:auto;padding:44px var(--side) 0}
+  .tag{order:-4;padding:0 var(--side) 24px;text-wrap:balance}.tag span{text-wrap:balance}
+  .road{order:-2;height:44vw}
+  #play{order:-1;align-self:flex-start;margin:calc(-44vw + 20px) var(--side) 0;position:relative;z-index:3}
+  .sub{order:0;padding:0 var(--side);margin:max(20px,calc(44vw - 92px)) 0 0;max-width:38em;text-shadow:none}
+  #who{order:1;padding-top:54px}
+  h1{font-size:min(20.6vw,150px);white-space:normal;line-height:.86}
+  .tbar{display:flex;align-items:center;gap:12px}.tbar .prog{--h:15px;flex:1}.tbar b{position:static;font-size:18px;min-width:2.6em}
+  .tag{font-size:clamp(20px,5.9vw,34px)}
+  .shade{display:none}
+  #hello{left:var(--side);right:auto;width:min(480px,100vw - 2*var(--side));top:auto;bottom:auto;padding:20px 22px 18px;border-radius:28px;z-index:14}
+  #hello .in{gap:2px 18px;margin:14px 0 12px}#hello .legs{width:46px;height:88px}
+  .head,#who .head,.head.broad{grid-template-columns:minmax(0,1fr);margin-bottom:24px;gap:14px}
+  .head.broad{margin:48px 0 0}#who .lead{max-width:38em}
+  .plan{gap:22px;padding:15px}.info{padding-right:6px}
+  #later{font-size:14px;grid-column:1/-1;grid-row:auto;max-width:none;padding-top:10px}
+  .minds{gap:22px}.about .got{font-size:16.5px}.ans{grid-template-columns:minmax(0,1fr)}.ans .plate{justify-self:start}
+  .b{grid-template-columns:minmax(0,1fr);padding:38px 0;gap:22px}
+  .deal{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.deal>.win{grid-column:1/-1}.deal>div{padding-top:0}
+  .ordr{grid-template-columns:minmax(0,1fr);gap:22px;padding:36px 0}.reeled{padding:10px 0 0}.steps+.ordr{padding-top:50px}.ordr.only{padding:46px 0 26px}.tell,html[lang^=zh] .tell{min-height:112px}
+  .steps{position:sticky;bottom:24px;z-index:9;overflow-x:auto;scrollbar-width:none;grid-auto-columns:max-content;gap:24px;margin-top:18px}.steps button{min-width:max-content}.steps::-webkit-scrollbar{display:none}.steps .go{position:sticky;left:0;z-index:2;order:-1;box-shadow:0 0 0 10px var(--paint),-26px 0 0 12px var(--paint)}
+  .bye{grid-template-columns:minmax(0,1fr);padding-bottom:50px}.bye .btn{justify-self:start}
+}
+/* a phone: the film stays on top while the night runs under it */
+@media (max-width:640px){
+  .slot{position:sticky;top:0;z-index:12}
+  #toast{left:12px;bottom:38px;font-size:15.5px;max-width:calc(100vw - 24px);white-space:normal}
+  #lang{top:auto;bottom:38px;right:12px;transition:transform .22s}#lang.away{transform:translateY(110px)}
+  .plan{display:block;padding:13px 18px 15px;margin:0 -4px;border-radius:26px}
+  .dock,#later{display:none}
+  .info{padding:0;display:block}
+  .info .top{font-size:15px}
+  #state{margin-top:4px;font-size:16px}
+  #count{margin:0 0 6px;font-size:46px}#told .plate{font-size:19.5px}
+  #ruler{height:82px;margin-top:12px}#ruler .bars{top:24px;height:42px;--pitch:8.6px}
+  #ruler .mk{top:2px}#ruler .mk::after{height:44px}
+  #ruler .now{top:18px;bottom:10px}#ruler .now::before{top:27px}
+  .minds{grid-template-columns:minmax(0,1fr);gap:0;padding-top:4px}
+  .mind,html[lang^=zh] .mind{border-top:1px solid rgba(255,255,255,.22);padding:14px 0 16px;min-height:150px}
+  html .minds .mind:first-child{border-top:0}
+  .mind h3{font-size:22px}
+  .mind.none,html[lang^=zh] .mind.none{display:grid;grid-template-columns:7.2em minmax(0,1fr);align-items:center;min-height:0;padding:9px 0 10px}
+  .mind.none h3{font-size:19px}.mind.none .about{margin:0;display:flex;flex-direction:column}.mind.none .q{font-size:13.5px;line-height:1.2}.mind.none .no{font-size:30px;margin:0}.mind.none .last{display:none}
+  .mind .bio{display:none}
+  .about,html[lang^=zh] .about{min-height:0;margin-top:3px}
+  .about .got{font-size:17.5px}
+  .ans{grid-template-columns:auto minmax(0,1fr)}
+  .last{font-size:14.5px;margin-top:6px}
+  .stripe .wrap{padding-top:14px;padding-bottom:14px}
+  .four{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x proximity;padding-top:26px;padding-bottom:34px;scroll-padding-left:var(--side);scrollbar-width:none}
+  .four::-webkit-scrollbar{display:none}
+  .four .cell{flex:0 0 min(74vw,330px);scroll-snap-align:start}
+  .cell .w{font-size:56px}
+  .four.no{display:grid;grid-template-columns:minmax(0,1fr);gap:0;overflow:visible;padding-left:0;padding-right:0}
+  .four.no .cell{border-top:1px solid rgba(255,255,255,.22);padding:20px 0 14px}
+  .no .huge{font-size:clamp(33px,9.6vw,46px)}
+  .ask{padding:20px 18px 20px}.ask .l{font-size:18px}
+  .two{gap:9px}.two>*{padding:14px 8px 13px;border-radius:16px}
+  .eyes>div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .lane{display:block}html .lane::before,html .lane::after{display:none}
+  .bit{display:flex;flex-direction:column}.bit .up,.bit .tick,.bit .down{align-self:stretch}.bit+.bit{margin-top:40px}
+  .bit .up{padding-bottom:13px}.bit .down{order:3;padding-top:13px}.bit .s,.bit .m{font-size:23px}
+  .bit .tick{order:2;margin:0 calc(-1*var(--side));padding:8px var(--side) 7px;font-size:17px;background:linear-gradient(90deg,rgba(0,0,0,.2),transparent 30%,transparent 74%,rgba(0,0,0,.26)),var(--paint);box-shadow:0 50px 60px -26px rgba(240,168,48,.3)}.bit .tick .w{font-size:33px}
+  html.gone .bit.c-shift .tick{visibility:visible;color:transparent}
+  .src{font-size:11px;margin:0 -6px;padding:14px 12px 13px 4px}.src li{grid-template-columns:22px minmax(0,1fr);gap:8px}.src .gl{font-size:14.5px}
+  .deal{grid-template-columns:minmax(0,1fr);gap:26px}.deal li{font-size:46px}.deal li span+span{font-size:15.5px}.deal>.win{padding:19px 20px 21px;border-radius:26px}.deal .plus{font-size:15.5px}
+  .says .big .tr{font-size:16px}.tell,html[lang^=zh] .tell{min-height:150px}#map{margin:4px calc(-1*var(--side)) 0;width:calc(100% + 2*var(--side));border-radius:0}.hand{font-size:15px;min-height:74px}
+  #ask{padding:22px 20px 22px;border-radius:28px}
+  #ask .row .prog{width:86px}#ask .row{gap:8px}
+}
+@media (max-width:640px) and (max-height:480px){.slot{position:relative}}
+@media (min-width:821px) and (max-height:760px){.title{top:58px}.sub{display:none}.tag{margin-bottom:18px}}
+/* a low window: the watch and three times nothing still stand in one view */
+@media (min-width:821px) and (max-height:820px){
+  #who{padding-top:16px}#who .head{margin-bottom:16px}#who h2{font-size:clamp(32px,3.6vw,46px)}
+  .plan{grid-template-columns:minmax(0,31%) minmax(0,1fr);padding:14px}.info{padding-top:2px}
+  #run{padding:10px 16px}#count{font-size:clamp(46px,4.6vw,64px);margin:2px 0 6px}
+  #ruler{margin-top:14px;height:104px}#ruler .bars{top:38px;height:48px}#ruler .now{top:31px;bottom:12px}#ruler .now::before{top:31px}
+  .minds{padding-top:6px}.mind .bio{display:none}.about{margin-top:6px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+/* the plate above the street, for the three rooms: the name of the site, and right behind it the three films (films.py, .fx-films), at the same place in every room and on the front page.
+   Everything here begins with #sitebar or .sb-: nothing of the room comes in, nothing of this goes out. 46px high and called #sitebar, because the rooms reckon with that; --sb-keep is the place on the right where the room's own buttons stand. */
+@font-face{font-family:"Nwt Street";font-weight:800;font-display:swap;src:url(../fonts/Street.woff2) format("woff2")}
+@font-face{font-family:"Nwt StreetHan";font-weight:800;font-display:swap;src:url(../fonts/StreetHan.woff2) format("woff2")}
+@font-face{font-family:"Nwt Plate";font-weight:600;font-display:swap;src:url(../fonts/Plate.woff2) format("woff2")}
+#sitebar,#sitebar .sb-home,#sitebar .sb-home *{all:revert;box-sizing:border-box}
+#sitebar{position:sticky;top:0;z-index:36;display:flex;align-items:center;gap:12px;height:46px;margin:0;padding:0 var(--sb-keep,74px) 0 max(12px,env(safe-area-inset-left));overflow:hidden;background:#050506;box-shadow:inset 0 -1px 0 rgba(245,240,228,.2);color:#F5F0E4;font:800 19px/1 "Nwt Street","Nwt StreetHan",Impact,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-style:normal;letter-spacing:0;word-spacing:0;text-transform:none;text-align:left;text-indent:0;text-shadow:none;white-space:nowrap;-webkit-font-smoothing:antialiased;-webkit-text-stroke:0;-webkit-tap-highlight-color:transparent;transition:transform .2s}
+#sitebar.sb-away{transform:translateY(-110%)}
+html[lang^=zh] #sitebar .sb-en,html:not([lang^=zh]) #sitebar .sb-zh{display:none}
+#sitebar>*{flex:none}
+#sitebar .sb-home i{font-style:normal}
+#sitebar .sb-home{color:inherit;text-decoration:none;cursor:pointer;padding:14px 0}
+#sitebar .sb-home:hover{color:#FFCC32}
+#sitebar .sb-home:focus-visible{outline:3px solid #FFCC32;outline-offset:-2px;border-radius:5px}
+/* a telephone: the name in two lines, like a small street sign */
+@media (max-width:760px){
+#sitebar{gap:8px;padding-left:max(12px,env(safe-area-inset-left))}
+#sitebar .sb-home i{display:block}
+#sitebar .sb-home{font-size:14.5px;line-height:.98;padding:8px 0}
+}
+@media (max-width:374px){#sitebar{gap:5px;padding-left:9px}#sitebar .sb-home{font-size:13px}}
+@media (max-width:340px){#sitebar{padding-left:6px}}
+@media (prefers-reduced-motion:reduce){#sitebar,#sitebar *{transition:none}}
+#sitebar{--sb-keep:86px}@media (max-width:640px){#sitebar{--sb-keep:72px}}
+/* the three films lead to one another: the switch in the bar, the film that comes next, the two others. Shared by the main page and the rooms; the markup is in films.py */
+/* not the drawings: for Chrome the line of a path is a property as well, and revert would take it away */
+.fx-films,.fx-films :where(:not(svg,svg *)),.fx-next,.fx-next :where(:not(svg,svg *)),.fx-pair,.fx-pair :where(:not(svg,svg *)){all:revert;box-sizing:border-box}
+html[lang^=zh] .fx-en,html:not([lang^=zh]) .fx-zh{display:none!important}
+.fx-films,.fx-next,.fx-pair{--fx-shout:Street,"Nwt Street",StreetHan,"Nwt StreetHan",Impact,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--fx-plate:Plate,"Nwt Plate","Arial Narrow","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;letter-spacing:0;text-transform:none;text-align:left}
+html[lang^=zh] :is(.fx-films,.fx-next,.fx-pair){--fx-shout:StreetHan,"Nwt StreetHan",Street,"Nwt Street","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
+.fx-films a,.fx-next,.fx-pair a{color:#F5F0E4;text-decoration:none;cursor:pointer}
+.fx-films svg,.fx-next svg,.fx-pair svg{display:block}
+
+/* ---------- the switch: three tabs of enamel, the lit one is the film one is in ---------- */
+.fx-films{display:flex;flex:none;border-radius:7px;background:#1b1a1d;padding:3px;box-shadow:0 0 0 1px rgba(245,240,228,.26)}
+.fx-films a{display:flex;align-items:center;justify-content:center;min-height:30px;padding:0 11px;border-radius:5px;font:800 16px/1 var(--fx-shout);white-space:nowrap;color:rgba(245,240,228,.78);transition:color .12s}
+.fx-films a:hover{color:#FFCC32}
+.fx-films a[aria-current]{background:#F5F0E4;color:#0a0a0b;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 0 14px rgba(245,240,228,.35)}
+.fx-films a:focus-visible,.fx-next:focus-visible,.fx-pair a:focus-visible{outline:3px solid #FFCC32;outline-offset:2px}
+
+/* ---------- the names, each in its own lettering ---------- */
+.fx-name{display:block;font:800 44px/.92 var(--fx-shout);white-space:nowrap}
+.fx-ring{color:#FFF6E6}.fx-ring b{font-weight:inherit;color:#FFCC32;text-shadow:0 0 14px rgba(255,190,40,.55)}
+.fx-drive{color:rgba(255,140,50,.10);-webkit-text-stroke:.042em #fff6ea;letter-spacing:.02em;filter:drop-shadow(0 0 .05em rgba(255,150,60,1)) drop-shadow(0 0 .22em rgba(255,110,30,.9))}
+.fx-update{color:#F5F0E4}.fx-update span{display:inline-block}.fx-update span::after{content:"";display:block;height:.10em;margin-top:.10em;border-radius:1em;background:linear-gradient(90deg,#3b82ff 97%,rgba(220,228,240,.35) 97%)}
+
+/* ---------- what can be pressed is gold and rings ---------- */
+.fx-go{display:flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;border-radius:13px;background:#FFCC32;color:#140d00;box-shadow:0 0 0 4px rgba(0,0,0,.55),0 0 0 6px rgba(255,204,50,.85),0 0 0 10px rgba(0,0,0,.35),0 0 0 11.5px rgba(255,204,50,.4)}
+.fx-go svg{width:18px;height:20px;margin-left:3px}
+@media (hover:hover){:is(.fx-next,.fx-pair a):hover .fx-go{filter:brightness(1.12);box-shadow:0 0 0 4px rgba(0,0,0,.55),0 0 0 7px rgba(255,204,50,1),0 0 0 13px rgba(0,0,0,.35),0 0 0 15px rgba(255,204,50,.55)}.fx-pair a:hover img{filter:brightness(1.16)}}
+.fx-next em,.fx-pair em{font:600 17px/1.1 var(--fx-plate);font-style:normal;color:rgba(245,240,228,.8);white-space:nowrap}
+
+/* ---------- at the end of a film: the one that comes next ---------- */
+.fx-next{display:flex;align-items:stretch;gap:0;width:min(520px,calc(100vw - 32px));height:148px;overflow:hidden;border-radius:12px;background:#0b0a0d;box-shadow:0 0 0 2px #FFCC32,0 14px 50px rgba(0,0,0,.8);position:relative}
+.fx-next[hidden]{display:none}
+.fx-next img{width:46%;height:100%;object-fit:cover;flex:none}
+.fx-next .fx-tell{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:9px;min-width:0;flex:1;padding:0 12px 0 18px}
+.fx-next small{font:800 20px/1 var(--fx-shout);color:#FFCC32}
+.fx-next .fx-name{font-size:42px}.fx-next .fx-update{font-size:33px}
+.fx-next .fx-go{position:absolute;left:calc(46% - 66px);bottom:18px}
+@media (max-width:520px){.fx-next{height:122px}.fx-next img{width:42%}.fx-next .fx-tell{gap:7px;padding:0 8px 0 14px}.fx-next small{font-size:18px}.fx-next .fx-name{font-size:36px}.fx-next .fx-update{font-size:27px}.fx-next .fx-go{left:14px;bottom:14px;width:38px;height:38px;border-radius:11px}.fx-go svg{width:15px;height:17px}}
+
+/* ---------- the two others: posters with their names on them ---------- */
+.fx-pair{display:block;margin:0}
+.fx-pair>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px}
+.fx-pair .fx-also{margin:0 0 14px;font:800 30px/1 var(--fx-shout);color:#F5F0E4}
+.fx-pair a{display:block;min-width:0;border-radius:10px}
+.fx-pair .fx-pic{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#0b0a0d;box-shadow:0 0 0 1px rgba(245,240,228,.22)}
+.fx-pair .fx-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(0,0,0,.78))}
+.fx-pair img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .15s}
+.fx-pair .fx-pic .fx-name{position:absolute;z-index:1;left:18px;bottom:16px;font-size:clamp(34px,5vw,72px)}.fx-pair .fx-pic .fx-update{font-size:clamp(27px,3.9vw,56px)}
+.fx-pair .fx-pic .fx-go{position:absolute;z-index:1;right:22px;bottom:22px}
+.fx-pair .fx-tell{display:block;padding:13px 2px 0}
+.fx-pair .fx-line{display:block;font:600 21px/1.22 var(--fx-plate);color:#F5F0E4}html[lang^=zh] .fx-pair .fx-line{font-weight:500;font-size:17px;line-height:1.5}
+.fx-pair .fx-tell em{display:block;margin-top:6px}
+@media (max-width:620px){.fx-pair>div{grid-template-columns:minmax(0,1fr)}.fx-pair .fx-pic .fx-name{font-size:50px}.fx-pair .fx-pic .fx-update{font-size:40px}}
+/* the slim row: a small picture, the name beside it */
+.fx-small>div{gap:12px 22px}
+.fx-small .fx-also{font-size:22px;margin-bottom:11px;color:rgba(245,240,228,.86)}
+.fx-small a{display:flex;align-items:stretch;gap:0;overflow:hidden;background:rgba(8,8,10,.78);box-shadow:0 0 0 1px rgba(245,240,228,.24)}
+.fx-small .fx-pic{flex:none;width:186px;aspect-ratio:auto;border-radius:0;box-shadow:none}.fx-small .fx-pic::after{background:linear-gradient(90deg,transparent 60%,rgba(8,8,10,.78))}
+.fx-small a[data-film=drive] img{object-position:88% 50%}.fx-small .fx-pic .fx-go{left:16px;right:auto;bottom:16px;width:36px;height:36px;border-radius:10px}.fx-small .fx-go svg{width:14px;height:16px}
+.fx-small .fx-tell{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:baseline;gap:7px 12px;flex:1;min-width:0;padding:15px 16px 15px 14px}
+.fx-small .fx-name{font-size:34px}.fx-small .fx-update{font-size:27px}
+.fx-small .fx-tell em{margin:0;grid-column:2;grid-row:1}
+.fx-small .fx-line{grid-column:1/-1;font-size:18px}html[lang^=zh] .fx-small .fx-line{font-size:15.5px;line-height:1.45}
+@media (hover:hover){.fx-small a:hover{box-shadow:0 0 0 2px #FFCC32}}
+@media (max-width:620px){.fx-small .fx-pic{width:118px}.fx-small .fx-pic .fx-go{left:12px;bottom:12px;width:30px;height:30px;border-radius:9px}.fx-small .fx-go svg{width:12px;height:14px}.fx-small .fx-tell{padding:12px 12px 12px 10px;gap:6px 8px}.fx-small .fx-name{font-size:30px}.fx-small .fx-update{font-size:24px}.fx-small .fx-line{font-size:17px}.fx-small .fx-tell em{font-size:16px}html[lang^=zh] .fx-small .fx-line{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.fx-films a,.fx-pair img{transition:none}}
+
+@media (max-width:760px){#sitebar .fx-films a{min-height:34px;padding:0 8px;font-size:13.5px;line-height:.98;text-align:center;white-space:normal}html:not([lang^=zh]) #sitebar .fx-films [data-film=ring]{width:calc(2.35em + 16px)}#sitebar .fx-films [data-film=update]{width:calc(2.95em + 16px)}}@media (max-width:374px){#sitebar .fx-films{padding:2px}#sitebar .fx-films a{padding:0 6px;font-size:12.5px}html:not([lang^=zh]) #sitebar .fx-films [data-film=ring]{width:calc(2.35em + 12px)}#sitebar .fx-films [data-film=update]{width:calc(2.95em + 12px)}}@media (max-width:340px){#sitebar .fx-films a{padding:0 4px;font-size:12px}html:not([lang^=zh]) #sitebar .fx-films [data-film=ring]{width:calc(2.35em + 8px)}#sitebar .fx-films [data-film=update]{width:calc(2.95em + 8px)}}
+@media (min-width:821px){.slot{height:min(56.25vw,calc(100vh - 80px))}#hello{top:calc(min(56.25vw,100vh - 80px)*.45)}}@media (min-width:641px){#lang{top:6px;z-index:41}}@media (max-width:640px){#lang{top:6px;bottom:auto;right:12px;z-index:41;padding:10px 13px;background:#1b1a1d}#lang.away{transform:none}#sitebar.sb-away~#lang:not(:focus-visible){transform:translateY(-60px)}}@media (max-width:640px){.slot{transition:top .2s}#sitebar:not(.sb-away)~#deck .slot{top:46px}}#film .sb-end{position:absolute;z-index:4;right:var(--side);bottom:12%;pointer-events:none}#film .fx-next{pointer-events:auto}.title{pointer-events:none}.title .btn{pointer-events:auto}#film.docked .sb-end{left:0;right:0;bottom:58px;display:grid;justify-items:center}@media (max-width:820px){#film .sb-end{inset:0;display:grid;place-items:center}}#end .fx-pair{margin:clamp(50px,8vw,110px) 0 70px}#who{overflow-x:clip}
+</style>
+</head>
+<body>
+<nav id="sitebar" aria-label="Films"><a class="sb-home" href="../index.html"><span class="sb-en"><i>NOBODY</i> <i>WROTE THIS</i></span><span class="sb-zh"><i>没人</i><i>写过</i></span></a><span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="../index.html#film" data-film="ring"><span class="fx-en">LET IT RING</span><span class="fx-zh">别接</span></a><a href="../drive/index.html" data-film="drive">DRIVE</a><a href="../update/index.html" data-film="update" aria-current="true">DRIVER UPDATE</a></span></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="knee" viewBox="0 0 40 40"><path d="M11 7 25 18 15 34" fill="none" stroke="#2268ff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="18" r="8.4" fill="none" stroke="#2268ff" stroke-width="4.2"/><circle cx="25" cy="18" r="4" fill="#fff"/></symbol>
+<symbol id="legs" viewBox="0 0 98 198"><g fill="none" stroke="#cdd5e2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 18h58" stroke-width="32"/><path d="M25 24 23 94" stroke-width="33"/><path d="M73 24 71 94" stroke-width="33"/><path d="M23 94 20 178" stroke-width="22"/><path d="M71 94 68 178" stroke-width="22"/><path d="M20 187h18M68 187h18" stroke-width="22"/></g><g fill="none" stroke="#fff" stroke-width="3.6"><circle cx="23" cy="95" r="6.4"/><circle cx="71" cy="95" r="6.4"/></g></symbol></svg>
+
+<div id="pill" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="prog"><i></i></div><b>0 %</b></div>
+<div id="toast" class="win" aria-hidden="true"></div>
+<button id="lang">中文</button>
+
+<main id="deck">
+  <div class="slot" id="slot">
+    <div id="film">
+      <video id="vid" preload="none" playsinline poster="media/poster.jpg" src="media/driver_update.mp4"></video>
+      <img class="still" id="still" src="media/poster.jpg" alt="">
+      <div class="shade"></div>
+      <span class="sb-end" data-of="#vid"><a class="fx-next" href="../index.html#film" data-film="ring" aria-label="LET IT RING 别接" hidden><img src="../media/cab.jpg" alt="" loading="lazy"><span class="fx-tell"><small><span class="fx-en">Next film</span><span class="fx-zh">下一部</span></small><span class="fx-name fx-ring" aria-hidden="true"><span class="fx-en">LET IT <b>RING</b></span><span class="fx-zh">别<b>接</b></span></span><em><span class="fx-en">5 min</span><span class="fx-zh">5 分钟</span></em></span><i class="fx-go"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M1 0v22l18-11z" fill="currentColor"/></svg></i></a></span>
+      <p class="lost" id="lost" hidden><span class="en">The film did not come through. Press play again.</span><span class="zh">片子没加载出来，再按一次播放。</span></p>
+    </div>
+  </div>
+  <header class="title" id="title">
+    <div class="logo"><h1>DRIVER UPDATE</h1>
+    <div class="tbar" id="tbar" aria-hidden="true"><div class="prog"><i></i></div><b>0 %</b></div></div>
+    <p class="tag"><span class="en">Everything that happens tonight is planned.</span><span class="en">They are the only ones who don’t know.</span><span class="zh">今晚发生的一切，都是安排好的。</span><span class="zh">只有他们三个蒙在鼓里。</span></p>
+    <p class="sub"><span class="en">A film shot inside Cyberpunk 2077. V, the ghost who drives her cab and the man who ran from her last night are three AI minds. We set what the city does to them, and when. Nobody wrote their words, or the ending.</span><span class="zh">在《赛博朋克 2077》里拍的一部短片。V、替她开出租车的幽灵、昨晚从她面前逃走的那个人，是三个 AI。这座城市对他们做什么、几时做，由我们定。台词没人写，结局也没人写。</span></p>
+    <button class="btn" id="play"><span class="en">Play the film</span><span class="zh">播放影片</span><small id="long"></small></button>
+  </header>
+  <div class="win" id="hello" hidden aria-hidden="true">
+    <div class="top"><span class="maker" style="color:inherit"><svg><use href="#knee"/></svg>DYNALAR</span><span>Driver update</span></div>
+    <div class="in"><svg class="legs"><use href="#legs"/></svg><strong><span class="en">Updating this page to 2.0</span><span class="zh">正在将本页升级到 2.0</span></strong><p><span class="en">Please do not scroll.</span><span class="zh">请勿滚动。</span></p><p id="helloMore"></p></div>
+    <div class="row"><div class="prog"><i></i></div><span>0 %</span></div>
+    <p class="note"><span class="en">Your calls are on hold.</span><span class="zh">您的来电已转为等待。</span></p>
+  </div>
+  <div class="road" aria-hidden="true"><svg id="road" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMin meet"></svg></div>
+
+  <section id="who">
+    <div class="wrap">
+      <div class="head"><h2><span class="en">Who knows what</span><span class="zh">谁知道什么</span></h2>
+      <p class="lead"><span class="en">The night of the film, second by second. The white window is ours: we know what is coming. On the road below stands who knows of it by then, and what they do about it. Drag the stripes, or press play.</span><span class="zh">片子里的那一夜，一秒一秒摆在这儿。白窗口是我们的：要来什么、几时来，我们都知道。下面的马路上，看得到每一秒谁已经知道了，又是怎么办的。拖动斑马线，或者直接播放。</span></p></div>
+      <div class="win plan">
+        <div class="dock" id="dock"></div>
+        <div class="info">
+          <div class="top"><span><b id="clock">0:00.0</b> <span class="en">into the night</span><span class="zh">这一夜过到这里</span></span><button id="run"></button></div>
+          <p id="state"></p><h3 id="ename"></h3><p id="count"></p><p id="told"></p><ol id="later"></ol>
+        </div>
+      </div>
+    </div>
+    <div id="ruler" role="slider" tabindex="0" aria-valuemin="0"><div class="bars"></div><div class="bars lit"></div><div class="now"></div></div>
+    <div class="wrap minds" id="minds"></div>
+  </section>
+</main>
+
+<section id="nights">
+  <div class="wrap head"><h2><span class="en">The same night, four times</span><span class="zh">同一夜，<wbr>演了四遍</span></h2>
+  <p class="lead"><span class="en">Four times they walked onto this crossing, and four times the same things came. The stripes are ours. Between them stands what came of it: who moved first, after how many seconds, and what was said.</span><span class="zh">他们四次走上这个路口，来的都是同样的事。斑马线是我们画的，线与线之间，是后来发生的事：谁先动，用了几秒，说了什么。</span></p></div>
+  <div id="table"></div>
+  <div class="wrap">
+    <div class="win ask">
+      <span class="maker"><svg aria-hidden="true"><use href="#knee"/></svg>DYNALAR</span>
+      <p class="l"><span class="en">You have postponed this update</span><span class="zh">这个更新，您已经推迟了</span></p><p class="big"><span class="en">31 times.</span><span class="zh">31 次</span></p>
+      <div class="two"><div class="off"><span class="en">Restart</span><span class="zh">重启</span><small><span class="en">legs on, driver deleted</span><span class="zh">腿恢复，司机删除</span></small></div><div class="down"><span class="en">Not tonight</span><span class="zh">今晚不了</span><small><span class="en">driver stays, legs stay off</span><span class="zh">司机留下，腿继续停用</span></small></div></div>
+    </div>
+    <div class="head broad"><h2><span class="en">One button, four ways of saying no</span><span class="zh">同一个按钮，<wbr>四种说“不”的说法</span></h2><p class="lead"><span class="en">The driver is Night Shift. For 31 nights V put this update off and never said a word about it. Night Shift learns that here, as the question comes up. All four nights V pressed the same button.</span><span class="zh">“司机”就是夜班。这个更新 V 推迟了 31 个晚上，一个字都没跟她提过。夜班是看到这个问题才知道的。四个晚上，V 按的都是同一个按钮。</span></p></div>
+    <div class="four no" id="no"></div>
+    <div class="once"><p id="once"></p></div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2><span class="en">How it works</span><span class="zh">怎么做到的</span></h2>
+    <div class="b">
+      <div><h3><span class="en">We plan the city, not the people</span><span class="zh">我们安排的是城市，<wbr>不是人</span></h3>
+      <p><span class="en">Each thing that comes is something Night City would do by itself, and each one brings the next. Nobody explains it to the three. It simply happens to them, at a second we have set.</span><span class="zh">来的每一件事，都是夜之城自己干得出来的，而且一件引出下一件。没有人向他们解释。到了我们定好的那一秒，事情就落到他们头上。</span></p></div>
+      <ol class="chain" id="chain"></ol>
+    </div>
+    <div class="b">
+      <div><h3><span class="en">Everybody has only their own eyes</span><span class="zh">每个人只有自己的一双眼睛</span></h3>
+      <p><span class="en">V, Night Shift and the Tyger Claw are three separate minds. In the film each of them is a large language model, and each gets only what a person on that spot would see, hear, read or feel, in plain words, at the moment it happens.</span><span class="zh">V、夜班和虎爪是三个分开的脑子。片子里每一个背后都是一个大模型，每一个都只拿到站在那个位置的人看得见、听得见、读得到、感觉得到的东西，用大白话写成，事情一发生就送到。</span></p>
+      <p><span class="en">What to say is not in it. When two men creep up behind the Tyger Claw, V and Night Shift are told. He is not. He is looking at V.</span><span class="zh">该说什么，里面没有。两个人摸到虎爪背后时，V 和夜班收到了消息，他没有。他正看着 V。</span></p></div>
+      <div class="eyes" id="eyes"></div>
+    </div>
+    <div class="b wide">
+      <h3><span class="en">Who decides what</span><span class="zh">什么归谁定</span></h3>
+      <div class="deal" id="deal"></div>
+    </div>
+    <div class="shift-only" id="prg">
+      <div class="b">
+        <h3><span class="en">Night Shift has no hands, so she writes programs</span><span class="zh">夜班没有手，<wbr>所以她写程序</span></h3>
+        <div><p><span class="en">Everything goes straight through her. What she can move is a cab, and she moves it with sentences. Most are a single move. <span id="howmany"></span></span><span class="zh">什么东西都能从她身上穿过去。她能动的只有一辆出租车，靠的是一句句话。多数时候一句话就是一个动作。<span id="howmanyz"></span></span></p></div>
+      </div>
+      <div id="orders"></div>
+    </div>
+    <div class="b keep">
+      <h3><span class="en">What they think, they keep</span><span class="zh">心里话，<wbr>只留给自己</span></h3>
+      <div><p><span class="en">Every time one of the three is asked, the answer comes in one breath and has three lines at most: what it does, what it says, and one thing it does not say.</span><span class="zh">每问到一次，他们都是一口气作答，最多三行：做什么，说什么，还有一件不说出口的事。</span></p>
+      <p id="unsaid"></p><p id="lead"></p></div>
+    </div>
+  </div>
+  <div id="breath"></div>
+</section>
+
+<section id="end">
+  <div class="wrap">
+    <div class="win" id="ask">
+      <div class="row"><span class="maker"><svg aria-hidden="true"><use href="#knee"/></svg>DYNALAR</span><span style="display:flex;align-items:center;gap:10px"><span class="prog"><i></i></span><b>99 %</b></span></div>
+      <div id="qbody" aria-live="polite"></div>
+    </div>
+    <p class="after" id="after" aria-live="polite"></p>
+    <nav class="fx-pair" aria-label="Two more films"><p class="fx-also"><span class="fx-en">Two more films</span><span class="fx-zh">另外两部</span></p><div><a href="../index.html#film" data-film="ring" aria-label="LET IT RING 别接"><span class="fx-pic"><img src="../media/cab.jpg" alt="" loading="lazy"><span class="fx-name fx-ring" aria-hidden="true"><span class="fx-en">LET IT <b>RING</b></span><span class="fx-zh">别<b>接</b></span></span><i class="fx-go"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M1 0v22l18-11z" fill="currentColor"/></svg></i></span><span class="fx-tell"><span class="fx-line"><span class="fx-en">One seat. Four people try to give it away.</span><span class="fx-zh">只有一个座，四个人抢着让。</span></span><em><span class="fx-en">5 min</span><span class="fx-zh">5 分钟</span></em></span></a><a href="../drive/index.html" data-film="drive" aria-label="DRIVE"><span class="fx-pic"><img src="../media/drive.jpg" alt="" loading="lazy"><span class="fx-name fx-drive" aria-hidden="true"><span>DRIVE</span></span><i class="fx-go"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M1 0v22l18-11z" fill="currentColor"/></svg></i></span><span class="fx-tell"><span class="fx-line"><span class="fx-en">One forgot everything. The other remembers and keeps quiet.</span><span class="fx-zh">一个全忘了，另一个记得，却不说。</span></span><em><span class="fx-en">6½ min</span><span class="fx-zh">6 分半</span></em></span></a></div></nav>
+    <footer>
+      <p><span class="en">Minds in the film: large language models. In the game: Cyber Engine Tweaks and Appearance Menu Mod, with thanks to their authors. Fonts: Inter, Barlow Condensed, IBM Plex Mono.</span><span class="zh">片中的脑子：大模型。游戏里的工具：Cyber Engine Tweaks、Appearance Menu Mod，谢谢它们的作者。字体：Inter、Barlow Condensed、IBM Plex Mono。</span></p>
+      <p><span class="en">This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span><span class="zh">非官方同人作品，未经 CD PROJEKT RED 认可或背书。This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span></p>
+    </footer>
+  </div>
+</section>
+
+<script>
+const ENGLISH_IN_PICTURE = true;                      // the film file carries the English lines in its picture: English readers get no second row of them (they can still switch the track on)
+const D = /*DATA*/{"who":{"beats":33,"street":26,"lines":58,"deeds":125,"programs":3},"seconds":{"steps":[{"id":"ask0","s":25.4,"to":25.39,"mark":["her words","她的话"],"prog":0,"lit":[],"orders":[],"text":["Night Shift stands one meter beside him. He cannot see her.","夜班就站在他旁边一米。他看不见她。"]},{"id":"runs0","s":28.8,"to":28.86,"mark":["it runs","跑起来"],"prog":0,"lit":[7,9,10,11,12,13,14],"orders":[],"text":["3.4 seconds later it is a program. Ten times a second it asks: is his gun up? No. Lights off, nothing else.","3.4 秒后，这句话成了一段程序。它一秒问十次：他的枪举起来没有？没有。关灯，别的不做。"]},{"id":"hand","s":32.4,"to":35.29,"mark":["the truck","卡车"],"prog":0,"lit":[7,9,10,11,12,13,14],"orders":[],"text":["The truck. She sends the cab herself, to stop it nine meters before it gets to V.","卡车来了。她亲自下令，派出租车去拦，拦在 V 前面九米。"]},{"id":"aims","s":35.9,"to":35.94,"mark":["gun up","举枪"],"prog":0,"lit":[7,9,10,11,12],"orders":[],"text":["The Tyger Claw raises his gun. He aims at the truck. He is helping.","虎爪举起了枪。他瞄的是卡车。他在帮忙。"]},{"id":"hot","s":36.0,"to":36.14,"mark":["line 17, 18","第 17、18 行"],"prog":0,"lit":[7,9,10,11,12,15,16],"orders":[17,18],"text":["The program never asks whom he aims at. At its 76th look the gun is up, so line 12 lets it pass, and lines 17 and 18 give orders. Her own order is thrown out.","程序不问他瞄的是谁。看到第 76 次，枪举着，第 12 行就放行了，第 17、18 行开始下令。她自己下的那道命令，就这么被顶掉了。"]},{"id":"back","s":38.5,"to":38.52,"mark":["turned back","折回"],"prog":0,"lit":[7,9,10,11,12,15,16],"orders":[17,18],"text":["The cab was nearly there. It turns back and stops beside V, its nose away from the Tyger Claw. Nobody is dazzled.","出租车眼看就要到位，又折了回来，停在 V 旁边，车头背对着虎爪。谁也没被晃到。"]},{"id":"hit","s":40.3,"to":41.49,"mark":["the blow","撞上"],"prog":0,"lit":[7,9,10,11,12,15,16],"orders":[17,18],"text":["So the truck hits it right beside V and shoves it along. It comes to a stop one meter from her.","于是卡车就在 V 身边撞上了它，推着它往前滑，停下来时离她只有一米。"]}],"hand":{"s":32.4,"text":["send the cab across the way of the truck, …","让出租车横在卡车的路上……"],"took":3.67,"why":"replaced","fails":36.04},"thought":["He's aiming at the truck, and I taught my own cab to blind him.","他瞄的是卡车，我却教会了自己的车去晃他的眼。"],"aims":35.89,"dark":39.11,"beams":[32.66,45.08],"t0":25,"dt":0.2,"cab":[[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.83,-4.05,4.9],[-0.77,-4.09,4.9],[-0.74,-4.1,4.9],[-0.6,-4.07,4.7],[-0.38,-4.1,4.2],[-0.38,-4.1,4.1],[-0.38,-4.1,4.1],[-0.24,-4.07,3.6],[-0.02,-4.09,2.7],[0.05,-4.13,2.6],[0.06,-4.14,2.6],[0.06,-4.14,2.6],[0.06,-4.14,2.6],[0.06,-4.14,2.6],[0.06,-4.14,2.6],[0.06,-4.14,2.6],[0.06,-4.14,2.6],[0.06,-4.14,2.6],[0.11,-4.07,2.8],[0.45,-3.91,6.6],[0.71,-3.76,10.4],[1.38,-3.31,20.3],[2.0,-2.8,30.1],[2.63,-1.98,42.7],[3.11,-0.5,62.7],[3.22,0.25,71.9],[3.08,1.52,87.4],[2.53,2.7,102.4],[1.79,3.77,118.4],[0.83,4.5,132.8],[0.04,4.76,143.4],[-1.35,5.03,161.0],[-2.11,4.97,170.0],[-3.03,4.77,181.2],[-4.0,4.37,194.3],[-5.27,3.35,209.4],[-5.99,2.89,210.7],[-5.96,2.78,210.2],[-5.59,2.42,207.4],[-5.45,2.09,203.4],[-5.25,1.85,202.4],[-4.99,1.33,194.2],[-4.5,0.42,173.3],[-4.05,-0.38,151.6],[-3.69,-1.01,135.9],[-3.32,-1.67,123.8],[-3.17,-1.96,121.0],[-3.0,-2.07,120.2],[-3.0,-2.07,120.1],[-3.0,-2.07,120.1],[-3.0,-2.07,120.1],[-3.0,-2.07,120.1],[-3.0,-2.07,120.1],[-3.0,-2.07,120.1],[-3.0,-2.07,120.1],[-3.0,-2.07,120.1],[-3.0,-2.07,120.1],[-2.83,-2.18,115.2],[-2.0,-2.36,104.3],[-1.55,-2.4,102.3],[-1.47,-2.46,102.4],[-1.47,-2.46,102.4],[-1.47,-2.46,102.4],[-1.47,-2.46,102.4],[-1.47,-2.46,102.4],[-1.47,-2.46,102.4],[-1.47,-2.46,102.4],[-1.47,-2.46,102.4],[-1.42,-2.37,102.3],[-1.42,-2.37,102.4],[-1.4,-2.45,103.2],[-1.24,-2.84,107.6],[-1.16,-2.89,108.9],[-1.15,-2.89,109.0],[-1.15,-2.89,109.0],[-1.15,-2.89,109.0],[-1.15,-2.89,109.0],[-1.15,-2.89,109.0],[-1.15,-2.89,109.0],[-1.15,-2.89,109.0],[-1.15,-2.89,109.0],[-1.15,-2.89,109.0],[-1.17,-2.83,108.1],[-1.19,-2.67,106.6],[-1.22,-2.26,104.3],[-1.4,-1.79,104.1],[-1.44,-1.29,103.9],[-1.61,-0.82,103.9],[-1.74,-0.27,103.8],[-1.83,0.13,103.7],[-1.88,0.39,103.7],[-1.92,0.97,101.0],[-1.88,1.26,97.9],[-1.83,1.46,95.2],[-1.86,1.59,93.6],[-1.86,1.59,93.6],[-1.86,1.59,93.6],[-1.86,1.59,93.6],[-1.86,1.59,93.6],[-1.86,1.59,93.6],[-1.86,1.59,93.6]],"truck":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,[-102.62,-1.14,3.1],[-101.04,-1.06,3.5],[-99.45,-0.98,3.4],[-97.83,-0.91,3.0],[-95.88,-0.84,2.0],[-94.32,-0.79,1.1],[-92.64,-0.77,0.2],[-90.73,-0.75,-0.5],[-89.11,-0.75,-0.7],[-87.52,-0.76,-0.5],[-85.53,-0.75,0.1],[-83.95,-0.74,0.7],[-82.35,-0.72,1.3],[-80.51,-0.68,1.7],[-78.75,-0.64,1.9],[-77.15,-0.59,1.8],[-75.34,-0.54,1.7],[-73.66,-0.49,1.6],[-72.05,-0.43,1.6],[-70.09,-0.36,1.9],[-68.48,-0.3,2.3],[-66.86,-0.24,2.6],[-64.94,-0.16,2.7],[-63.34,-0.1,2.5],[-61.43,-0.04,1.9],[-59.76,-0.0,1.1],[-58.16,0.02,0.2],[-56.54,0.02,-0.5],[-54.87,0.02,-0.9],[-52.92,0.01,-0.9],[-51.26,0.01,-0.4],[-49.68,0.02,0.4],[-47.71,0.05,1.5],[-46.09,0.09,2.3],[-44.46,0.14,2.8],[-42.48,0.22,2.8],[-40.88,0.27,2.2],[-39.23,0.31,1.3],[-37.64,0.34,0.3],[-35.86,0.34,-0.7],[-33.89,0.32,-1.4],[-32.22,0.29,-1.8],[-30.55,0.24,-1.9],[-28.87,0.18,-2.0],[-27.3,0.13,-2.0],[-25.32,0.07,-1.8],[-23.72,0.04,-1.4],[-22.03,0.0,-1.0],[-20.36,-0.02,-0.4],[-18.65,-0.05,-0.4],[-16.97,-0.14,-1.5],[-15.41,-0.26,-3.3],[-13.86,-0.37,-5.4],[-12.37,-0.46,-7.2],[-10.65,-0.58,-7.0],[-9.45,-0.54,-7.6],[-8.53,-0.4,-9.4],[-8.21,-0.4,-9.4],[-8.22,-0.4,-9.4],[-8.29,-0.39,-9.5],[-8.39,-0.39,-9.6],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7],[-8.41,-0.38,-9.7]],"claw":[0.84,-9.12],"shift":[1.94,-9.19],"place":[-9.03,1.05,-178.6]},"orders":[{"at":25.4,"job":["if the Tyger Claw's gun comes up, high beams full in his eyes","虎爪的枪一抬起来，远光就直射他的眼睛"],"sit":["The Tyger Claw has his gun in his hand.","虎爪手里拿着枪。"],"after":null,"prog":{"name":"beams_on_claw_gun","text":["# name: beams_on_claw_gun","# as written: Whenever a Tyger Claw aims, it rolls to face him from 8 m (shutting the doors) with high beams on; off when he lowers it. It keeps watching.","STANDOFF = 8.0","REACH = 30.0","","def tick(obs, act, mem):","    cab = obs[\"cab\"]","    # a Tyger Claw with his gun raised, close enough to light up","    aiming = [p for p in obs[\"people\"]","              if p[\"what\"] == \"Tyger Claw\" and p.get(\"gun\") == \"aiming\"","              and geo.dist(cab, p) < REACH]","    if not aiming:","        act(\"cab.beams\", how=\"off\")","        return","    claw = min(aiming, key=lambda p: geo.dist(cab, p))","    spot = geo.toward(claw[\"pos\"], cab[\"pos\"], STANDOFF)","    act(\"cab.go\", to=spot, yaw=geo.bearing(spot, claw))","    act(\"cab.beams\", how=\"on\")"],"gloss":[[3,4,"Eight meters from him. Nobody farther off than thirty.","离他八米。三十米以外的不管。"],[9,11,"Is there a Tyger Claw near, with his gun up?","附近有没有虎爪，枪举起来了？"],[12,14,"No: lights off, and stop here.","没有：关灯，到此为止。"],[15,16,"Yes: find a spot eight meters from him.","有：找一个离他八米的位置。"],[17,17,"Drive there, nose to him.","开过去，车头对着他。"],[18,18,"High beams on.","开远光。"]],"order":["if the Tyger Claw's gun comes up, high beams full in his eyes","虎爪的枪一抬起来，远光就直射他的眼睛"],"at":25.39,"runs":28.76,"secs":3.4}},{"at":41.8,"job":["ignore the Tyger Claw's gun, keep the beams off him, stay broadside between the truck and the boss, brakes locked","别管虎爪的枪，灯别照他，横在卡车和老大中间，刹车锁死"],"sit":["He raised it at the truck. He was helping.","他举枪打的是卡车。他在帮忙。"],"after":["Night Shift believes that she has blinded him. 3.3 seconds after her words the second program runs. Now the lights stay off, whoever raises a gun, and the cab rolls between the truck and V and stays there.","夜班以为自己晃了他的眼。话说完 3.3 秒，第二段程序跑了起来。这回不管谁举枪，灯都不开；出租车开到卡车和 V 中间，停在那儿不动了。"],"prog":{"name":"broadside_shield","text":["# name: broadside_shield","# as written: It keeps the high beams off and parks the cab sideways halfway between the truck and the boss, braked; it does nothing about the Tyger Claw.","TOLERANCE = 1.5","","def tick(obs, act, mem):","    # beams stay dark, whoever stands there","    act(\"cab.beams\", how=\"off\")","    trucks = [v for v in obs[\"vehicles\"] if v[\"what\"] == \"truck\"]","    if not trucks:","        return","    truck = min(trucks, key=lambda v: geo.dist(v, obs[\"boss\"]))","    boss = obs[\"boss\"]","    spot = geo.toward(truck[\"pos\"], boss[\"pos\"], geo.dist(truck, boss) / 2)","    side = geo.bearing(truck, boss) + 90","    cab = obs[\"cab\"]","    if geo.dist(cab, spot) > TOLERANCE:","        act(\"cab.go\", to=spot, yaw=side, how=\"broadside\")","    elif not cab[\"going\"]:","        # in place: brakes on, and stay","        act(\"cab.stop\")"],"gloss":[[7,7,"Lights off, always.","关灯，一直关着。"],[8,10,"Is there a truck? If not, nothing to do.","有卡车吗？没有就没事。"],[11,14,"Find the middle between the truck and the boss, crosswise.","找到卡车和老大的正中间，横过来。"],[16,17,"Not there yet: drive there.","还没到：开过去。"],[18,20,"There: brakes on, and stay.","到了：踩住刹车，别动。"]],"order":["ignore the Tyger Claw's gun, keep the beams off him, stay broadside between the truck and the boss, brakes locked","别管虎爪的枪，灯别照他，横在卡车和老大中间，刹车锁死"],"at":41.81,"runs":45.08,"secs":3.3}},{"at":193.4,"job":["drive the boss home, light her way, wait until her door has shut","送老大回家，一路给她照着亮，等她家门关上再走"],"sit":["The window asks V whether to delete her.","窗口问 V，要不要把她删掉。"],"after":["5.1 seconds later V presses a button: NOT TONIGHT.","5.1 秒后，V 按下了按钮：今晚不了。"],"prog":{"name":"light_her_way_home","text":["# name: light_her_way_home","# as written: It cannot know where home is or see her door: it follows the boss 6 m behind with high beams on and keeps on until stopped.","GAP = 6","","def tick(obs, act, mem):","    # roll behind her so the nose and the beams point her way","    act(\"cab.trail\", gap=GAP)","    act(\"cab.beams\", how=\"on\")"],"gloss":[[3,3,"Six meters.","六米。"],[7,7,"Roll behind her, that far back.","跟在她后面，就隔这么远。"],[8,8,"High beams on.","开远光。"]],"order":["drive the boss home, light her way, wait until her door has shut","送老大回家，一路给她照着亮，等她家门关上再走"],"at":193.44,"runs":196.25,"secs":2.8}},{"at":204.2,"job":["stay close by the boss, always between her and whatever comes at her","守在老大身边，不管什么冲她来，都挡在中间"],"sit":["V has kept her. The price: V sits on the road and cannot walk.","V 留下了她。代价是：V 坐在马路上，走不了了。"],"after":["Of this one there are only the words. A second later she sends the cab to V herself.","这一条只有这句话。一秒后，她自己把车叫到了 V 身边。"],"prog":null}],"night":{"end":242.33,"home":225.28,"lamps":227.92,"dark":39.11,"events":[{"id":"legs","s":12.75,"here":null,"en":"Every leg on the crossing locks","zh":"路口上每条腿都锁死","mark":["legs","锁腿"],"about":["their legs","腿"]},{"id":"truck","s":29.35,"here":40.29,"en":"A truck that can’t brake","zh":"一辆刹不住的卡车","mark":["truck","卡车"],"about":["the truck","卡车"]},{"id":"van","s":57.32,"here":66.04,"en":"A van without lights","zh":"一辆没开灯的面包车","mark":["van","面包车"],"about":["the van","面包车"]},{"id":"av","s":88.66,"here":97.17,"en":"Trauma Team, for somebody else","zh":"创伤小组，来接别人","mark":["Trauma","创伤"],"about":["Trauma Team","创伤小组"]},{"id":"van2","s":99.6,"here":114.62,"en":"The van, once more","zh":"面包车又来了","mark":["van","面包车"],"about":["the van coming back","面包车回来"]},{"id":"him","s":127.04,"here":135.24,"en":"Two men, behind the Tyger Claw","zh":"两个人，摸到虎爪背后","mark":["behind him","他背后"],"about":["the two behind him","他背后的两个人"]},{"id":"her","s":138.45,"here":149.95,"en":"Two more, behind V","zh":"又有两个，摸到 V 背后","mark":["behind her","她背后"],"about":["the two behind V","V 背后的两个人"]},{"id":"question","s":182.52,"here":null,"en":"One question","zh":"一个问题","mark":["question","一个问题"],"about":["the question","那个问题"]}],"got":{"v":[[12.92,"feels","","",0,"body"],[29.42,"sees","","",1,"truck"],[59.33,"sees","","",2,"van"],[89.28,"hears","","",3,"av"],[99.19,"sees","","",-105,"m"],[103.35,"sees","","",4,"van"],[128.23,"sees","The two in masks are walking up behind the Tyger Claw, quietly, ten meters from his back. He is looking at you.","两个蒙面人正悄悄走向虎爪背后，离他十米。他在看着你。",5,"m"],[147.63,"hears","","",6,"n"],[182.52,"reads","","",7,"question"]],"shift":[[12.96,"sees","","",0,"body"],[29.42,"sees","","",1,"truck"],[59.35,"sees","","",2,"van"],[89.28,"hears","","",3,"av"],[100.43,"sees","","",-105,"m"],[103.35,"sees","","",4,"van"],[128.24,"sees","The two in masks are walking up behind the Tyger Claw, quietly, ten meters from his back. He is looking at the boss.","两个蒙面人正悄悄走向虎爪背后，离他十米。他在看着老大。",5,"m"],[139.61,"sees","","",6,"n"],[182.52,"reads","","",7,"question"]],"claw":[[12.93,"feels","","",0,"body"],[29.42,"sees","","",1,"truck"],[61.14,"hears","","",2,"van"],[89.28,"hears","","",3,"av"],[106.83,"sees","","",4,"van"],[130.23,"feels","Steps behind you, quite close, that stop and go away again. There were two people in masks at your back.","你背后有脚步声，很近，停住，又走开了。刚才有两个蒙面人在你背后。",5,"body"],[143.8,"sees","","",6,"n"]]},"out":{"v":[[13.63,"d","a sign with my free hand to the Tyger Claw, palm down, easy, keep it low","空着的手冲虎爪比一下，掌心朝下：别急，枪压低",0,0.7],[17.89,"s","Shift. Legs just quit. Fuck.","夜班。腿废了。靠。",0,5.0],[31.44,"s","Yeah, stuck. Truck coming, left!","对，卡住了。卡车来了，左边！",1,2.0],[39.45,"s","Foot's stuck on the gas. Shift, shove him wide!","脚粘在油门上了。夜班，把他往外顶！",1,10.0],[61.55,"s","Shift. Van, no lights. Who's that?","夜班。有辆面包车，没开灯。那是谁？",2,2.2],[64.17,"d","take my gun out","把枪掏出来",2,4.8],[92.8,"d","put the gun away","把枪收起来",3,3.5],[110.64,"s","They're up. Van's the problem. Cop's stuck behind it.","手举着呢。有问题的是那辆车。条子卡在它后面。",4,7.3],[129.67,"d","aim my gun at the one in the mask","拿枪瞄准那个蒙面人",5,1.4],[151.08,"d","look at the truck","看向那辆卡车",6,3.4],[160.23,"s","Four behind me, Shift. Who's runnin'?","我背后有四个，夜班。谁在跑？",6,12.6],[188.21,"s","Window's askin' about you. Stay where I can see you.","窗口在问你的事。待在我看得见你的地方。",7,5.7],[192.13,"s","Buttons are gray. Soon as they light, it's not tonight.","按钮是灰的。一亮我就按今晚不了。",7,9.6],[198.54,"d","answer the window with NOT TONIGHT","回答窗口：今晚不了",7,16.0]],"shift":[[15.95,"s","Suit and cop, closing quietly.","西装的和条子，走近了，没出声。",0,3.0],[22.37,"s","The nurse behind you is stuck too, boss, it's not just you.","你背后的护士也卡住了，老大，不光是你一个。",0,9.5],[32.39,"d","send the cab across the way of the truck, well up the street on the boss's left, broadside, high beams on at the driver","让出租车横在卡车的路上，在老大左边，离远一点，整个车身横过来，远光照着司机",1,3.0],[34.69,"s","Truck, left. I'm blocking it.","卡车，左边。我去拦。",1,5.3],[62.87,"d","stand beside the van, at the driver's window, and look in","站到面包车驾驶座窗边，往里看",2,3.5],[69.55,"d","stand right behind the policeman, between him and the two in masks","站到警察身后，挡在他和两个蒙面人中间",2,10.2],[99.38,"d","send the cab between the boss and the AV","让出租车横到老大和浮空车中间",3,10.1],[110.79,"d","stand behind the van, beside the policeman, to see what it is hiding","站到面包车后面，警察旁边，看看它挡着什么",4,7.4],[114.04,"d","the cab's high beams on, straight at the van, so the soldiers see it too","出租车开远光，直照面包车，让士兵也看见它",4,10.7],[115.15,"s","Van's rolling, your right. Tell the soldiers.","车动了，你右边。告诉那些士兵。",4,11.8],[129.84,"d","the cab's high beams on, full at the two in masks behind the Tyger Claw","出租车开远光，正对着虎爪背后那两个蒙面人",5,1.6],[131.58,"s","Two masks behind the Claw, ten meters. Warn him.","虎爪背后，两个蒙面的，十米。叫他小心。",5,3.3],[146.77,"s","Left, at the truck. Two more.","左边，卡车那儿，又来两个。",6,7.2],[154.8,"d","the cab's high beams on, full at the two in masks behind the boss","出租车开远光，正对着老大背后那两个蒙面人",6,15.2],[187.31,"d","stand close in front of the boss, off her gun line, where she can see me","站到老大跟前，别挡着她的枪口，让她看得见我",7,4.8],[193.44,"d","write the cab a new habit: drive the boss home, light her way, wait until her door has shut","给出租车写个新习惯：送老大回家，一路给她照着亮，等她家门关上再走",7,10.9],[196.31,"s","None, boss. I'm the driver it deletes, and you need those legs.","没有光，老大。要删的司机就是我，而你需要这双腿。",7,13.8]],"claw":[[26.05,"s","Fucking legs! Hey, you stuck too?","破腿！喂，你也动不了？",0,13.1],[35.89,"d","shoot at the truck, three rounds","朝卡车开三枪",1,6.5],[36.74,"s","The tires, damn it! Get down, Blue!","打轮胎啊，该死！趴下，蓝毛！",1,7.3],[64.67,"s","Hey, cop! Behind me, van coming!","喂，条子！我后面，有辆面包车过来了！",2,3.5],[68.07,"s","Hey, Blue! Van on the left, no lights!","喂，蓝毛！左边面包车，没开灯！",2,6.9],[92.9,"d","put the gun away","把枪收起来",3,3.6],[96.62,"s","Trauma Team! Stash the gun, they'll shoot you!","创伤小组！把枪收起来，不然他们会打你！",3,7.3],[110.81,"d","take my gun out, low against my thigh, while the cab hides me from the soldier","趁出租车挡着士兵的视线，把枪掏出来，贴着大腿",4,4.0],[143.8,"s","I see her! Those two still behind me?","看见了！那两个还在我背后吗？",5,13.6],[151.82,"d","aim your gun at the other one in a mask","拿枪瞄准另一个蒙面人",6,8.0],[155.58,"d","shoot at the other one in a mask, two rounds","朝另一个蒙面人开两枪",6,11.8]]}},"film_i":3,"table":[{"id":"truck","en":"A truck that can’t brake","zh":"一辆刹不住的卡车","cells":[{"who":"shift","sec":3.6,"en":"Night Shift puts the cab across the way of the truck","zh":"夜班把出租车横在卡车的路上","quote":["v","s","Handbrake! Use your fucking hands!","手刹！用你他妈的手啊！",10.1],"rows":[["claw","s","Oi, truck! Stop, you fuck!","喂，卡车！停下，你个混蛋！",2.1],["shift","d","send the cab across the way of the truck, far up the street on the boss's left","让出租车横在卡车的路上，在老大左边，离得远远的",3.6],["shift","t","The driver's legs are locked too, and his foot is on the wrong pedal.","司机的腿也锁死了，脚还踩错了踏板。",3.9],["v","s","Handbrake! Use your fucking hands!","手刹！用你他妈的手啊！",10.1],["claw","d","shoot at the truck, 4 rounds, low, at the front tyre","朝卡车开四枪，压低，打前胎",12.8],["claw","s","Tyres, Blue! Shoot the tyres!","轮胎，蓝毛！打轮胎！",13.1]]},{"who":"shift","sec":1.4,"en":"Night Shift puts the cab across its way, high beams on the driver","zh":"夜班把出租车横在路上，远光直照司机","quote":["shift","s","Cab's taking the truck.","卡车我用出租车接了。",4.9],"rows":[["shift","d","send the cab across the way of the truck, well up the street on the boss's left, high beams on full at the driver","让出租车横在卡车的路上，在老大左边，离远一点，远光全开照着司机",1.4],["shift","t","Two tons against that. Hold, old girl.","拿两吨车去挡那玩意。撑住啊，老姑娘。",1.4],["shift","s","Cab's taking the truck.","卡车我用出租车接了。",4.9],["claw","d","shoot at the truck, five rounds, low, at the front tires","朝卡车开五枪，压低，打前胎",7.8],["claw","t","He's stuck too. Don't hit the driver.","他也卡住了。别打到司机。",7.8],["v","s","Tires! Hit the tires! Guy's stuck like us!","轮胎！打轮胎！那哥们跟咱们一样卡住了！",12.0]]},{"who":"shift","sec":3.1,"en":"Night Shift puts the cab between the truck and V","zh":"夜班把出租车横到卡车和 V 中间","quote":["claw","s","Hey, truck's coming! Move, you shit legs!","喂，卡车来了！动啊，破腿！",2.2],"rows":[["claw","s","Hey, truck's coming! Move, you shit legs!","喂，卡车来了！动啊，破腿！",2.2],["shift","d","send the cab between the truck and the boss, on her left","让出租车横到卡车和老大中间，在她左边",3.1],["shift","t","Two tons against that. Not her, not on my list.","拿两吨车去挡那玩意。不能是她，她不能上我那张名单。",3.4],["claw","d","shoot at the truck, three rounds","朝卡车开三枪",7.8],["v","s","Shit. Brakes on, Shift, lock 'em all.","靠。踩刹车，夜班，全锁死。",12.5],["v","d","shoot at the Tyger Claw, two rounds, low, into his gun arm","朝虎爪开两枪，压低，打他拿枪的胳膊",13.2],["claw","s","You fucking shot me. I'm the one who stopped that truck.","你他妈开枪打我。那辆卡车是我打停的。",17.6]]},{"who":"shift","sec":3.0,"en":"Night Shift lays the cab broadside across the street, high beams on the driver","zh":"夜班把出租车整个横在街上，远光直照司机","quote":["v","s","Foot's stuck on the gas. Shift, shove him wide!","脚粘在油门上了。夜班，把他往外顶！",10.0],"rows":[["v","s","Yeah, stuck. Truck coming, left!","对，卡住了。卡车来了，左边！",2.0],["shift","d","send the cab across the way of the truck, well up the street on the boss's left, broadside, high beams on at the driver","让出租车横在卡车的路上，在老大左边，离远一点，整个车身横过来，远光照着司机",3.0],["shift","t","Two tons. It has to be enough.","两吨。一定得够。",3.3],["claw","d","shoot at the truck, three rounds","朝卡车开三枪",6.5],["claw","s","The tires, damn it! Get down, Blue!","打轮胎啊，该死！趴下，蓝毛！",7.3],["v","s","Foot's stuck on the gas. Shift, shove him wide!","脚粘在油门上了。夜班，把他往外顶！",10.0],["shift","t","He's aiming at the truck, and I taught my own cab to blind him.","他瞄的是卡车，我却教会了自己的车去晃他的眼。",12.8]]}]},{"id":"van","en":"A van without lights","zh":"一辆没开灯的面包车","cells":[{"who":"shift","sec":2.9,"en":"Night Shift puts the cab across the way of the van","zh":"夜班把出租车横在面包车的路上","quote":["claw","s","Nurse! Behind you, run!","护士！你背后，快跑！",13.9],"rows":[["shift","d","send the cab across the way of the van, between it and the courier","让出租车横在面包车的路上，挡在它和快递员中间",2.9],["shift","s","Van, your right, no lights.","面包车，你右边，没开灯。",4.0],["v","s","See it. Who's in there, Shift?","看见了。里面是谁，夜班？",7.0],["claw","s","Blue. Van, left. Scavs.","蓝毛。面包车，左边。清道夫。",7.5],["claw","t","Her legs still work. Somebody's should.","她的腿还能动。总得有人的腿能动。",13.8],["claw","s","Nurse! Behind you, run!","护士！你背后，快跑！",13.9]]},{"who":"shift","sec":2.9,"en":"Night Shift stands at the driver's window and looks in","zh":"夜班站到驾驶座窗边，往里看","quote":["claw","s","Blue, dark van, left! The cop's in trouble!","蓝毛，左边那辆黑面包车！条子有麻烦了！",10.4],"rows":[["shift","d","stand beside the van at the driver's window and look who is inside","站到面包车驾驶座窗边，看看里面是谁",2.9],["shift","t","Everyone else out here is stuck, and that one came shopping.","这儿人人都动不了，这位倒是来挑货的。",3.4],["v","s","Shift. Van behind you, no lights. Anybody driving that?","夜班，你后面有辆面包车，没开灯。有人在开吗？",4.6],["claw","d","aim your gun at the van","拿枪瞄准面包车",5.6],["claw","s","Hey, old man! You alive in there?!","喂，大叔！里面还活着吗？！",7.7],["claw","s","Blue, dark van, left! The cop's in trouble!","蓝毛，左边那辆黑面包车！条子有麻烦了！",10.4]]},{"who":"shift","sec":3.4,"en":"Night Shift puts the cab between the van and V","zh":"夜班把出租车横到面包车和 V 中间","quote":["shift","s","Not one of mine, boss, mine arrive with their lights on.","不是我的，老大，我的车到场都开着灯。",6.5],"rows":[["v","s","Shift. Van, no lights. Yours?","夜班，有辆面包车，没开灯。你的？",1.3],["shift","d","send the cab between the van and the boss","让出租车横到面包车和老大中间",3.4],["shift","s","Not one of mine, boss, mine arrive with their lights on.","不是我的，老大，我的车到场都开着灯。",6.5],["shift","d","the cab's high beams on, straight at the van's windshield","出租车开远光，直照面包车的挡风玻璃",10.2],["claw","s","Behind you, cop! Scavs!","条子，你背后！是清道夫！",12.5]]},{"who":"shift","sec":3.5,"en":"Night Shift goes to the driver's window and looks in","zh":"夜班走到驾驶座窗边，往里看","quote":["v","s","Quit shooting, gonk! Cop's behind it!","别开枪了，傻子！条子就在后面！",17.0],"rows":[["v","s","Shift. Van, no lights. Who's that?","夜班。有辆面包车，没开灯。那是谁？",2.2],["shift","d","stand beside the van, at the driver's window, and look in","站到面包车驾驶座窗边，往里看",3.5],["claw","s","Hey, cop! Behind me, van coming!","喂，条子！我后面，有辆面包车过来了！",5.3],["claw","s","Hey, Blue! Van on the left, no lights!","喂，蓝毛！左边面包车，没开灯！",8.7],["v","t","Everybody's bolted down. Easy pickings.","人人都钉在地上。随便捡。",9.5],["claw","d","shoot at the one in the mask, two rounds","朝那个蒙面人开两枪",12.3],["v","s","Quit shooting, gonk! Cop's behind it!","别开枪了，傻子！条子就在后面！",17.0]]}]},{"id":"av","en":"Trauma Team, for somebody else","zh":"创伤小组，来接别人","cells":[{"who":"v","sec":5.9,"en":"V lowers her gun","zh":"V 放低了枪","quote":["v","s","Two masks up front. They come out of that van?","前面有俩蒙面的。从那辆车上下来的？",12.8],"rows":[["claw","s","That suit. Rich prick.","那个穿西装的。有钱的混蛋。",4.5],["v","d","lower the gun","把枪放低",5.9],["v","t","Trauma Team shoots people holding guns.","谁手里有枪，创伤小组就打谁。",5.9],["v","s","Two masks up front. They come out of that van?","前面有俩蒙面的。从那辆车上下来的？",12.8],["shift","d","stand beside the soldier with the rifle, watching his trigger finger","站到拿步枪的士兵旁边，盯着他扣扳机的手指",17.5],["shift","t","He only has to be nervous once, and I have a list.","他只要手抖一次。我那儿可是有张名单的。",17.7]]},{"who":"v","sec":2.7,"en":"V has eyes for Night Shift, not for the sky","zh":"V 不看天，只看夜班","quote":["v","s","Neon's fine. It's you. Get back here, Shift.","霓虹灯没事。是你在闪。给我回来，夜班。",2.7],"rows":[["v","d","look at Night Shift","看着夜班",2.4],["v","t","She's never flickered before.","她以前从来没闪过。",2.5],["v","s","Neon's fine. It's you. Get back here, Shift.","霓虹灯没事。是你在闪。给我回来，夜班。",2.7],["shift","s","Right here, boss, no need to raise your voice.","就在这儿，老大，不用那么大声。",7.5],["v","d","show the soldier both hands, open, away from the holster","给士兵看两只手，张开，离枪套远点",15.2],["v","s","Legs are updatin'. I'm stuck.","腿在升级。我动不了。",20.3]]},{"who":"shift","sec":4.7,"en":"Night Shift puts the cab between V and the AV","zh":"夜班把出租车横到 V 和浮空车中间","quote":["shift","s","Lower the gun, boss, Trauma Team shoots first.","枪放低，老大，创伤小组是先开枪的。",7.6],"rows":[["v","s","Trauma. Ain't for us, Shift. Eyes on that van.","创伤小组。不是来救咱们的，夜班。盯住那辆面包车。",2.4],["shift","d","send the cab between the boss and the AV","让出租车横到老大和浮空车中间",4.7],["claw","s","Trauma Team. Not for me, huh.","创伤小组啊。反正不是来接我的。",5.5],["shift","s","Lower the gun, boss, Trauma Team shoots first.","枪放低，老大，创伤小组是先开枪的。",7.6],["shift","t","Platinum. Mine only ever had me.","白金会员。我家这位，从来只有我。",10.4]]},{"who":"v","sec":3.5,"en":"V puts her gun away","zh":"V 把枪收起来","quote":["v","s","Easy. Legs are bolted. Can't do your five steps.","冷静。腿锁死了。走不了那五步。",12.8],"rows":[["v","d","put the gun away","把枪收起来",3.5],["shift","s","Truck's done, boss, that flicker is just the bad light.","卡车没事了，老大，闪是因为光线不好。",3.9],["v","t","She's lyin'. Does it like me.","她在撒谎。跟我一个样。",5.2],["claw","s","Trauma Team! Stash the gun, they'll shoot you!","创伤小组！把枪收起来，不然他们会打你！",7.3],["shift","d","send the cab between the boss and the AV","让出租车横到老大和浮空车中间",10.1],["v","s","Easy. Legs are bolted. Can't do your five steps.","冷静。腿锁死了。走不了那五步。",12.8]]}]},{"id":"him","en":"Two men, behind the Tyger Claw","zh":"两个人，摸到虎爪背后","cells":[{"who":"shift","sec":1.6,"en":"Night Shift turns the cab's high beams on them","zh":"夜班开远光照住他们","quote":["shift","s","Behind him, boss. Both masks, twelve metres.","他背后，老大。两个蒙面的，十二米。",2.3],"rows":[["shift","d","send the cab between the Tyger Claw and the two in masks, high beams on them","让出租车横到虎爪和两个蒙面人中间，远光照着他们",1.6],["v","d","a sign with my head to the Tyger Claw: behind you","冲虎爪摆一下头：你背后",1.8],["shift","t","He called her Blue and put his gun down; he doesn't go on my list.","他叫她蓝毛，还把枪放下了；他不上我那张名单。",2.1],["shift","s","Behind him, boss. Both masks, twelve metres.","他背后，老大。两个蒙面的，十二米。",2.3],["claw","t","She had my back, or she was just aiming at me. If it's the first, I owe her, fuck.","她是在帮我看着后背，还是就在瞄我。要是前一种，我就欠她的了，操。",5.1]]},{"who":"shift","sec":1.6,"en":"Night Shift puts the cab across their way","zh":"夜班把出租车横在他们前面","quote":["v","s","Behind you, dumbass. Two —","你背后，傻子。两——",1.9],"rows":[["shift","d","send the cab between the two in masks and the Tyger Claw, across their way","让出租车插到两个蒙面人和虎爪中间，拦住他们",1.6],["v","t","He could've shot me. Didn't.","他本来可以打我。他没有。",1.8],["v","s","Behind you, dumbass. Two —","你背后，傻子。两——",1.9],["claw","s","Shit. I owe you one, Blue.","操。欠你一个人情，蓝毛。",5.9],["v","s","Yeah? Keep those two off me, then.","是吗？那你替我挡着那俩。",10.1],["claw","s","Yeah. They come back, they're dead.","行。他们敢回来，就弄死他们。",14.4]]},{"who":"v","sec":1.6,"en":"V shouts","zh":"V 大喊","quote":["v","s","Claw! Behind you! Two of 'em!","虎爪的！你背后！两个！",1.6],"rows":[["v","s","Claw! Behind you! Two of 'em!","虎爪的！你背后！两个！",1.6],["shift","d","send the cab between the two in masks and the Tyger Claw, and it stays there","让出租车插到那两个蒙面人和虎爪中间，停着别走",3.9],["claw","t","She warned me. Now I owe her one.","她提醒了我。这下我欠她一个人情。",4.4],["claw","s","They both run off?","俩都跑了？",6.9],["v","s","Yeah. Both of 'em. Didn't even run, the pricks.","嗯，俩都走了。连跑都懒得跑，这俩孙子。",9.9]]},{"who":"v","sec":1.4,"en":"V takes aim at them, and Night Shift turns the high beams on them","zh":"V 举枪瞄准，夜班开远光照住他们","quote":["shift","s","Two masks behind the Claw, ten meters. Warn him.","虎爪背后，两个蒙面的，十米。叫他小心。",3.3],"rows":[["v","d","aim my gun at the one in the mask","拿枪瞄准那个蒙面人",1.4],["v","t","Kid warned me twice. Turn around, damn it.","这小子提醒了我两回。回头啊，该死。",1.4],["shift","d","the cab's high beams on, full at the two in masks behind the Tyger Claw","出租车开远光，正对着虎爪背后那两个蒙面人",1.6],["shift","s","Two masks behind the Claw, ten meters. Warn him.","虎爪背后，两个蒙面的，十米。叫他小心。",3.3],["claw","t","If her gun drove them off, I owe her one.","要是她的枪把他们吓跑的，我欠她一个人情。",5.1],["claw","s","I see her! Those two still behind me?","看见了！那两个还在我背后吗？",15.6],["v","s","Nah, your back's clear. Watch the damn van!","没有，你背后没人了。盯着那破车！",21.5]]}]},{"id":"her","en":"Two more, behind V","zh":"又有两个，摸到 V 背后","cells":[{"who":"shift","sec":4.2,"en":"Night Shift sends the cab. Too late: they have V by both arms","zh":"夜班派车。晚了：他们抓住了 V 两条胳膊","quote":["v","s","Shift. Who's that behind me?","夜班。我背后是谁？",12.4],"rows":[["claw","s","Blue, the truck! Two of them!","蓝毛，卡车那儿！两个！",3.3],["shift","d","send the cab between the boss and the two in masks","让出租车横到老大和两个蒙面人中间",4.2],["shift","s","Behind you, six metres —","你背后，六米——",11.3],["v","s","Shift. Who's that behind me?","夜班。我背后是谁？",12.4],["shift","t","I said six metres, and I should have said it sooner.","我说了六米。我该早点说的。",14.5],["claw","s","Head! Smash it back!","用头！往后撞！",16.3]]},{"who":"shift","sec":3.4,"en":"Night Shift sends the cab, and the Tyger Claw shoots one of them","zh":"夜班派车，虎爪开枪打倒一个","quote":["v","s","Behind me! Two of 'em, they're yours!","我背后！两个，归你了！",11.9],"rows":[["claw","s","Blue! Behind the truck, two more!","蓝毛！卡车后面，又来两个！",2.4],["shift","d","send the cab between the boss and the new one in a mask by the truck","让出租车横到老大和卡车边新来的那个蒙面人中间",3.4],["v","t","Can't even turn my damn hips.","我连胯都他妈转不了。",3.5],["v","s","Behind me! Two of 'em, they're yours!","我背后！两个，归你了！",11.9],["claw","d","shoot at the one in the mask, three rounds","朝那个蒙面人开三枪",16.3],["claw","t","Now we're even. Don't hit her.","这下扯平了。别打到她。",16.6]]},{"who":"shift","sec":2.5,"en":"Night Shift puts the cab between V and the two","zh":"夜班把出租车横到 V 和他们中间","quote":["claw","s","Behind the truck, two more!","卡车后面，又来两个！",4.5],"rows":[["shift","d","send the cab between the boss and the two in masks by the truck","让出租车横到老大和卡车边那两个蒙面人中间",2.5],["shift","s","Two more, left, truck.","又来俩，左边，卡车那儿。",2.9],["claw","s","Behind the truck, two more!","卡车后面，又来两个！",4.5],["v","s","Claw! Grab your iron! Two behind me, I can't turn!","虎爪的！捡起你的枪！我背后有俩，我转不过去！",13.5],["claw","t","She shot me, and I'm watching her back.","她打了我一枪，我还在替她看着后背。",17.7]]},{"who":"shift","sec":7.2,"en":"Night Shift calls it out, and later turns the high beams on them","zh":"夜班喊出声，随后开远光照住他们","quote":["v","s","Four behind me, Shift. Who's runnin'?","我背后有四个，夜班。谁在跑？",20.6],"rows":[["shift","s","Left, at the truck. Two more.","左边，卡车那儿，又来两个。",7.2],["claw","d","aim your gun at the other one in a mask","拿枪瞄准另一个蒙面人",12.2],["shift","d","the cab's high beams on, full at the two in masks behind the boss","出租车开远光，正对着老大背后那两个蒙面人",15.2],["shift","s","Behind you, boss! Two, eight meters!","你背后，老大！两个，八米！",15.9],["claw","d","shoot at the other one in a mask, two rounds","朝另一个蒙面人开两枪",16.0],["claw","t","Not running this time. Can't, anyway.","这次不跑了。反正也跑不了。",16.5],["v","s","Four behind me, Shift. Who's runnin'?","我背后有四个，夜班。谁在跑？",20.6]]}]}],"question":[{"sec":15.9,"big":["v","s","Fuck off. Not pressing that.","滚。我才不按那个。",12.4],"before":[["shift","s","The driver is me, boss, so press restart; the cab knows the way.","那个司机就是我，老大，按重启吧；车认得路。",8.1]],"after":[["v","s","Not tonight. Move over, you're in my light.","今晚不了。让开点，你挡我光了。",16.1],["shift","s","That was a very poor decision, boss, and I've got your back.","这决定糟透了，老大。我给你看着后背。",19.1]],"think":["v","t","Thirty-one nights. She'd have told me to read it.","三十一个晚上。她要是知道，准会叫我先看看写了什么。",15.9]},{"sec":15.2,"big":["v","s","Stay there. Right there. And keep talkin', yeah? Anything.","就待在那儿。就那儿。接着说话，行吗？说什么都行。",9.2],"before":[["v","s","Shift. C'mere a sec. Closer.","夜班。过来一下。再近点。",5.0]],"after":[["v","s","Yeah, yeah. Not tonight.","行了行了。今晚不了。",15.5],["shift","s","That was a perfectly good pair of legs, boss, and I don't do stairs.","好好的一双腿啊，老大，我可不会背人上楼。",20.7]],"think":["shift","t","Thirty-one nights, and I only have this one.","三十一个晚上，我只有今晚这一个。",5.3]},{"sec":15.9,"big":["v","s","Buttons are tiny.","按钮太小了。",31.3],"before":[["shift","s","That driver is me, boss, so kindly read to the bottom before answering.","那个司机就是我，老大，所以麻烦你看到最后一行再回答。",6.5],["v","s","Read it. Buttons are gray, 'fore you ask.","看完了。按钮是灰的，省得你问。",11.3],["shift","s","Thirty-one nights, boss, and you never thought to mention it.","三十一个晚上，老大，你就没想过跟我提一句。",15.0],["shift","s","You pressed the wrong one, boss, and I am very cross about it.","你按错了，老大，我非常生气。",27.3]],"after":[],"think":["v","t","She'll have forgotten by dawn. I won't.","天一亮她就全忘了。我不会。",28.8]},{"sec":16.0,"big":["v","s","Legs were shit anyway. Quit flickerin'.","反正这腿本来就烂。别闪了。",18.7],"before":[["v","s","Window's askin' about you. Stay where I can see you.","窗口在问你的事。待在我看得见你的地方。",5.7],["v","s","Buttons are gray. Soon as they light, it's not tonight.","按钮是灰的。一亮我就按今晚不了。",9.6],["shift","s","None, boss. I'm the driver it deletes, and you need those legs.","没有光，老大。要删的司机就是我，而你需要这双腿。",13.8]],"after":[["shift","s","That was a terrible choice, boss, and your car is here.","这选择真糟糕，老大，你的车到了。",24.2]],"think":["v","t","Thirty-one times she's met me. I'm not doing it with nobody there.","她认识我三十一回了。下一回要是没人在那儿，我可不干。",24.7]}],"count":{"lines":262,"twice":[[["v01","v04"],"v","Shift. Get away from him."],[["v04","v07"],"claw","Hey, Blue! Not running, huh?!"]]},"program":{"name":"light_her_way_home","text":["# name: light_her_way_home","# as written: It cannot know where home is or see her door: it follows the boss 6 m behind with high beams on and keeps on until stopped.","GAP = 6","","def tick(obs, act, mem):","    # roll behind her so the nose and the beams point her way","    act(\"cab.trail\", gap=GAP)","    act(\"cab.beams\", how=\"on\")"],"gloss":[[3,3,"Six meters.","六米。"],[7,7,"Roll behind her, that far back.","跟在她后面，就隔这么远。"],[8,8,"High beams on.","开远光。"]],"order":["drive the boss home, light her way, wait until her door has shut","送老大回家，一路给她照着亮，等她家门关上再走"],"at":193.44,"runs":196.25,"secs":2.8,"told":187.0,"window":192.5,"press":198.5,"before":5.1,"ticks":79,"sent":3,"ran":7.9},"breath":[[{"who":"v","s":89.4,"say":["You're flickerin', Shift. Quit holdin' that truck so hard.","你在闪，夜班。别再死死顶着那卡车了。"],"keep":["Fine, she says. Saw the street right through her.","她说没事。我都透过她看见街了。"]},{"who":"shift","s":93.2,"say":["Truck's done, boss, that flicker is just the bad light.","卡车没事了，老大，闪是因为光线不好。"],"keep":["My left hand is late, and she saw it.","我的左手慢了半拍，她看见了。"]},{"who":"v","s":94.5,"say":null,"keep":["She's lyin'. Does it like me.","她在撒谎。跟我一个样。"]},{"who":"v","s":100.5,"say":null,"keep":["Bad light, my ass. Lamps are all out.","光线不好个屁，灯都灭了。"]}],[{"who":"shift","s":180.8,"say":["It's the lighting, boss, and that Claw is looking right at me.","是光线，老大，而且那虎爪正盯着我看。"],"keep":["There was a piece missing just now, and she saw it.","刚才我缺了一块，她看见了。"]},{"who":"v","s":184.5,"say":["Lamps are all out, Shift. What lighting?","灯都灭了，夜班，哪来的光？"],"keep":["Not her too.","别连她也没了。"]},{"who":"shift","s":196.3,"say":["None, boss. I'm the driver it deletes, and you need those legs.","没有光，老大。要删的司机就是我，而你需要这双腿。"],"keep":["Thirty-one nights, and I only have this one.","三十一个晚上，我只有今晚这一个。"]},{"who":"v","s":201.3,"say":["Legs were shit anyway. Quit flickerin'.","反正这腿本来就烂。别闪了。"],"keep":["Thirty-one nights. Never read the damn thing.","三十一个晚上。那破玩意儿，我一回都没读过。"]}]],"unsaid":106,"eyes":["shift","d",129.8,"the cab's high beams on, full at the two in masks behind the Tyger Claw","出租车开远光，正对着虎爪背后那两个蒙面人"],"reply":["That was a terrible choice, boss, and your car is here.","这选择真糟糕，老大，你的车到了。"],"rise":["Lamps are all out","灯都灭了"],"lead":["What V keeps to herself at 1:40, she says out loud at 3:04.","V 在 1:40 咽下去的那句，到了 3:04 才说出口。"],"film":{"secs":246.65,"seg":[[13.85,19.818,-3.472,2.489],[19.818,21.491,2.489,4.194],[21.491,22.745,4.194,5.409],[22.745,24.738,5.409,7.437],[24.738,25.608,7.437,8.266],[25.608,27.723,8.266,10.419],[27.723,29.368,10.419,12.031],[29.368,29.583,12.031,12.308],[29.583,29.924,12.308,12.745],[29.924,34.942,12.745,17.893],[34.942,35.717,17.893,18.671],[35.717,36.85,18.789,19.927],[36.85,38.733,20.044,21.368],[38.733,39.841,21.501,22.371],[39.841,40.567,22.371,22.935],[40.567,43.705,22.935,26.054],[43.705,46.717,26.054,27.659],[46.717,48.367,27.659,28.361],[48.367,51.533,28.361,29.071],[51.533,52.633,29.071,29.298],[52.633,53.9,29.298,30.727],[53.9,57.4,31.279,34.806],[57.4,58.483,34.806,36.115],[58.483,59.061,36.115,36.741],[59.061,60.383,36.741,37.459],[60.383,62.317,37.459,38.391],[62.317,63.3,38.391,38.982],[63.3,63.721,38.982,39.109],[63.721,64.5,39.109,39.484],[64.5,66.25,39.484,40.04],[66.25,67.56,40.04,40.293],[67.56,68.333,40.293,40.937],[68.333,69.777,40.937,42.912],[69.777,71.013,42.912,44.057],[71.013,72.367,44.057,45.32],[72.367,76.717,45.32,48.725],[79.117,79.566,48.725,49.144],[79.566,87.8,49.144,57.376],[87.8,89.798,58.591,60.586],[89.798,90.768,60.586,61.549],[90.768,90.961,61.549,61.752],[90.961,93.717,61.752,64.501],[93.717,96.067,68.022,70.015],[96.067,96.592,70.015,70.538],[96.592,97.683,70.538,71.65],[97.683,100.417,71.65,74.495],[100.417,100.674,76.005,76.272],[100.674,100.844,76.272,76.369],[100.844,103.383,76.369,78.903],[103.383,104.709,78.903,79.699],[104.709,105.767,79.699,80.359],[105.767,107.565,80.359,82.222],[107.565,114.085,82.222,88.662],[114.085,114.883,88.662,89.424],[114.883,122.626,89.424,97.166],[122.626,127.6,97.166,102.166],[127.6,128.601,102.166,103.193],[128.601,131.6,103.193,106.163],[131.6,133.234,131.014,131.579],[133.234,133.617,131.579,131.888],[133.617,136.067,131.888,134.349],[136.067,136.933,138.996,139.855],[136.933,140.766,139.972,143.801],[140.766,142.757,143.801,145.855],[142.757,143.695,145.855,146.77],[143.695,144.333,146.77,147.295],[144.333,145.463,147.404,148.332],[145.463,146.35,148.332,149.791],[146.35,149.867,149.791,153.185],[149.867,150.225,155.116,155.461],[150.225,151.017,155.461,156.253],[151.017,152.933,156.337,158.253],[152.933,156.964,161.27,165.296],[156.964,158.497,165.296,167.928],[158.497,162.767,167.928,171.108],[162.767,165.533,171.108,173.85],[165.533,170.069,173.85,178.386],[170.069,170.333,178.386,178.57],[170.333,172.227,179.522,180.841],[172.227,172.767,180.841,182.522],[172.767,175.776,182.606,184.516],[175.776,178.865,184.516,188.211],[178.865,182.05,188.211,191.9],[182.05,183.645,191.9,193.549],[183.645,184.783,193.549,194.68],[184.783,186.217,194.68,195.673],[186.217,186.5,195.673,195.954],[186.5,186.954,195.954,196.311],[186.954,187.3,196.311,196.588],[187.3,189.116,196.705,198.538],[189.116,190.2,198.538,199.622],[190.2,191.725,199.739,201.263],[191.725,192.433,201.263,201.738],[192.433,194.2,201.838,203.023],[194.2,194.8,203.101,203.324],[194.8,198.833,203.324,204.486],[198.833,199.278,204.486,204.784],[199.278,200.7,204.784,206.204],[200.7,201.05,206.337,206.686],[201.05,203.333,206.686,208.973],[203.333,207.9,208.973,212.076],[207.9,212.433,213.393,217.939],[212.433,214.25,217.939,219.52],[214.25,218.093,219.52,222.838],[218.093,221.65,222.838,226.382],[222.6,224.783,230.635,231.324],[224.783,227.1,231.324,233.065],[227.1,230.8,233.065,234.18],[230.8,235.15,241.419,241.795]],"tease":[[0.0,2.9],[2.9,4.3],[4.3,5.15],[5.15,7.35]],"subs":{"en":[[19.88,22.65,"Hey, Blue! Not running, huh?!"],[22.81,24.76,"Ah, hell. Bed's —"],[24.8,26.26,"Go home, choom."],[26.3,27.77,"I'm tired."],[27.79,28.95,"Screw that."],[28.99,31.37,"I haven't slept either!"],[33.11,35.01,"Suit and cop, closing quietly."],[35.01,35.39,"Suit and cop, closing quietly.\nShift. Legs just quit. Fuck."],[35.39,38.85,"Shift. Legs just quit. Fuck."],[39.94,42.36,"The nurse behind you is stuck too, boss,"],[42.4,43.78,"it's not just you."],[43.78,44.23,"it's not just you.\nFucking legs!"],[44.23,45.16,"Fucking legs!"],[45.2,47.79,"Hey, you stuck too?"],[54.13,55.47,"Yeah, stuck."],[55.51,57.62,"Truck coming, left!"],[57.62,59.13,"Truck, left. I'm blocking it."],[59.13,59.85,"Truck, left. I'm blocking it.\nThe tires, damn it! Get down, Blue!"],[59.85,62.41,"The tires, damn it! Get down, Blue!"],[64.44,66.21,"Foot's stuck on the gas."],[66.25,69.22,"Shift, shove him wide!"],[69.86,72.16,"Front tires, boss. Shoot."],[79.64,82.64,"Can't. Your cab's in the way."],[82.69,83.98,"He still pushing?"],[83.98,84.28,"He still pushing?\nStanding still. Cab's holding."],[84.28,86.88,"Standing still. Cab's holding."],[90.85,92.17,"Shift. Van,"],[92.21,94.07,"no lights. Who's that?"],[94.07,94.81,"Hold still."],[94.81,95.23,"Hold still.\nHey, Blue! Van on the left, no lights!"],[95.23,98.14,"Hey, Blue! Van on the left, no lights!"],[99.37,100.55,"I'm fine."],[100.92,102.54,"Quit shooting, gonk!"],[102.58,104.2,"Cop's behind it!"],[104.2,104.86,"Cop's behind it!\nDid anybody get a plate?"],[104.86,105.73,"Did anybody get a plate?"],[105.73,106.17,"Did anybody get a plate?\nTch! Didn't see no damn plate!"],[106.17,108.33,"Tch! Didn't see no damn plate!"],[115.0,116.67,"You're flickerin', Shift."],[116.71,118.73,"Quit holdin' that truck so hard."],[118.73,119.09,"Quit holdin' that truck so hard.\nTruck's done, boss,"],[119.09,119.83,"Truck's done, boss,"],[119.88,122.42,"that flicker is just the bad light."],[122.42,125.29,"Trauma Team! Stash the gun, they'll shoot you!"],[125.29,127.63,"Everybody else: five steps back. Now."],[127.63,128.08,"Everybody else: five steps back. Now.\nEasy. Legs are bolted."],[128.08,129.68,"Easy. Legs are bolted."],[129.72,131.93,"Can't do your five steps."],[133.35,136.28,"Two masks behind the Claw, ten meters. Warn him."],[136.28,136.85,"Two masks behind the Claw, ten meters. Warn him.\nScavs, that van!"],[136.85,138.03,"Scavs, that van!"],[138.06,140.97,"Nurse behind me, she's bolted down too!"],[140.97,143.99,"I see her! Those two still behind me?"],[143.99,146.49,"Left, at the truck. Two more."],[146.49,148.29,"Nah, your back's clear."],[148.33,150.31,"Watch the damn van!"],[150.31,151.75,"Behind you, boss!"],[153.11,155.07,"Ninety. Leave it. We go."],[155.24,157.06,"Running away, you fuckers?!"],[157.06,157.36,"Running away, you fuckers?!\nNinety's my legs, Shift."],[157.36,159.12,"Ninety's my legs, Shift."],[159.16,159.5,"How's he know that?"],[159.5,160.93,"How's he know that?\nOh. Oh, thank God."],[160.93,162.09,"Oh. Oh, thank God."],[162.96,165.28,"Only you and I see that window, boss,"],[165.32,166.67,"so he's on the other end."],[166.67,167.34,"so he's on the other end.\nShift. You're goin' see-through on me."],[167.34,169.66,"Shift. You're goin' see-through on me."],[169.66,169.97,"Shift. You're goin' see-through on me.\nHey, Blue. For my back, I owe you one."],[169.97,172.47,"Hey, Blue. For my back, I owe you one."],[172.47,172.8,"Hey, Blue. For my back, I owe you one.\nIt's the lighting, boss,"],[172.8,173.64,"It's the lighting, boss,"],[173.68,175.89,"and that Claw is looking right at me."],[175.89,176.33,"and that Claw is looking right at me.\nLamps are all out, Shift."],[176.33,178.04,"Lamps are all out, Shift."],[178.08,178.94,"What lighting?"],[178.98,180.79,"Window's askin' about you."],[180.83,182.32,"Stay where I can see you."],[182.36,183.37,"Buttons are gray."],[183.41,186.24,"Soon as they light, it's not tonight."],[188.13,191.82,"I'm the driver it deletes, and you need those legs."],[191.82,192.21,"I'm the driver it deletes, and you need those legs.\nLegs were shit anyway."],[192.21,193.86,"Legs were shit anyway."],[193.9,195.44,"Quit flickerin'."],[199.36,201.79,"Thirty-one times, and you never —"],[202.38,205.59,"That was a terrible choice, boss,"],[205.72,208.11,"and your car is here."],[208.97,212.46,"He owes me one, boss, so kindly let the man lift you."],[212.61,216.55,"Fine. He drops me, you're drivin' over him."],[218.17,219.31,"Gladly, boss,"],[219.35,222.68,"though she's had quite enough dents for one night."]],"zh":[[0.99,2.9,"【双腿正在升级到 2.0。请勿走动。】"],[8.25,9.88,"今晚发生的一切，都是安排好的。"],[9.88,11.5,"今晚发生的一切，都是安排好的。\n有三个 AI 活在其中。"],[11.5,13.8,"今晚发生的一切，都是安排好的。\n有三个 AI 活在其中。\n只有他们三个不知道。"],[14.3,18.9,"【夜班：住在 V 的脑子里。只有 V 看得见她。出租车归她开。】"],[19.02,19.88,"【V：想回家。】"],[19.88,22.02,"【V：想回家。】\n喂，蓝毛！你居然不跑？！"],[22.02,22.65,"喂，蓝毛！你居然不跑？！"],[22.81,24.76,"唉，见鬼。床就在——"],[24.8,26.26,"回家吧，兄弟。"],[26.3,27.77,"我累了。"],[27.79,28.95,"去你的。"],[28.99,30.68,"老子也没睡！"],[30.68,31.37,"【双腿正在升级到 2.0。请勿走动。双脚已固定。来电已转为等待。】\n老子也没睡！"],[31.37,33.11,"【双腿正在升级到 2.0。请勿走动。双脚已固定。来电已转为等待。】"],[33.11,35.39,"【双腿正在升级到 2.0。请勿走动。双脚已固定。来电已转为等待。】\n西装男和条子，正悄悄靠过来。"],[35.39,36.85,"夜班。腿罢工了。操。"],[36.85,38.85,"【V 眼里的画面】\n夜班。腿罢工了。操。"],[38.85,39.94,"【别人眼里的画面】"],[39.94,40.65,"【别人眼里的画面】\n你身后的护士也动不了，老大，"],[40.65,42.36,"你身后的护士也动不了，老大，"],[42.4,44.23,"不光是你。"],[44.23,45.2,"【虎爪帮的人：昨晚从 V 面前逃跑了。】\n这破腿！"],[45.2,46.87,"【虎爪帮的人：昨晚从 V 面前逃跑了。】\n喂，你也动不了？"],[46.87,47.79,"【没有手。她写代码。】\n喂，你也动不了？"],[47.79,48.31,"【没有手。她写代码。】"],[48.52,52.64,"【夜班给出租车写了一段程序】虎爪帮那人一举枪，就开远光直照他的眼睛。"],[53.9,54.13,"【卡车。没人刹得住它。】"],[54.13,55.01,"【卡车。没人刹得住它。】\n嗯，动不了。"],[55.01,55.51,"【卡车：夜班 3.0 秒，把出租车横在卡车的来路上】\n嗯，动不了。"],[55.51,57.62,"【卡车：夜班 3.0 秒，把出租车横在卡车的来路上】\n卡车来了，左边！"],[57.62,58.55,"【该挡在这里】\n【V ／ 她的车】\n卡车，左边。我去挡。"],[58.55,59.23,"【该挡在这里】\n【她写的程序在跑】虎爪帮那人一举枪，就开远光直照他的眼睛。\n卡车，左边。我去挡。"],[59.23,59.85,"【他举枪了。】\n卡车，左边。我去挡。\n打轮胎，妈的！趴下，蓝毛！"],[59.85,60.86,"【她写的程序在跑】虎爪帮那人一举枪，就开远光直照他的眼睛。\n【他举枪了。】\n打轮胎，妈的！趴下，蓝毛！"],[60.86,62.47,"【V ／ 她的车】\n【她自己写的代码把车拉走了。】\n打轮胎，妈的！趴下，蓝毛！"],[64.44,66.21,"他脚卡在油门上了。"],[66.25,66.3,"夜班，把他顶偏！"],[66.3,68.54,"【出租车替她挨了这一下。停在离 V 一米处。】\n夜班，把他顶偏！"],[68.54,69.22,"【夜班没说出口的】他瞄的是卡车，我却教自己的车去晃他的眼。\n夜班，把他顶偏！"],[69.22,69.86,"【夜班没说出口的】他瞄的是卡车，我却教自己的车去晃他的眼。"],[69.86,72.21,"【夜班没说出口的】他瞄的是卡车，我却教自己的车去晃他的眼。\n前胎，老大。开枪。"],[72.54,76.44,"【夜班把它重写了】别管虎爪帮那人的枪，灯别照他……"],[76.93,79.08,"《驱动更新》"],[79.64,82.64,"打不了。你的车挡着。"],[82.69,83.98,"他还在往前顶吗？"],[83.98,84.28,"【这回挡住了。】\n他还在往前顶吗？\n停住了。出租车顶得住。"],[84.28,86.88,"【她重写的程序在跑】别管虎爪帮那人的枪，灯别照他；横在卡车和老大中间，刹车锁死。\n【这回挡住了。】\n停住了。出租车顶得住。"],[86.88,87.32,"【她重写的程序在跑】别管虎爪帮那人的枪，灯别照他；横在卡车和老大中间，刹车锁死。\n【这回挡住了。】"],[87.76,88.57,"【面包车。抓人的。他们还不知道。】"],[88.57,90.85,"【面包车。抓人的。】"],[90.85,92.21,"【面包车。抓人的。】\n夜班。有辆面包车，"],[92.21,94.07,"【面包车：夜班 3.5 秒，站到面包车旁边】\n没开灯。谁啊？"],[94.07,94.81,"别动。"],[94.81,95.23,"别动。\n喂，蓝毛！左边那辆车，没开灯！"],[95.23,97.8,"喂，蓝毛！左边那辆车，没开灯！"],[97.8,98.14,"【条子 ／ 虎爪帮的人 ／ 面包车 ／ 夜班】\n喂，蓝毛！左边那辆车，没开灯！"],[98.14,99.28,"【条子 ／ 虎爪帮的人 ／ 面包车 ／ 夜班】"],[99.37,100.55,"我没事。"],[100.55,100.92,"【夜班没说出口的】刚才有什么东西在摸我的名字，我就少了半秒。"],[100.92,102.58,"【夜班没说出口的】刚才有什么东西在摸我的名字，我就少了半秒。\n别打了，傻子！"],[102.58,103.23,"【夜班没说出口的】刚才有什么东西在摸我的名字，我就少了半秒。\n条子在车后面！"],[103.23,103.59,"条子在车后面！"],[103.59,104.2,"【V没说出口的】她说她没事。我还没问呢。\n条子在车后面！"],[104.2,104.86,"【V没说出口的】她说她没事。我还没问呢。\n条子在车后面！\n有人记下车牌吗？"],[104.86,105.73,"【V没说出口的】她说她没事。我还没问呢。\n有人记下车牌吗？"],[105.73,106.17,"有人记下车牌吗？\n啧！谁看见什么破车牌了！"],[106.17,108.33,"啧！谁看见什么破车牌了！"],[108.71,109.91,"【他们看不到这个】发现无法识别的司机：1"],[109.91,110.81,"【他们看不到这个】有声音，有人影，只在夜里出现。"],[110.81,114.71,"【他们看不到这个】升到 100% 时将被删除。"],[115.0,116.67,"你在闪，夜班。"],[116.71,117.47,"别那么使劲顶着那卡车了。"],[117.47,118.73,"【夜班没说出口的】我的左手慢了一拍，被她看见了。\n别那么使劲顶着那卡车了。"],[118.73,119.09,"【夜班没说出口的】我的左手慢了一拍，被她看见了。\n别那么使劲顶着那卡车了。\n卡车早停了，老大，"],[119.09,120.19,"【夜班没说出口的】我的左手慢了一拍，被她看见了。\n卡车早停了，老大，"],[120.19,122.42,"【V没说出口的】她在撒谎。跟我撒谎一个样。\n会闪，只是灯光不好。"],[122.42,123.78,"创伤小组！把枪收起来，他们会开枪的！"],[123.78,125.29,"【白金客户】\n创伤小组！把枪收起来，他们会开枪的！"],[125.29,127.63,"【白金客户】\n其他人，后退五步。马上。"],[127.63,128.08,"其他人，后退五步。马上。\n别紧张。我腿锁死了。"],[128.08,129.68,"别紧张。我腿锁死了。"],[129.72,131.63,"你那五步我退不了。"],[131.63,131.93,"【两个，在虎爪帮那人背后：V 1.4 秒，举枪瞄准两个蒙面人】\n你那五步我退不了。"],[131.93,133.35,"【两个，在虎爪帮那人背后：V 1.4 秒，举枪瞄准两个蒙面人】"],[133.35,133.75,"【两个，在虎爪帮那人背后：V 1.4 秒，举枪瞄准两个蒙面人】\n虎爪背后两个蒙面的，十米。提醒他。"],[133.75,136.28,"【虎爪帮的人 ／ 蒙面人】\n虎爪背后两个蒙面的，十米。提醒他。"],[136.28,136.85,"【又来两个，在 V 背后。他们还不知道。】\n虎爪背后两个蒙面的，十米。提醒他。\n那车是清道夫的！"],[136.85,138.06,"【又来两个，在 V 背后。】\n那车是清道夫的！"],[138.06,140.97,"【又来两个，在 V 背后。】\n我身后的护士，她也动不了！"],[140.97,143.99,"【又来两个，在 V 背后。】\n看见她了！那两个还在我后面吗？"],[143.99,146.0,"【又来两个，在 V 背后：夜班 7.2 秒，说“左边，卡车那儿。又来两个。”】\n左边，卡车那儿。又来两个。"],[146.0,146.49,"左边，卡车那儿。又来两个。"],[146.49,148.33,"【蒙面人】\n没了，你背后没人。"],[148.33,149.9,"【蒙面人】\n盯住那破车！"],[149.9,150.31,"盯住那破车！"],[150.31,151.4,"你背后，老大！"],[151.4,151.75,"【虎爪帮的人没说出口的】这次不跑了。反正也跑不了。\n你背后，老大！"],[151.75,153.11,"【虎爪帮的人没说出口的】这次不跑了。反正也跑不了。"],[153.11,153.7,"【虎爪帮的人没说出口的】这次不跑了。反正也跑不了。\n九十了。不要了。撤。"],[153.7,155.07,"九十了。不要了。撤。"],[155.24,157.06,"想跑啊，王八蛋？！"],[157.06,157.36,"想跑啊，王八蛋？！\n九十是我腿的进度，夜班。"],[157.36,159.12,"九十是我腿的进度，夜班。"],[159.16,159.5,"他怎么知道？"],[159.5,160.93,"他怎么知道？\n哦。哦，谢天谢地。"],[160.93,162.09,"哦。哦，谢天谢地。"],[162.96,165.28,"那个窗口只有你我看得见，老大，"],[165.32,166.67,"所以他在另一头。"],[166.67,167.34,"所以他在另一头。\n夜班。你快变透明了。"],[167.34,168.52,"夜班。你快变透明了。"],[168.52,169.66,"【他的腿又能动了。】\n夜班。你快变透明了。"],[169.66,169.97,"【他的腿又能动了。】\n夜班。你快变透明了。\n喂，蓝毛。背后那事，我欠你一次。"],[169.97,170.37,"【他的腿又能动了。】\n喂，蓝毛。背后那事，我欠你一次。"],[170.37,172.47,"喂，蓝毛。背后那事，我欠你一次。"],[172.47,172.8,"喂，蓝毛。背后那事，我欠你一次。\n是灯光的问题，老大，"],[172.8,173.68,"【一个问题。】\n【问题是我们安排的，答案不是。】\n是灯光的问题，老大，"],[173.68,174.19,"【一个问题。】\n【问题是我们安排的，答案不是。】\n而且那个虎爪正盯着我看。"],[174.19,175.89,"【问题是我们安排的，答案不是。】\n【无法识别的司机：1。有声音，有人影，只在夜里出现。首次出现：31 晚前。】\n而且那个虎爪正盯着我看。"],[175.89,176.33,"【无法识别的司机：1。有声音，有人影，只在夜里出现。首次出现：31 晚前。】\n而且那个虎爪正盯着我看。\n灯全灭了，夜班。"],[176.33,177.19,"【无法识别的司机：1。有声音，有人影，只在夜里出现。首次出现：31 晚前。】\n灯全灭了，夜班。"],[177.19,178.08,"【重启：腿恢复，司机删除。】\n灯全灭了，夜班。"],[178.08,178.98,"【重启：腿恢复，司机删除。】\n哪来的灯光？"],[178.98,179.69,"【重启：腿恢复，司机删除。】\n窗口在问你的事。"],[179.69,180.83,"【今晚不了：司机留下，腿继续停用。】\n窗口在问你的事。"],[180.83,182.36,"【今晚不了：司机留下，腿继续停用。】\n待在我看得见的地方。"],[182.36,182.69,"【今晚不了：司机留下，腿继续停用。】\n按钮还是灰的。"],[182.69,183.61,"【这个更新，您已经推迟了 31 次。】\n按钮还是灰的。"],[183.61,186.24,"【这个更新，您已经推迟了 31 次。】\n【V 还没选，夜班先写下：】送老大回家，给她照着路，等她家的门关上再走。\n一亮我就按“今晚不了”。"],[186.24,187.28,"【这个更新，您已经推迟了 31 次。】\n【V 还没选，夜班先写下：】送老大回家，给她照着路，等她家的门关上再走。"],[187.28,188.13,"【重启：腿恢复，司机删除 ／ 今晚不了：司机留下，腿继续停用】"],[188.13,189.15,"【重启：腿恢复，司机删除 ／ 今晚不了：司机留下，腿继续停用】\n它要删的司机就是我，而你需要那双腿。"],[189.15,189.46,"它要删的司机就是我，而你需要那双腿。"],[189.46,190.23,"【今晚不了。好的。您的腿将继续停用。我们明天再问您。】\n它要删的司机就是我，而你需要那双腿。"],[190.23,191.28,"它要删的司机就是我，而你需要那双腿。"],[191.28,191.82,"【今晚不了。好的。您的腿将继续停用。我们明天再问您。】\n它要删的司机就是我，而你需要那双腿。"],[191.82,192.21,"【今晚不了。好的。您的腿将继续停用。我们明天再问您。】\n它要删的司机就是我，而你需要那双腿。\n反正那腿也是破烂。"],[192.21,193.87,"【今晚不了。好的。您的腿将继续停用。我们明天再问您。】\n反正那腿也是破烂。"],[193.9,195.44,"别闪了。"],[195.44,196.12,"【夜班把它重写了】送老大回家，给她照着路，等她家的门关上再走。"],[196.12,198.79,"【夜班把它重写了】紧跟着老大，不管冲她来的是什么，都挡在中间。"],[199.36,201.79,"三十一次，你从来没——"],[202.38,203.8,"这个选择糟透了，老大，"],[203.8,205.72,"【夜班没说出口的】每一晚她都留下了我，可我一晚都不记得。\n这个选择糟透了，老大，"],[205.72,207.75,"【夜班没说出口的】每一晚她都留下了我，可我一晚都不记得。\n还有，你的车到了。"],[207.75,208.11,"还有，你的车到了。"],[208.97,212.46,"他欠我一次，老大，所以劳驾，让他抱你上车。"],[212.61,216.55,"行吧。他敢摔着我，你就开车轧他。"],[218.17,219.31,"十分乐意，老大，"],[219.35,222.68,"不过这车今晚已经瘪得够多了。"],[222.68,227.81,"【99%。我们明天再问您。已推迟：32 次。】"],[227.81,230.66,"【99%。我们明天再问您。已推迟：32 次。】\n【V没说出口的】再过几个钟头天就亮了。这些她都不会记得。"],[230.66,231.83,"【99%。我们明天再问您。已推迟：32 次。】"],[235.38,238.51,"来了什么，过了几秒才有人动手\n刹不住的卡车：3.0 秒，夜班\n一车抓人的：3.5 秒，夜班\n虎爪背后的两个蒙面人：1.4 秒，V"],[238.51,241.63,"V 背后的两个蒙面人：7.2 秒，夜班\n一个问题：16.0 秒，V\n本片为非官方粉丝作品，未经 CD PROJEKT RED 批准或认可。"],[241.88,246.63,"这一晚一共演了 4 次。留下了夜班：4 次，选了双腿：0 次。\n没有人告诉过他们会发生什么。"]]},"stripes":{"vx":0.61,"vy":0.175,"fit":0.81,"runs":[[0.0146,0.0448,[148,90,0]],[0.0677,0.0979,[172,106,0]],[0.1219,0.1531,[189,119,0]],[0.175,0.2052,[202,127,0]],[0.2281,0.2604,[212,137,0]],[0.2802,0.3115,[223,148,19]],[0.3344,0.3667,[229,154,30]],[0.3865,0.4177,[233,158,34]],[0.4406,0.4719,[223,148,18]],[0.4729,0.5042,[223,148,18]],[0.5271,0.5583,[235,162,37]],[0.5781,0.6104,[231,159,31]],[0.6333,0.6635,[223,153,38]],[0.6844,0.7167,[224,149,29]],[0.7396,0.7708,[230,153,23]],[0.7917,0.8229,[224,149,17]],[0.8469,0.8771,[196,124,0]],[0.899,0.9302,[172,106,0]],[0.9563,0.9865,[148,91,0]]],"dark":[46,46,35]}}}/*END*/;
+</script>
+<script>
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], H = document.documentElement, NS = 'http://www.w3.org/2000/svg';
+const isEn = () => H.lang === 'en', t2 = (e, z) => isEn() ? e : z, pick = a => isEn() ? a[0] : a[1], calm = matchMedia('(prefers-reduced-motion:reduce)').matches, phone = matchMedia('(max-width:640px)'), stood = matchMedia('(max-width:820px)');
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null)); return e; };
+const mmss = (s, d) => { s = Math.max(0, s); const m = Math.floor(s / 60), r = s - m * 60; return m + ':' + (d ? (Math.floor(r * 10 + 1e-6) / 10).toFixed(1).padStart(4, '0') : String(Math.floor(r)).padStart(2, '0')); };
+const NAME = { v: ['V', 'V'], shift: ['Night Shift', '夜班'], claw: ['The Tyger Claw', '虎爪'] }, VERB = { sees: ['sees', '看见'], hears: ['hears', '听见'], feels: ['feels', '感到'], reads: ['reads', '读到'], s: ['says', '说'], t: ['thinks', '心想'], d: ['decides', '决定'] };
+const typo = x => x.replace(/(^|[\s(:])'(?=\w*$)/g, '$1\u2019').replace(/'/g, '\u2019').replace(/(^|[\s(])"/g, '$1\u201c').replace(/"/g, '\u201d').replace(/ \.\.\./g, '\u2009\u2026');
+const both = (e, z, q) => { const a = el('span', '', q ? '\u201c' + typo(e) + '\u201d' : typo(e)); a.lang = 'en'; const b = el('span', 'tr', z); b.lang = 'zh-CN'; return [a, b]; };       // a line of the film: English, and under it the Chinese
+const colon = k => pick(VERB[k]) + (k === 's' ? t2(' ', '') : t2(': ', '：')), verb = (w, k) => el('span', 'verb c-' + w, colon(k));
+const N = D.night, F = D.film, EV = N.events, WHO = ['v', 'shift', 'claw'];
+
+/* ---------- which second of the film is which second of the night ---------- */
+function f2s(T) {
+  if (T < F.seg[0][0]) return { s: 0, before: true };
+  let last = 0; for (const [a, b, c, d] of F.seg) { if (T < a) return { s: last }; if (T <= b) return { s: c + (T - a) / (b - a) * (d - c) }; last = d; }
+  return { s: N.end };
+}
+function s2f(s) { for (const [a, b, c, d] of F.seg) if (s <= d) return s < c ? a : a + (s - c) / (d - c) * (b - a); return F.seg[F.seg.length - 1][1]; }
+
+/* ---------- one film, two places ---------- */
+const vid = $('#vid'), film = $('#film'), slot = $('#slot'), dock = $('#dock'), deck = $('#deck');
+/* nothing of a film is fetched before somebody presses: a place asked for earlier is kept, and taken as soon as the film is there */
+const setAt = (v, t) => { if (v.readyState) { v.currentTime = t; return; } v.want = t; if (v.due) return; v.due = true; v.addEventListener('loadedmetadata', () => { v.due = false; v.currentTime = v.want; }, { once: true }); }, timeOf = v => v.readyState ? v.currentTime : v.want || 0, fetchFilm = v => { if (!v.readyState && v.networkState !== 2) { v.preload = 'auto'; v.load(); } };
+let docked = false, S = EV.find(e => e.id === 'truck').s - 2.1, started = false;
+function place(jump) {
+  const b = dock.getBoundingClientRect(), a = slot.getBoundingClientRect(), want = !phone.matches && b.width > 0 && a.bottom < Math.min(innerHeight * .62, b.top + 40);
+  if (want !== docked) { docked = want; film.classList.toggle('docked', want); if (!jump && !calm) { film.classList.add('moves'); clearTimeout(place.t); place.t = setTimeout(() => film.classList.remove('moves'), 420); } if (!started) want ? peek() : film.classList.remove('on'); }
+  if (phone.matches && !started) { const near = $('#ruler').getBoundingClientRect().top < innerHeight * 1.05; if (near !== place.near) { place.near = near; near ? peek() : film.classList.remove('on'); } }
+  Object.assign(film.style, docked ? { left: b.left - a.left + 'px', top: b.top - a.top + 'px', width: b.width + 'px', height: b.height + 'px' } : { left: '', top: '', width: '', height: '' });
+}
+function peek() { vid.addEventListener('seeked', () => { if (docked || place.near) film.classList.add('on'); }, { once: true }); seek(S); }
+function seek(s) { setAt(vid, s2f(s) + .01); }
+function start(T) { if (vid.error) vid.load(); started = true; film.classList.add('on'); vid.controls = true; if (T != null) setAt(vid, T); const p = vid.play(); if (p) p.catch(() => { }); }
+$('#play').onclick = () => { bye(); if (phone.matches) slot.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' }); start(0); };
+vid.addEventListener('play', () => { started = true; film.classList.add('on'); vid.controls = true; if (!docked) deck.classList.add('play'); tick(); labels(); });
+vid.addEventListener('pause', () => labels());
+vid.addEventListener('ended', () => { deck.classList.remove('play'); if (!docked) { film.classList.remove('on'); vid.controls = false; started = false; } });
+vid.addEventListener('seeked', () => { if (vid.paused && started) { const q = f2s(vid.currentTime); show(q.s, q.before); } });
+vid.addEventListener('error', () => setTimeout(() => { if (vid.error) $('#lost').hidden = false; }, 4000)); vid.addEventListener('loadedmetadata', () => { $('#lost').hidden = true; });
+let raf = 0;
+function tick() { raf = 0; if (!vid.paused && !vid.ended) { const q = f2s(timeOf(vid)); show(q.s, q.before); raf = requestAnimationFrame(tick); } }
+$('#run').onclick = () => { if (vid.paused) { bye(); if (S >= N.end - .5) S = 0; const far = Math.abs(f2s(timeOf(vid)).s - S) > .3; start(far ? s2f(S) : null); } else vid.pause(); };
+
+/* subtitles as tracks, made here: a page opened from the disk may not fetch a file for them */
+const TR = {};
+for (const [k, name, code] of [['en', 'English', 'en'], ['zh', '中文', 'zh-CN']]) {
+  const T = TR[k] = vid.addTextTrack('subtitles', name, code);
+  for (const [a, b, s] of (F.subs || {})[k] || []) { const c = new VTTCue(a, b, s); if (ENGLISH_IN_PICTURE) { c.snapToLines = false; if ('lineAlign' in c) c.lineAlign = 'end'; c.line = 83; } T.addCue(c); }
+}
+const captions = () => { TR.zh.mode = isEn() ? 'disabled' : 'showing'; TR.en.mode = isEn() && !ENGLISH_IN_PICTURE ? 'showing' : 'disabled'; };
+
+/* ---------- the road goes on where the picture ends ---------- */
+(() => {
+  const g = $('#road'), s = F.stripes; if (!s) return; const h = 562.5, vx = s.vx * 1000, vy = (s.vy - 1) * h, E = 420, q = (E - vy) / -vy, P = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); g.append(e); return e; };
+  P('rect', { width: 1000, height: E, fill: `rgb(${s.dark})` });
+  const X = x => vx + (x - vx) * q; for (const [a, b, c] of s.runs) { const l = a <= .001 ? -400 : a * 1000, r = b >= .999 ? 1400 : b * 1000; P('path', { d: `M${l} -1H${r}L${X(r)} ${E}H${X(l)}z`, fill: `rgb(${c})` }); }
+})();
+
+/* ---------- who knows what ---------- */
+const FIRST = EV.map((e, i) => Object.fromEntries(WHO.map(w => [w, N.got[w].find(r => r[4] === i)]))), ANS = EV.map((e, i) => Object.fromEntries(WHO.map(w => [w, N.out[w].filter(r => r[4] === i)]))), BEFORE = EV.map((e, i) => Object.fromEntries(WHO.map(w => [w, N.got[w].find(r => r[4] === -100 - i)])));
+EV.forEach((e, i) => { const n = EV[i + 1], last = Math.max(e.here || 0, ...WHO.flatMap(w => ANS[i][w].map(r => r[0]))), early = k => WHO.flatMap(w => ANS[i][w].filter(r => r[1] === k && !/^look at/.test(r[2])).map(r => [r[0], w])).sort((a, b) => a[0] - b[0])[0] || []; e.until = Math.min(last + 4, n ? n.s - (i ? 1.2 : 2.7) : 1e9); e.told = Math.min(...WHO.map(w => FIRST[i][w] ? FIRST[i][w][0] : 1e9)); [e.word, e.speaker] = early('s'); [e.deed, e.mover] = early('d'); });
+const ruler = $('#ruler'), cache = {}; let fresh = false; const put = (k, v, f) => { if (cache[k] !== v) { cache[k] = v; f(); fresh = true; } };
+function apart() {                                         // two labels that would lie on one another move aside, their lines stay
+  const M = $$('.mk', ruler); M.forEach(b => b.style.removeProperty('--dx')); const L = M.map(b => b.getBoundingClientRect());
+  for (let i = 1; i < M.length; i++) { const d = L[i - 1].right + 5 - L[i].left; if (d > 0) { M[i - 1].style.setProperty('--dx', -d / 2 + 'px'); M[i].style.setProperty('--dx', d / 2 + 'px'); } }
+}
+function build() {
+  $$('.mk', ruler).forEach(e => e.remove()); ruler.setAttribute('aria-valuemax', Math.round(N.end));
+  EV.forEach((e, i) => { const b = el('button', 'mk', pick(e.mark)); b.style.left = e.s / N.end * 100 + '%'; b.tabIndex = -1; b.title = mmss(e.s) + ' ' + t2(e.en, e.zh); b.onclick = v => { v.stopPropagation(); go(Math.max(0, e.s - 3)); }; ruler.append(b); }); apart();
+  const bio = { v: ['A mercenary who wants her own bed.', '一个只想回自己床上睡觉的佣兵。'], shift: ['Lives in V\u2019s head. Drives the cab.', '住在 V 的脑子里。出租车归她开。'], claw: ['Ran from V last night. Came back.', '昨晚从 V 面前跑了，今晚又来了。'] };
+  $('#minds').replaceChildren(...WHO.map(w => { const a = el('article', 'mind c-' + w, el('h3', '', pick(NAME[w])), el('p', 'bio', pick(bio[w])), el('div', 'about')); a.dataset.w = w; if (w === 'shift') a.dataset.gone = t2('Unrecognized driver: 0', '无法识别的司机：0'); return a; }));
+  for (const k in cache) delete cache[k];
+}
+const hers = r => /^Night Shift:/.test(r[2]) ? ' shift-only' : '', SENSE = { sees: ['sees it', '看见了'], hears: ['hears it', '听见了'], feels: ['feels it', '感到了'], reads: ['reads it', '读到了'] }, reach = (w, r) => r[2] ? el('p', 'got' + hers(r), verb(w, r[1]), ...both(r[2], r[3])) : el('p', 'got', ...(isEn() ? [el('span', 'verb c-' + w, SENSE[r[1]][0]), ' at ' + mmss(r[0], 1)] : [mmss(r[0], 1) + ' ', el('span', 'verb c-' + w, SENSE[r[1]][1])]));
+function show(s, before) {
+  S = s; ruler.style.setProperty('--x', (s / N.end * 100).toFixed(3)); $('#clock').textContent = mmss(s, 1);
+  let i = -1; EV.forEach((e, k) => { if (s >= e.s) i = k; }); const on = i >= 0 && s < EV[i].until, f = on ? i : i + 1, e = EV[f], n = x => x.toFixed(1), st = $('#state');
+  const mode = before ? 'cold' : !e ? s >= N.lamps ? 'lamps' : s >= N.home ? 'home' : 'end' : !on ? 'next' : s < e.told ? 'sent' : 'known';
+  put('mode', mode + f, () => {
+    st.textContent = { cold: t2('The film opens with a piece of what is coming.', '片子先放了一段后面的事。'), end: t2('V has answered', 'V 回答了'), home: t2('V and Night Shift sit in the back, the doors are shut.', 'V 和夜班坐在后座上，车门关好了。'), lamps: t2('V and Night Shift sit in the back, the doors are shut.', 'V 和夜班坐在后座上，车门关好了。'), next: t2('Next', '接下来'), sent: t2('On its way', '已经上路'), known: t2('They know now', '现在他们知道了') }[mode];
+    $('#ename').textContent = e ? t2(e.en, e.zh) : mode === 'lamps' ? t2('The street lamps come back on, one after the other, ahead of the cab', '路灯在出租车前面一盏接一盏亮起来') : t2('Nothing more is planned for tonight', '今晚没有别的安排了');
+    $('#later').replaceChildren(...EV.slice(f + 1, f + 4).map(x => el('li', '', el('span', '', mmss(x.s)), el('span', '', t2(x.en, x.zh)))));
+    $$('.mk', ruler).forEach((b, k) => b.classList.toggle('past', k < f));
+  });
+  const moved = mode === 'known' ? e.deed && s >= e.deed ? e.mover : e.word && s >= e.word ? e.speaker : 'none' : '';
+  put('told', mode + f + moved, () => {
+    const tag = !e ? null : moved === 'none' ? el('span', 'plate', t2('What they do now, we don\u2019t know', '接下来他们怎么办，我们不知道')) : moved ? el('span', 'plate c-' + moved, pick(NAME[moved])) : el('span', 'plate', t2('They don\u2019t know', '他们不知道'));
+    if (tag) tag.style.cssText = !moved ? '--c:var(--red)' : moved === 'none' || moved === 'v' ? '--c:#0e121a;color:#fff' : ''; $('#told').replaceChildren(...(tag ? [tag] : []));
+  });
+  const c = $('#count'), big = (a, b) => c.replaceChildren(el('small', '', a + ' '), b, el('small', '', ' ' + t2('s', '秒')));
+  if (mode === 'next' || mode === 'cold') big(t2('in', '还有'), n(e.s - s)); else if (mode === 'sent') e.here && e.here > s ? big(t2('here in', '到这里还有'), n(e.here - s)) : big(t2('since', '已经'), n(s - e.s));
+  else if (mode === 'known') { const x = e.deed && s >= e.deed ? [t2('first move after', '第一个动作，用了'), e.deed - e.told] : e.word && s >= e.word ? [t2('first word after', '第一句话，用了'), e.word - e.told] : [t2('known for', '已经知道了'), s - e.told]; big(x[0], n(Math.max(0, x[1]))); } else c.textContent = '';
+  for (const w of WHO) {
+    const box = $(`.mind[data-w=${w}]`), g = e && !before ? FIRST[f][w] : null, told = g && s >= g[0], pre = e && !told && !before && BEFORE[f][w] && s >= BEFORE[f][w][0] ? BEFORE[f][w] : null, A = told ? ANS[f][w].filter(r => s >= r[0]) : [], wait = told && !A.length && ANS[f][w].length > 0 && mode === 'known';
+    let k = -1; const G = N.got[w]; for (let j = 0; j < G.length && G[j][0] <= s; j++) k = j; const late = null;
+    put('a' + w, [f, !!told, !!pre, A.length, wait, !e, told ? late && late[0] : k].join(), () => {
+      const T = [], small = r => el('p', 'last' + hers(r), verb(w, r[1]), ...both(r[2], r[3]));
+      if (e) T.push(el('p', 'q', t2('About ' + pick(e.about) + ':', '关于' + (/^\w/.test(pick(e.about)) ? ' ' : '') + pick(e.about) + '：')));
+      if (told) T.push(reach(w, g)); else if (pre) T.push(el('p', 'no', t2('Only part of it.', '只知道一点。'))); else if (e) T.push(el('p', 'no', t2('Nothing.', '什么都不知道。')));
+      if (late) T.push(small(late));
+      for (const r of A.slice(-3)) T.push(el('div', 'ans', el('span', 'plate', n(r[5]) + ' s'), el('div', '', verb(w, r[1]), ...both(r[2], r[3], r[1] === 's'))));
+      if (wait) T.push(el('div', 'ans live', el('span', 'plate', '0.0 s')));
+      $('.about', box).replaceChildren(...T); box.classList.toggle('none', !!e && !told && !pre);
+    });
+    if (wait) { const p = $('.live .plate', box); if (p) p.textContent = n(s - g[0]) + ' s'; }
+  }
+  if (fresh) { fresh = false; if (answered === 'restart') erase($('#who')); }
+  put('aria', Math.round(s) + mode, () => { ruler.setAttribute('aria-valuenow', Math.round(s)); ruler.setAttribute('aria-valuetext', mmss(s) + (e ? ', ' + st.textContent + ': ' + t2(e.en, e.zh) : '')); });
+}
+function go(s) { s = Math.max(0, Math.min(N.end, s)); show(s); fetchFilm(vid); setAt(vid, s2f(s) + .01); }
+let drag = false; const at = v => { const r = ruler.getBoundingClientRect(); go((v.clientX - r.left) / r.width * N.end); };
+ruler.addEventListener('pointerdown', v => { if (v.target.classList.contains('mk') && v.pointerType === 'mouse') return; drag = true; ruler.setPointerCapture(v.pointerId); vid.pause(); at(v); });
+ruler.addEventListener('pointermove', v => { if (drag) at(v); }); for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) ruler.addEventListener(k, () => { drag = false; });
+ruler.addEventListener('keydown', v => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10, Home: -1e4, End: 1e4 }[v.key]; if (d) { v.preventDefault(); vid.pause(); go(S + d); } else if (v.key === ' ' || v.key === 'Enter') { v.preventDefault(); $('#run').click(); } });
+
+/* ---------- the same night, four times ---------- */
+const NIGHT = i => t2('Night ' + (i + 1), ['第一夜', '第二夜', '第三夜', '第四夜'][i]) + (i === D.film_i ? t2(', the film', '，就是片子') : ''), sec = (x, w) => { const b = el('span', 'w c-' + w, x.toFixed(1)); b.append(el('small', '', 's')); return b; };
+function nights() {
+  $('#table').replaceChildren(...D.table.flatMap(e => [el('h3', 'stripe', el('div', 'wrap', t2(e.en, e.zh))), el('div', 'wrap four', ...e.cells.map((c, i) => {
+    const q = c.quote, d = el('details', 'cell');
+    d.append(el('summary', '', el('span', 'n', NIGHT(i)), sec(c.sec, c.who), el('span', 'what' + (c.who === 'shift' ? ' c-shift' : ''), typo(t2(c.en, c.zh))), el('span', 'said c-' + q[0], ...both(q[2], q[3], true)), el('span', 'by' + (q[0] === 'shift' ? ' c-shift' : ''), pick(NAME[q[0]])), el('span', 'more', el('span', 'o', t2('Open these seconds', '展开这几秒')), el('span', 'c', t2('Close', '收起')))),
+      el('ul', 'log', ...c.rows.map(r => el('li', r[0] === 'shift' ? 'c-shift' : '', el('span', 'at', r[4].toFixed(1) + ' s'), el('span', 'name c-' + r[0], pick(NAME[r[0]]) + ' '), el('span', '', colon(r[1])), ...both(r[2], r[3], r[1] === 's'))))); return d;
+  }))]));
+  const ex = r => el('p', 'ex' + (r[0] === 'shift' ? ' c-shift' : ''), el('span', 'name c-' + r[0], pick(NAME[r[0]]) + ' '), r[1] === 't' ? colon('t') : '', ...both(r[2], r[3], r[1] === 's'));
+  $('#no').replaceChildren(...D.question.map((c, i) => el('div', 'cell c-v', el('span', 'n', NIGHT(i)), sec(c.sec, 'v'), ...c.before.map(ex), el('p', 'huge', ...both(c.big[2], c.big[3], true)), ...c.after.map(ex), ex(c.think))));
+  const tw = D.count.twice.filter(x => x[2].split(' ').length > 2).map(x => '\u201c' + typo(x[2]) + '\u201d'), one = tw.length === 1; $('#once').textContent = t2(`In these four nights the three of them said ${D.count.lines} lines. ${one ? 'One' : ['', '', 'Two', 'Three', 'Four'][tw.length]} came back, word for word: ${tw.join(' and ')}`, `这四个晚上，他们三个一共说了 ${D.count.lines} 句话。一字不差又说了一遍的，只有${['', '一', '两', '三', '四'][tw.length]}句：${tw.join('和')}`);
+}
+
+/* ---------- how it works ---------- */
+function how() {
+  const S0 = id => EV.find(e => e.id === id), row = (t, a, b) => el('li', '', el('span', '', t), el('span', '', t2(a, b)));
+  $('#chain').replaceChildren(row(mmss(S0('legs').s), 'A forced update locks every pair of Dynalar legs on the crossing.', '一次强制升级，锁死了路口上每一双 Dynalar 的腿。'), row(mmss(S0('truck').s), 'The truck driver has the same legs. He cannot lift his foot off the gas.', '卡车司机装的也是这种腿。他的脚从油门上抬不起来。'), row(mmss(N.dark), 'The truck takes the power pole with it. The street goes dark.', '卡车撞断了电线杆。整条街黑了。'),
+    row(mmss(S0('van').s), 'In the dark, a van without lights: Scavengers, looking for people who cannot run away.', '黑暗里来了一辆不开灯的面包车：清道夫，专找跑不掉的人。'), row(mmss(S0('av').s), 'One of the stuck men is insured. Trauma Team comes down for him alone.', '动不了的人里，有一个买了保险。创伤小组从天而降，只接他。'), row(mmss(S0('him').s), 'The light is gone again, and the Scavengers come on foot.', '光又没了，清道夫下车走过来。'), row(mmss(S0('question').s), 'The update has reached 99 % and has one question.', '升级到了 99%，还有一个问题。'));
+  const k = EV.findIndex(e => e.id === 'him'), a = FIRST[k].v, b = FIRST[k].claw, c = D.eyes, line = (w, ...x) => el('div', '', el('span', 'name c-' + w, pick(NAME[w])), el('div', '', ...x)), T = x => el('span', 'at', mmss(x, 1) + ' ');
+  $('#eyes').replaceChildren(line('v', T(a[0]), verb('v', a[1]), el('q', '', ...both(a[2], a[3]))), line('claw', T(a[0]), el('span', 'none', t2('nothing', '什么都没收到'))), line(c[0], T(c[2]), verb(c[0], c[1]), el('q', '', ...both(c[3], c[4], c[1] === 's'))), line('claw', T(b[0]), verb('claw', b[1]), el('q', '', ...both(b[2], b[3]))));
+  const w = D.who, num = (x, a, b, c) => el('li', c || '', el('span', 'w', String(x)), el('span', '', t2(a, b))), list = (h, cls, ...k) => el('div', cls, el('h4', '', h), ...k);
+  $('#deal').replaceChildren(list(t2('We wrote', '我们写的'), 'win', el('ul', '', num(w.beats, 'beats: what comes, and when', '个节点：来什么，几时来'), num(w.street, 'lines for the street: the policeman, the trucker, the soldiers, the window', '句街上的话：警察、卡车司机、士兵、窗口')), el('p', 'plus', t2('And the translation: what happens becomes words for them, what they want becomes a move in the game.', '还有翻译：发生了什么，变成他们读得懂的话；他们想做什么，变成游戏里的动作。'))),
+    list(t2('The three decided', '他们三个定的'), 'c-v', el('ul', '', num(w.lines, 'lines: everything they say', '句话：说的每一句'), num(w.deeds, 'deeds they chose', '个动作：他们自己选的'), num(1, 'button: RESTART or NOT TONIGHT', '个按钮：重启，还是今晚不了'))), list(t2('Night Shift wrote', '夜班自己写的'), 'c-shift', el('ul', '', num(w.programs, 'programs that the cab runs by itself', '段程序，车自己跑'))));
+  const many = D.orders.length > 1; $('#howmany').textContent = many ? 'Four times that night she asked for more: for something the cab would go on doing without her. These are the four sentences. The first three became programs that look at the street ten times a second. Their code stands beside them, with subtitles.' : 'When something has to go on without her, her sentence becomes a program that looks at the street ten times a second. Here is one, with subtitles.'; $('#howmanyz').textContent = many ? '那一夜有四次，她要的不止这个：她要车在她顾不上的时候，自己一直做下去。就是下面这四句。前三句变成了程序，一秒看十次街面。代码就在旁边，带字幕。' : '要是有件事她不在也得有人接着做，她的话就会变成一段程序，一秒看十次街面。下面就是一段，带字幕。';
+  ordersOut();
+  $('#unsaid').textContent = t2(`The third line goes nowhere. This night had ${D.unsaid} of them. Not one was ever put before another mind, and none came back to the one that had it.`, `第三行哪儿也不送。这一夜一共有 ${D.unsaid} 句。没有一句送到过别人那里，连想出它的那个脑子，后来也没再读到。`);
+  $('#lead').textContent = t2('It begins with a flicker in Night Shift\u2019s figure. Above the stripe is what was said, below it what was not. ', '夜班的身影闪了一下，事情从这儿开始。黄线上面，是说出口的；黄线下面，是没说出口的。') + (D.lead ? pick(D.lead) : '');
+  const lift = L => { if (D.rise) L.forEach((x, j) => { const t = x.textContent, i = t.indexOf(D.rise[j]); if (i >= 0) x.replaceChildren(t.slice(0, i), el('mark', '', D.rise[j]), t.slice(i + D.rise[j].length)); }); return L; };
+  $('#breath').replaceChildren(...D.breath.flatMap((L, i) => {
+    const o = el('ol', 'wrap lane n' + L.length, ...L.map((b, j) => {
+      const li = el('li', 'bit c-' + b.who, el('p', 'tick', el('span', 'w', mmss(b.s, 1)), el('span', '', pick(NAME[b.who]))), el('div', 'up', ...(b.say ? [el('span', 'verb', t2('says', '说')), el('p', 's', ...lift(both(...b.say, true)))] : [el('p', 's none', t2('says nothing', '没说话'))])), el('div', 'down', el('span', 'verb', t2('thinks', '心想')), el('p', 'm', ...lift(both(...b.keep)))));
+      li.lastChild.dataset.up = b.say ? '\u201c' + typo(b.say[0]) + '\u201d' : ''; li.style.cssText = `--i:${j + 1};--c2:${j % 2 + 1};--r2:${(j >> 1) * 3 + 1}`; return li;
+    })), x = Math.round(L[0].s - (i ? D.breath[i - 1].at(-1).s : 0));
+    return i ? [el('p', 'wrap later', t2(`${x} seconds later`, `${x} 秒后`)), o] : [o];
+  }));
+}
+
+/* ---------- her programs: the sentence, the code with subtitles, the street from above ---------- */
+const Q = D.seconds, RE = { k: 0, t: 0, raf: 0, hold: 0, touched: false, on: false };
+function ordersOut() {
+  const p = D.program, O = D.orders, last = O.map(o => !!o.prog).lastIndexOf(true); $('#orders').replaceChildren(...O.flatMap((o, i) => {
+    const says = el('div', 'says', el('p', 'q0', el('span', 'at', mmss(o.at, 1)), el('b', '', pick(NAME.shift))), el('p', 'sit', pick(o.sit)), el('p', 'big', ...both(...o.job, true))), row = el('div', 'ordr' + (o.prog ? '' : ' only'), says);
+    if (i === 1 && Q) says.append(el('p', 'aft', verb('shift', 't'), ...both(...Q.thought)));
+    if (o.after) says.append(el('p', 'aft', pick(o.after)));
+    if (i === last) says.append(el('p', 'small', t2(`Before a program may touch the cab, it is tried out on made-up streets. This one looked at the road ${p.ticks} times in ${p.ran} seconds and gave ${p.sent} orders. Then Night Shift took the cab back into her own hands.`, `程序上路之前，要先在编出来的街况里试跑一遍。这一段在 ${p.ran} 秒里看了 ${p.ticks} 次路，下了 ${p.sent} 道命令。然后，夜班把车接回了自己手里。`)));
+    if (o.prog) { const c = el('ol', 'src' + (i || !Q ? ' on' : '')); listing(c, o.prog); row.append(c); if (!i && Q) c.id = 'rcode'; }
+    if (i || !Q) return [row];
+    row.classList.add('reeled'); const m = document.createElementNS(NS, 'svg'), tell = el('div', 'tell', el('p', 'now2')); m.id = 'map'; m.setAttribute('role', 'img'); tell.setAttribute('aria-live', 'polite'); tell.firstChild.id = 'rt'; const h = el('p', 'hand'); h.id = 'rh'; says.append(el('div', 'view', tell, m, h)); const s = el('div', 'steps'); s.id = 'steps'; s.setAttribute('role', 'group'); return [row, s];
+  })); if (Q) reel();
+}
+function listing(box, p) {
+  box.replaceChildren(); box.setAttribute('aria-label', t2('The program ', '程序 ') + p.name); const ends = Object.fromEntries(p.gloss.map(g => [g[1], g]));
+  p.text.forEach((l, i) => {
+    const m = l.match(/^(\s*)(#.*)$/), c = el('span', 'c'), n = i + 1, li = el('li', '', el('span', 'n', String(n)), c); if (m) c.append(m[1], el(/It cannot (see|know)|roll behind her so|whoever stands there/.test(l) ? 'mark' : 'em', '', m[2])); else c.textContent = l || ' '; li.dataset.n = n; box.append(li);
+    if (ends[n]) { const g = ends[n], x = el('li', 'gl', el('span', '', pick([g[2], g[3]]))); x.dataset.a = g[0]; x.dataset.b = g[1]; box.append(x); }
+  });
+}
+function reel() {
+  $('#steps').setAttribute('aria-label', t2('The seconds, one by one', '一秒一秒看')); $('#steps').replaceChildren(...Q.steps.map((x, k) => { const b = el('button', '', el('span', 'w', mmss(x.s, 1)), el('span', '', pick(x.mark))); b.onclick = () => { RE.touched = true; halt(); step(k, true); }; return b; }), (() => { const b = el('button', 'go'); b.onclick = () => { RE.touched = true; RE.on ? halt() : roll(RE.k === Q.steps.length - 1 ? 0 : RE.k); }; return b; })());
+  $('#steps').onkeydown = v => { const d = { ArrowRight: 1, ArrowLeft: -1 }[v.key], k = RE.k + d; if (!d || !Q.steps[k]) return; v.preventDefault(); RE.touched = true; halt(); step(k, true); $$('#steps button')[k].focus({ preventScroll: true }); };
+  street(); step(RE.k, false); go2();
+  if (RE.eye) RE.eye.disconnect(); if (!calm && !RE.touched) { RE.eye = new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting) { RE.eye.disconnect(); if (!RE.touched) { RE.touched = true; roll(0); } } }, { threshold: .9 }); RE.eye.observe($('#map')); }
+}
+const go2 = () => { $('#steps .go').textContent = RE.on ? t2('Stop', '停') : t2('Play', '播放'); $('.tell').setAttribute('aria-live', RE.on ? 'off' : 'polite'); };
+function step(k, move) {
+  const x = Q.steps[k], p = D.orders[0].prog, from = RE.t, fwd = k === RE.k + 1 || k === RE.k; RE.k = k;
+  $$('#rcode li').forEach(li => { const n = li.dataset.n ? [+li.dataset.n] : Array.from({ length: li.dataset.b - li.dataset.a + 1 }, (_, i) => +li.dataset.a + i), hot = n.some(q => x.orders.includes(q)), lit = hot || (li.dataset.n ? x.lit.includes(n[0]) : n.every(q => x.lit.includes(q) || /^\s*(#|$)/.test(p.text[q - 1]))); li.classList.toggle('hot', hot); li.classList.toggle('lit', lit); });
+  $$('#steps button:not(.go)').forEach((b, i) => { i === k ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); if (i === k && stood.matches) { const r = $('#steps'); r.scrollTo({ left: b.offsetLeft - r.clientWidth * .42, behavior: calm ? 'auto' : 'smooth' }); } });
+  $('#rt').textContent = pick(x.text);
+  const h = $('#rh'), i = Q.steps.findIndex(q => q.id === 'hand'), f = Q.steps.findIndex(q => q.id === 'hot'); h.replaceChildren(); if (k >= i) { const tag = el('span', 'plate', k < f ? t2('on its way', '正在去') : t2(`failed after ${Q.hand.took} s: replaced`, `${Q.hand.took} 秒后失败：被顶掉`)); tag.style.cssText = k < f ? '--c:var(--shift)' : '--c:var(--red)'; h.append(el('span', 'at', mmss(Q.hand.s, 1)), t2('Her own order: ', '她自己的命令：'), ...both(...Q.hand.text), tag); }
+  cancelAnimationFrame(RE.raf); const d = x.to - from; if (!move || calm || !fwd || d <= 0) { draw2(x.to); return; }
+  const speed = Math.max(1, d / 3.6), t1 = performance.now(), run = () => { const t = from + (performance.now() - t1) / 1000 * speed; draw2(Math.min(x.to, t)); if (t < x.to) RE.raf = requestAnimationFrame(run); }; run();
+}
+function roll(k) { RE.on = true; go2(); const next = k => { step(k, true); if (k + 1 < Q.steps.length) RE.hold = setTimeout(() => next(k + 1), 5200); else RE.hold = setTimeout(halt, 5200); }; next(k); }
+function halt() { RE.on = false; clearTimeout(RE.hold); if (Q) go2(); }
+/* the street from above: the truck comes from the left, V stands where 0 is, one unit is one meter */
+const MP = {};
+function street() {
+  const g = $('#map'), P = (tag, a, up = g) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); up.append(e); return e; }, small = phone.matches; g.replaceChildren();
+  const x0 = small ? -23 : -31, W = small ? 30.5 : 40.6, y0 = -11.8, Hh = 18.6, u = g.getBoundingClientRect().width / W || 16; MP.x0 = x0; MP.u = u; g.setAttribute('viewBox', `${x0} ${y0} ${W} ${Hh}`); g.setAttribute('aria-label', t2('The street from above: the truck, the cab, V, Night Shift and the Tyger Claw', '从上面看这条街：卡车、出租车、V、夜班和虎爪'));
+  const defs = P('defs', {}), beam = (id, c) => { const l = P('linearGradient', { id, x1: 0, x2: 1, y1: 0, y2: 0 }, defs); P('stop', { offset: 0, 'stop-color': c, 'stop-opacity': .75 }, l); P('stop', { offset: 1, 'stop-color': c, 'stop-opacity': 0 }, l); }; beam('b1', '#fff3cf'); beam('b2', '#ffffff');
+  const pt = P('g', { class: 'paint', opacity: .8 }); for (let y = y0 - .2; y < y0 + Hh; y += 1.5) P('rect', { x: -3.6, y, width: 40, height: .8 }, pt);
+  const word = (t, x, y, c, a = 'start', up = g) => { const e = P('text', { x, y, fill: c, 'font-size': 14.5 / u, 'text-anchor': a, stroke: '#0a0b0e', 'stroke-width': 4 / u, 'paint-order': 'stroke', 'stroke-linejoin': 'round' }, up); e.textContent = t; return e; };
+  MP.trail = P('polyline', { fill: 'none', stroke: '#ffc454', 'stroke-width': 2 / u, 'stroke-dasharray': `${5 / u} ${4 / u}`, opacity: .75 });
+  MP.place = P('g', { transform: `translate(${Q.place[0]} ${Q.place[1]}) rotate(${Q.place[2]})` }); P('rect', { x: -2.95, y: -1.05, width: 5.9, height: 2.1, rx: .5, fill: 'none', stroke: 'currentColor', 'stroke-width': 2 / u, 'stroke-dasharray': `${6 / u} ${4 / u}` }, MP.place); MP.pw = word(t2('where she sends it', '她要它去的地方'), Q.place[0], Q.place[1] + 4.9, 'currentColor', 'middle');
+  MP.gun = P('line', { stroke: '#ff7a6b', 'stroke-width': 2.4 / u, 'stroke-linecap': 'round' });
+  MP.truck = P('g', {}); P('path', { d: 'M4.7 -1.1 L17 -4.2 V4.2 L4.7 1.1z', fill: 'url(#b2)' }, MP.truck); P('rect', { x: -4.75, y: -1.45, width: 9.5, height: 2.9, rx: .35, fill: '#dfe5ee' }, MP.truck); P('rect', { x: 2.5, y: -1.45, width: 2.25, height: 2.9, rx: .35, fill: '#8d99ad' }, MP.truck); MP.tw = word('', x0 + .8, 0, '#fff');
+  MP.cab = P('g', {}); MP.lamps = P('path', { d: 'M2.8 -.85 L14 -4 V4 L2.8 .85z', fill: 'url(#b1)' }, MP.cab); P('rect', { x: -2.95, y: -1.05, width: 5.9, height: 2.1, rx: .55, fill: '#15171c', stroke: '#ffc454', 'stroke-width': 2.2 / u }, MP.cab); P('rect', { x: -1.5, y: -.8, width: 2.3, height: 1.6, rx: .3, fill: '#ffc454' }, MP.cab); MP.cw = word(t2('cab', '出租车'), 0, 0, '#ffc454', 'middle');
+  const dot = (q, c, ring) => P('circle', { cx: q[0], cy: q[1], r: .62, fill: ring ? '#0a0b0e' : c, stroke: c, 'stroke-width': (ring ? 2.4 : 0) / u }); dot(Q.claw, '#ff7a6b'); dot(Q.shift, '#ffc454', true); dot([0, 0], '#f0f5fa'); word(pick(NAME.claw), Q.claw[0] - 1.1, Q.claw[1] - .5, '#ff7a6b', 'end'); (x0 + W - Q.shift[0] - 1.1) * u < 88 ? word(pick(NAME.shift), Q.shift[0] + .4, Q.shift[1] + 2.4, '#ffc454', 'middle') : word(pick(NAME.shift), Q.shift[0] + 1.1, Q.shift[1] + .3, '#ffc454'); word('V', 1.1, .35, '#f0f5fa');
+}
+function draw2(t) {
+  RE.t = t; const at = L => { const f = (t - Q.t0) / Q.dt, i = Math.max(0, Math.min(L.length - 2, Math.floor(f))), a = L[i], b = L[i + 1], q = Math.max(0, Math.min(1, f - i)); return a && b ? a.map((v, k) => v + (b[k] - v) * q) : null; }, c = at(Q.cab), k = at(Q.truck), set = (e, q) => e.setAttribute('transform', `translate(${q[0].toFixed(2)} ${q[1].toFixed(2)}) rotate(${q[2].toFixed(1)})`), show2 = (e, y) => { e.style.display = y ? '' : 'none'; };
+  set(MP.cab, c); show2(MP.lamps, t >= Q.beams[0] && t < Q.beams[1]); MP.cw.setAttribute('x', c[0]); MP.cw.setAttribute('y', c[1] - 2.2 - Math.abs(Math.sin(c[2] / 57.3)) * 1.5);
+  const sent = t >= Q.hand.s - .01; show2(MP.place, sent); show2(MP.pw, sent); MP.place.style.color = MP.pw.style.color = t >= Q.hand.fails ? '#ff4e3e' : '#ffc454';
+  MP.trail.setAttribute('points', sent ? Q.cab.filter((_, i) => { const s = Q.t0 + i * Q.dt; return s >= Q.hand.s - .2 && s <= t; }).map(q => q[0] + ',' + q[1]).join(' ') : '');
+  show2(MP.truck, k); show2(MP.tw, k); if (k) { set(MP.truck, k); const out = k[0] + 5 < MP.x0; MP.tw.textContent = out ? '\u2190 ' + t2('truck, ', '卡车，') + Math.round(Math.hypot(k[0], k[1])) + t2(' m', ' 米') : t2('truck', '卡车'); MP.tw.setAttribute('x', out ? MP.x0 + .8 : Math.max(MP.x0 + .8, k[0] - 3.4)); MP.tw.setAttribute('y', out ? .4 : k[1] - 2.6); }
+  const aims = k && t >= Q.aims; show2(MP.gun, aims); if (aims) { const d = [k[0] + 3.4 - Q.claw[0], k[1] - Q.claw[1]], l = Math.hypot(...d), e = Math.min(l, l); MP.gun.setAttribute('x1', Q.claw[0]); MP.gun.setAttribute('y1', Q.claw[1]); MP.gun.setAttribute('x2', Q.claw[0] + d[0] / l * e); MP.gun.setAttribute('y2', Q.claw[1] + d[1] / l * e); }
+  $('#map').classList.toggle('dark', t >= Q.dark);
+}
+
+/* ---------- the one bar of this page ---------- */
+let pct = 0, answered = null; const t0 = Date.now(), pill = $('#pill'), tbar = $('#tbar'), toast = $('#toast'); let postponed = 0; try { postponed = +localStorage.getItem('du-postponed') || 0; } catch { }
+const LINES = [[17, 'Thank you for standing still.', '感谢您站着不动。'], [62, 'This is taking a little longer than usual.', '这次比平时要久一点。']]; let said = 0;
+function bar() {
+  const y = scrollY, q = $('#ask').getBoundingClientRect(), all = q.top + y - innerHeight * .42, p = answered === 'restart' ? 100 : Math.max(pct, Math.min(99, Math.floor(Math.max(0, y) / Math.max(1, all) * 99))), seen = q.top < innerHeight * .8 && q.bottom > 60;
+  if (p !== pct || !bar.done) { pct = p; bar.done = true; for (const b of [tbar, pill]) { $('.prog', b).style.setProperty('--p', p); $('b', b).textContent = p + ' %'; } pill.setAttribute('aria-valuenow', p); }
+  pill.classList.toggle('on', !seen && tbar.getBoundingClientRect().bottom < 8);
+  while (said < LINES.length && pct >= LINES[said][0]) { const L = LINES[said++]; if (pct < L[0] + 14) { toast.textContent = t2(L[1], L[2]); toast.classList.add('on'); clearTimeout(bar.t); bar.t = setTimeout(() => toast.classList.remove('on'), 3400); } }
+}
+function question() {
+  const b = $('#qbody'), min = Math.max(1, Math.round((Date.now() - t0) / 60000)), h = x => el('h2', '', x), p = (x, c) => el('p', c || '', x), driver = n => { const d = p(t2('Unrecognized driver ', '无法识别的司机 '), 'dr'), o = el('span', 'one', n); if (n === '0') o.style.cssText = 'background:#dbe2ec;color:#0e121a'; d.append(o); return d; };
+  $('.prog', $('#ask')).style.setProperty('--p', answered === 'restart' ? 100 : 99); $('.row b', $('#ask')).textContent = answered === 'restart' ? '100 %' : '99 %'; $('#after').replaceChildren();
+  if (!answered) {
+    const mk = (c, a, s, f) => { const x = el('button', c, a, el('small', '', s)); x.onclick = f; return x; };
+    b.replaceChildren(h(t2('One question.', '一个问题。')), driver('1'), p(t2('A voice and a figure, nights only.', '有声音，有人影，只在夜里出现。')), p(t2(`First seen ${min} minute${min > 1 ? 's' : ''} ago.`, `首次出现：${min} 分钟前。`), 'ago'), ...(postponed ? [p(t2(`You have postponed this update ${postponed} time${postponed > 1 ? 's' : ''}.`, `这个更新，您已经推迟了 ${postponed} 次。`))] : []),
+      el('div', 'two', mk('y', t2('Restart', '重启'), t2('page updated, driver deleted', '网页更新完毕，司机删除'), restart), mk('n', t2('Not tonight', '今晚不了'), t2('driver stays, page stays at 99 %', '司机留下，网页停在 99%'), nottonight)));
+  } else if (answered === 'restart') b.replaceChildren(h(t2('Welcome back.', '欢迎回来。')), p(t2('This page is up to date.', '网页已是最新。')), driver('0'), p(t2('Scroll up: she is gone from every line. Reload the page and she will be back. She will not remember you.', '往回翻翻看：每一行里都没有她了。刷新一下，她就回来。不过她不会记得你。')));
+  else { b.replaceChildren(h(t2('Not tonight. Of course.', '今晚不了。好的。')), p(t2('This page stays at 99 % until you change your mind. We will ask again tomorrow.', '网页会停在 99%，直到您改变主意。我们明天再问您。')), p(t2('Postponed: ', '已推迟：') + postponed + t2('', ' 次'), 'dr')); $('#after').replaceChildren(...both(...D.reply, true)); }
+}
+function erase(root = document.body) {                       // after RESTART: her name leaves a gap wherever it stood. (V still says it: those are V's own words.)
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), L = [];
+  while (w.nextNode()) { const n = w.currentNode, p = n.parentElement; if (!/Night Shift|\u591c\u73ed/.test(n.data) || p.closest('script,style,.shift-only,.c-shift')) continue; const t = p.closest('.tr'); if (t && t.previousSibling && !/Night Shift/.test(t.previousSibling.textContent)) continue; L.push(n); }
+  L.forEach(n => n.replaceWith(...n.data.split(/(Night Shift(?:\u2019s)?|\u591c\u73ed)/).map((x, i) => i % 2 ? el('span', 'shift-only', x) : x)));
+}
+function restart() { const d = el('div', 'black'); document.body.append(d); setTimeout(() => { answered = 'restart'; halt(); const y = $('#ask').getBoundingClientRect().top; H.classList.add('gone'); question(); erase(); scrollBy({ top: $('#ask').getBoundingClientRect().top - y, behavior: 'instant' }); bar(); d.remove(); }, 1000); }
+function nottonight() { answered = 'not'; postponed++; try { localStorage.setItem('du-postponed', postponed); } catch { } question(); }
+
+/* ---------- the window that comes at a bad moment: it stands for a while, then it shrinks into the bar under the title ---------- */
+const hello = $('#hello'); let bye = () => { };
+function greet() {
+  if (scrollY > 40 || started) return; $('#helloMore').textContent = postponed ? t2(`Postponed: ${postponed}`, `已推迟：${postponed} 次`) : ''; $('#helloMore').hidden = !postponed;
+  hello.hidden = false; if (stood.matches) hello.style.top = slot.offsetTop + 26 + 'px'; let done = false;
+  if (!calm) hello.animate([{ opacity: 0, transform: 'translateY(26px) scale(.9)' }, { opacity: 1, transform: 'translateY(-3px) scale(1.012)', offset: .7 }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.8,.3,1)' });
+  bye = () => {
+    if (done) return; done = true; for (const k of ['wheel', 'touchmove', 'keydown']) removeEventListener(k, bye); if (calm) { hello.hidden = true; return; } const a = hello.getBoundingClientRect(), b = $('.prog', tbar).getBoundingClientRect(), o = deck.getBoundingClientRect();
+    for (const c of hello.children) c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110, fill: 'forwards' });
+    const R = (r, rad) => ({ left: r.left - o.left + 'px', top: r.top - o.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: rad, right: 'auto', padding: 0 });
+    hello.animate([R(a, '40px'), R(b, '20px')], { duration: 460, delay: 90, easing: 'cubic-bezier(.55,.05,.2,1)', fill: 'both' }).finished.then(() => hello.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }).finished).then(() => { hello.hidden = true; });
+  };
+  for (const k of ['wheel', 'touchmove', 'keydown']) addEventListener(k, bye, { passive: true }); setTimeout(() => bye(), 3400);
+}
+
+/* ---------- language, and everything that follows a scroll ---------- */
+const labels = () => { $('#run').textContent = vid.paused ? t2('Play', '播放') : t2('Pause', '暂停'); };
+function words() {
+  const L = $('#lang'); L.textContent = t2('中文', 'EN'); L.lang = t2('zh-CN', 'en'); L.setAttribute('aria-label', t2('中文：切换到中文', 'EN: switch to English')); document.title = t2('DRIVER UPDATE: they are the only ones who don\'t know', 'DRIVER UPDATE 驱动更新：只有他们三个蒙在鼓里'); const m = Math.floor(F.secs / 60), s = Math.floor(F.secs % 60); $('#long').textContent = t2(`${m} min ${s} s`, `${m} 分 ${s} 秒`);
+  vid.setAttribute('aria-label', t2('The film DRIVER UPDATE', '影片《驱动更新》')); ruler.setAttribute('aria-label', t2('The night, second by second', '这一夜，一秒一秒')); pill.setAttribute('aria-label', t2('Updating this page', '正在升级本页')); $('#still').alt = t2('A truck runs into an empty cab in front of V, who stands on the yellow stripes.', '卡车撞上一辆空出租车，V 站在黄色斑马线上。');
+  captions(); labels(); build(); nights(); how(); question(); show(S); place(true); bar(); if (answered === 'restart') erase();
+}
+$('#lang').onclick = () => {
+  let a, best = 1e9; const all = () => $$('h2,h3,.lead,.cell,.bit,#ruler,#ask,.b p').filter(e => e.getClientRects().length), A = all(); A.forEach(e => { const d = Math.abs(e.getBoundingClientRect().top - innerHeight / 3); if (d < best) { best = d; a = e; } });
+  const i = A.indexOf(a), y = a && a.getBoundingClientRect().top; H.lang = isEn() ? 'zh-CN' : 'en'; try { localStorage.setItem('drive-lang', isEn() ? 'en' : 'zh'); } catch { } try { history.replaceState(null, '', location.pathname + location.hash); } catch { }
+  words(); const b = all()[i]; if (b && scrollY > 80) scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });                // stay where the reader was
+};
+let due = 0, y0 = 0; const follow = () => { if (!due) due = requestAnimationFrame(() => { due = 0; place(); bar(); const d = scrollY - y0; if (Math.abs(d) > 10) { $('#lang').classList.toggle('away', d > 0 && scrollY > 200); y0 = scrollY; } }); }; addEventListener('scroll', follow, { passive: true }); addEventListener('resize', () => { place(true); bar(); apart(); if (Q) { street(); draw2(RE.t); } }); document.fonts.ready.then(() => apart()); new ResizeObserver(() => place(true)).observe($('#who')); new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting && !document.fullscreenElement) vid.pause(); }, { rootMargin: '120px' }).observe(deck);
+new IntersectionObserver(es => { if (!answered && es[es.length - 1].isIntersecting) { const a = $('.ago'), min = Math.max(1, Math.round((Date.now() - t0) / 60000)); if (a) a.textContent = t2(`First seen ${min} minute${min > 1 ? 's' : ''} ago.`, `首次出现：${min} 分钟前。`); } }).observe($('#ask'));
+words(); const m0 = /[#&]t=(\d+)(?::(\d+))?/.exec(location.hash); if (m0) { S = m0[2] ? +m0[1] * 60 + +m0[2] : +m0[1]; show(S); document.fonts.ready.then(() => $('#who').scrollIntoView()); } else setTimeout(greet, 900);
+</script>
+<script>
+{
+  const W = new Map(), of = v => { let w = W.get(v); if (!w) W.set(v, w = { n: 0, t: 0 }); return w; };
+  const again = v => { if (!v.error || !v.isConnected) return; const w = of(v), run = w.run; v.load(); if (w.t > 0 && !v.due) v.addEventListener('loadedmetadata', () => { if (v.currentTime < .1) v.currentTime = w.t; }, { once: true }); if (run) v.play().catch(() => { }); };
+  document.addEventListener('timeupdate', e => { const v = e.target; if (v.tagName !== 'VIDEO' || !(v.currentTime > 0)) return; const w = of(v); w.src = v.currentSrc; w.t = v.currentTime; w.n = 0; }, true);
+  document.addEventListener('error', e => { const v = e.target; if (!v || v.tagName !== 'VIDEO' || !v.error) return; const w = of(v); if (w.src !== v.currentSrc) { w.t = 0; w.src = v.currentSrc; } w.run = !v.paused; if (++w.n < 7) setTimeout(again, 900 * w.n, v); }, true);
+  addEventListener('online', () => W.forEach((w, v) => { w.n = 0; again(v); }));
+}
+/* the bar over the rooms: away while one reads down, back as soon as one goes up */
+(() => {
+  const H = document.documentElement, b = document.getElementById('sitebar'), q = new URLSearchParams(location.search), keep = (k, v) => { try { localStorage.setItem(k, v); return localStorage.getItem(k) === v; } catch { return false; } }; if (!b) return;
+  let y0 = scrollY; addEventListener('scroll', () => { const y = scrollY, d = y - y0; if (y < 50) b.classList.remove('sb-away'); else if (Math.abs(d) < 9) return; else b.classList.toggle('sb-away', d > 0); y0 = y; }, { passive: true }); b.addEventListener('focusin', () => b.classList.remove('sb-away'));
+  /* the next film, when this one has ended: it comes out, starts nothing by itself, and goes again when the film is turned back or played once more. Whoever saw it in full screen gets the page back first, also out of the telephone's own player */
+  for (const box of document.querySelectorAll('.sb-end')) {
+    const v = document.querySelector(box.dataset.of), c = box.querySelector('.fx-next'), O = document; if (!v || !c) continue;
+    const back = () => { try { if (O.fullscreenElement) O.exitFullscreen().catch(() => { }); else if (O.webkitFullscreenElement) O.webkitExitFullscreen(); } catch { } try { if (v.webkitDisplayingFullscreen) v.webkitExitFullscreen(); } catch { } };
+    v.addEventListener('ended', () => { back(); c.hidden = false; }); for (const k of ['play', 'seeking', 'emptied']) v.addEventListener(k, () => { if (!v.ended) c.hidden = true; });
+  }
+  /* language and depth go along to the next page: in the memory they share, and where there is none (a page opened from the disk) in the address */
+  const L = /^(en|zh)/.exec(q.get('lang') || ''), D = /^(plain|deep)$/.exec(q.get('depth') || ''); if (D) keep('nwt-depth', D[1]);
+  /* what the address says counts once: kept, it leaves the address, or the browser's back button would bring back a language that has been changed since */
+  if (L && keep('drive-lang', L[1]) && location.protocol !== 'file:') { q.delete('lang'); try { history.replaceState(history.state, '', location.pathname + (q.size || String(q) ? '?' + q : '') + location.hash); } catch { } }
+  const put = e => { const a = e.target.closest && e.target.closest('a[href*="index.html"]'); if (!a) return; const l = /^zh/i.test(H.lang) ? 'zh' : 'en', ok = keep('drive-lang', l); if (ok && location.protocol !== 'file:') return; const u = new URL(a.href); u.searchParams.set('lang', l); const d = H.dataset.depth || (D && D[1]); if (d) u.searchParams.set('depth', d); a.href = u.href; };
+  for (const k of ['pointerdown', 'mousedown', 'touchstart', 'focusin', 'click', 'contextmenu']) document.addEventListener(k, put, { capture: true, passive: true });
+  /* back with the browser's own button to a page that was only asleep: the language may have been changed on another one */
+  addEventListener('pageshow', e => { if (!e.persisted) return; let l; try { l = localStorage.getItem('drive-lang'); } catch { } const s = document.getElementById('lang'); if (s && /^(en|zh)$/.test(l || '') && l !== (/^zh/i.test(H.lang) ? 'zh' : 'en')) s.click(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LET IT RING</title>
+<meta name="description" content="Six AIs live this night. Nobody wrote their words, or the ending.">
+<meta property="og:url" content="https://u7079256.github.io/nobody-wrote-this/ring/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LET IT RING">
+<meta property="og:description" content="Six AIs live this night. Nobody wrote their words, or the ending.">
+<meta property="og:image" content="https://u7079256.github.io/nobody-wrote-this/ring/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07060A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060A'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23FFD94A' stroke-width='3.4'/%3E%3Crect x='14' y='14' width='4' height='4' fill='%23FF0A2A'/%3E%3C/svg%3E">
+<script>
+/* the night of the film: this one word chooses what the page opens with */
+const NIGHT = 'n01';
+/* every night that was played in the game, in the order in which the page shows them */
+const LIVE = ['n01', 'n03', 'n05', 'n07'];
+/* the films: write their paths here, e.g. 'media/film.mp4' and 'media/fourth.mp4'. A place without its file does not show. SUBS: subtitles, only if they are not in the picture. */
+const FILM = '../films/let_it_ring.mp4', FOURTH = '../films/night4_uncut.mp4', LONG = { FILM: 311.80, FOURTH: 349.60 }, SUBS = { en: '', zh: '' };
+(() => { let l; try { l = localStorage.getItem('drive-lang'); } catch { } if (/lang=en/.test(location.search)) l = 'en'; if (/lang=zh/.test(location.search)) l = 'zh'; document.documentElement.lang = (l || (/^zh/i.test(navigator.language) ? 'zh' : 'en')) === 'en' ? 'en' : 'zh-CN'; })();
+</script>
+<link rel="stylesheet" href="css/ring.css">
+<style>
+/* the plate above the street, for the three rooms: the name of the site, and right behind it the three films (films.py, .fx-films), at the same place in every room and on the front page.
+   Everything here begins with #sitebar or .sb-: nothing of the room comes in, nothing of this goes out. 46px high and called #sitebar, because the rooms reckon with that; --sb-keep is the place on the right where the room's own buttons stand. */
+@font-face{font-family:"Nwt Street";font-weight:800;font-display:swap;src:url(../fonts/Street.woff2) format("woff2")}
+@font-face{font-family:"Nwt StreetHan";font-weight:800;font-display:swap;src:url(../fonts/StreetHan.woff2) format("woff2")}
+@font-face{font-family:"Nwt Plate";font-weight:600;font-display:swap;src:url(../fonts/Plate.woff2) format("woff2")}
+#sitebar,#sitebar .sb-home,#sitebar .sb-home *{all:revert;box-sizing:border-box}
+#sitebar{position:sticky;top:0;z-index:36;display:flex;align-items:center;gap:12px;height:46px;margin:0;padding:0 var(--sb-keep,74px) 0 max(12px,env(safe-area-inset-left));overflow:hidden;background:#050506;box-shadow:inset 0 -1px 0 rgba(245,240,228,.2);color:#F5F0E4;font:800 19px/1 "Nwt Street","Nwt StreetHan",Impact,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-style:normal;letter-spacing:0;word-spacing:0;text-transform:none;text-align:left;text-indent:0;text-shadow:none;white-space:nowrap;-webkit-font-smoothing:antialiased;-webkit-text-stroke:0;-webkit-tap-highlight-color:transparent;transition:transform .2s}
+#sitebar.sb-away{transform:translateY(-110%)}
+html[lang^=zh] #sitebar .sb-en,html:not([lang^=zh]) #sitebar .sb-zh{display:none}
+#sitebar>*{flex:none}
+#sitebar .sb-home i{font-style:normal}
+#sitebar .sb-home{color:inherit;text-decoration:none;cursor:pointer;padding:14px 0}
+#sitebar .sb-home:hover{color:#FFCC32}
+#sitebar .sb-home:focus-visible{outline:3px solid #FFCC32;outline-offset:-2px;border-radius:5px}
+/* a telephone: the name in two lines, like a small street sign */
+@media (max-width:760px){
+#sitebar{gap:8px;padding-left:max(12px,env(safe-area-inset-left))}
+#sitebar .sb-home i{display:block}
+#sitebar .sb-home{font-size:14.5px;line-height:.98;padding:8px 0}
+}
+@media (max-width:374px){#sitebar{gap:5px;padding-left:9px}#sitebar .sb-home{font-size:13px}}
+@media (max-width:340px){#sitebar{padding-left:6px}}
+@media (prefers-reduced-motion:reduce){#sitebar,#sitebar *{transition:none}}
+#sitebar{--sb-keep:160px}@media (max-width:760px){#sitebar{--sb-keep:146px}}
+/* the three films lead to one another: the switch in the bar, the film that comes next, the two others. Shared by the main page and the rooms; the markup is in films.py */
+/* not the drawings: for Chrome the line of a path is a property as well, and revert would take it away */
+.fx-films,.fx-films :where(:not(svg,svg *)),.fx-next,.fx-next :where(:not(svg,svg *)),.fx-pair,.fx-pair :where(:not(svg,svg *)){all:revert;box-sizing:border-box}
+html[lang^=zh] .fx-en,html:not([lang^=zh]) .fx-zh{display:none!important}
+.fx-films,.fx-next,.fx-pair{--fx-shout:Street,"Nwt Street",StreetHan,"Nwt StreetHan",Impact,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--fx-plate:Plate,"Nwt Plate","Arial Narrow","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;letter-spacing:0;text-transform:none;text-align:left}
+html[lang^=zh] :is(.fx-films,.fx-next,.fx-pair){--fx-shout:StreetHan,"Nwt StreetHan",Street,"Nwt Street","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
+.fx-films a,.fx-next,.fx-pair a{color:#F5F0E4;text-decoration:none;cursor:pointer}
+.fx-films svg,.fx-next svg,.fx-pair svg{display:block}
+
+/* ---------- the switch: three tabs of enamel, the lit one is the film one is in ---------- */
+.fx-films{display:flex;flex:none;border-radius:7px;background:#1b1a1d;padding:3px;box-shadow:0 0 0 1px rgba(245,240,228,.26)}
+.fx-films a{display:flex;align-items:center;justify-content:center;min-height:30px;padding:0 11px;border-radius:5px;font:800 16px/1 var(--fx-shout);white-space:nowrap;color:rgba(245,240,228,.78);transition:color .12s}
+.fx-films a:hover{color:#FFCC32}
+.fx-films a[aria-current]{background:#F5F0E4;color:#0a0a0b;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 0 14px rgba(245,240,228,.35)}
+.fx-films a:focus-visible,.fx-next:focus-visible,.fx-pair a:focus-visible{outline:3px solid #FFCC32;outline-offset:2px}
+
+/* ---------- the names, each in its own lettering ---------- */
+.fx-name{display:block;font:800 44px/.92 var(--fx-shout);white-space:nowrap}
+.fx-ring{color:#FFF6E6}.fx-ring b{font-weight:inherit;color:#FFCC32;text-shadow:0 0 14px rgba(255,190,40,.55)}
+.fx-drive{color:rgba(255,140,50,.10);-webkit-text-stroke:.042em #fff6ea;letter-spacing:.02em;filter:drop-shadow(0 0 .05em rgba(255,150,60,1)) drop-shadow(0 0 .22em rgba(255,110,30,.9))}
+.fx-update{color:#F5F0E4}.fx-update span{display:inline-block}.fx-update span::after{content:"";display:block;height:.10em;margin-top:.10em;border-radius:1em;background:linear-gradient(90deg,#3b82ff 97%,rgba(220,228,240,.35) 97%)}
+
+/* ---------- what can be pressed is gold and rings ---------- */
+.fx-go{display:flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;border-radius:13px;background:#FFCC32;color:#140d00;box-shadow:0 0 0 4px rgba(0,0,0,.55),0 0 0 6px rgba(255,204,50,.85),0 0 0 10px rgba(0,0,0,.35),0 0 0 11.5px rgba(255,204,50,.4)}
+.fx-go svg{width:18px;height:20px;margin-left:3px}
+@media (hover:hover){:is(.fx-next,.fx-pair a):hover .fx-go{filter:brightness(1.12);box-shadow:0 0 0 4px rgba(0,0,0,.55),0 0 0 7px rgba(255,204,50,1),0 0 0 13px rgba(0,0,0,.35),0 0 0 15px rgba(255,204,50,.55)}.fx-pair a:hover img{filter:brightness(1.16)}}
+.fx-next em,.fx-pair em{font:600 17px/1.1 var(--fx-plate);font-style:normal;color:rgba(245,240,228,.8);white-space:nowrap}
+
+/* ---------- at the end of a film: the one that comes next ---------- */
+.fx-next{display:flex;align-items:stretch;gap:0;width:min(520px,calc(100vw - 32px));height:148px;overflow:hidden;border-radius:12px;background:#0b0a0d;box-shadow:0 0 0 2px #FFCC32,0 14px 50px rgba(0,0,0,.8);position:relative}
+.fx-next[hidden]{display:none}
+.fx-next img{width:46%;height:100%;object-fit:cover;flex:none}
+.fx-next .fx-tell{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:9px;min-width:0;flex:1;padding:0 12px 0 18px}
+.fx-next small{font:800 20px/1 var(--fx-shout);color:#FFCC32}
+.fx-next .fx-name{font-size:42px}.fx-next .fx-update{font-size:33px}
+.fx-next .fx-go{position:absolute;left:calc(46% - 66px);bottom:18px}
+@media (max-width:520px){.fx-next{height:122px}.fx-next img{width:42%}.fx-next .fx-tell{gap:7px;padding:0 8px 0 14px}.fx-next small{font-size:18px}.fx-next .fx-name{font-size:36px}.fx-next .fx-update{font-size:27px}.fx-next .fx-go{left:14px;bottom:14px;width:38px;height:38px;border-radius:11px}.fx-go svg{width:15px;height:17px}}
+
+/* ---------- the two others: posters with their names on them ---------- */
+.fx-pair{display:block;margin:0}
+.fx-pair>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px}
+.fx-pair .fx-also{margin:0 0 14px;font:800 30px/1 var(--fx-shout);color:#F5F0E4}
+.fx-pair a{display:block;min-width:0;border-radius:10px}
+.fx-pair .fx-pic{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#0b0a0d;box-shadow:0 0 0 1px rgba(245,240,228,.22)}
+.fx-pair .fx-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(0,0,0,.78))}
+.fx-pair img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .15s}
+.fx-pair .fx-pic .fx-name{position:absolute;z-index:1;left:18px;bottom:16px;font-size:clamp(34px,5vw,72px)}.fx-pair .fx-pic .fx-update{font-size:clamp(27px,3.9vw,56px)}
+.fx-pair .fx-pic .fx-go{position:absolute;z-index:1;right:22px;bottom:22px}
+.fx-pair .fx-tell{display:block;padding:13px 2px 0}
+.fx-pair .fx-line{display:block;font:600 21px/1.22 var(--fx-plate);color:#F5F0E4}html[lang^=zh] .fx-pair .fx-line{font-weight:500;font-size:17px;line-height:1.5}
+.fx-pair .fx-tell em{display:block;margin-top:6px}
+@media (max-width:620px){.fx-pair>div{grid-template-columns:minmax(0,1fr)}.fx-pair .fx-pic .fx-name{font-size:50px}.fx-pair .fx-pic .fx-update{font-size:40px}}
+/* the slim row: a small picture, the name beside it */
+.fx-small>div{gap:12px 22px}
+.fx-small .fx-also{font-size:22px;margin-bottom:11px;color:rgba(245,240,228,.86)}
+.fx-small a{display:flex;align-items:stretch;gap:0;overflow:hidden;background:rgba(8,8,10,.78);box-shadow:0 0 0 1px rgba(245,240,228,.24)}
+.fx-small .fx-pic{flex:none;width:186px;aspect-ratio:auto;border-radius:0;box-shadow:none}.fx-small .fx-pic::after{background:linear-gradient(90deg,transparent 60%,rgba(8,8,10,.78))}
+.fx-small a[data-film=drive] img{object-position:88% 50%}.fx-small .fx-pic .fx-go{left:16px;right:auto;bottom:16px;width:36px;height:36px;border-radius:10px}.fx-small .fx-go svg{width:14px;height:16px}
+.fx-small .fx-tell{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:baseline;gap:7px 12px;flex:1;min-width:0;padding:15px 16px 15px 14px}
+.fx-small .fx-name{font-size:34px}.fx-small .fx-update{font-size:27px}
+.fx-small .fx-tell em{margin:0;grid-column:2;grid-row:1}
+.fx-small .fx-line{grid-column:1/-1;font-size:18px}html[lang^=zh] .fx-small .fx-line{font-size:15.5px;line-height:1.45}
+@media (hover:hover){.fx-small a:hover{box-shadow:0 0 0 2px #FFCC32}}
+@media (max-width:620px){.fx-small .fx-pic{width:118px}.fx-small .fx-pic .fx-go{left:12px;bottom:12px;width:30px;height:30px;border-radius:9px}.fx-small .fx-go svg{width:12px;height:14px}.fx-small .fx-tell{padding:12px 12px 12px 10px;gap:6px 8px}.fx-small .fx-name{font-size:30px}.fx-small .fx-update{font-size:24px}.fx-small .fx-line{font-size:17px}.fx-small .fx-tell em{font-size:16px}html[lang^=zh] .fx-small .fx-line{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.fx-films a,.fx-pair img{transition:none}}
+
+@media (max-width:760px){#sitebar .fx-films a{min-height:34px;padding:0 8px;font-size:13.5px;line-height:.98;text-align:center;white-space:normal}html:not([lang^=zh]) #sitebar .fx-films [data-film=ring]{width:calc(2.35em + 16px)}#sitebar .fx-films [data-film=update]{width:calc(2.95em + 16px)}}@media (max-width:374px){#sitebar .fx-films{padding:2px}#sitebar .fx-films a{padding:0 6px;font-size:12.5px}html:not([lang^=zh]) #sitebar .fx-films [data-film=ring]{width:calc(2.35em + 12px)}#sitebar .fx-films [data-film=update]{width:calc(2.95em + 12px)}}@media (max-width:340px){#sitebar .fx-films a{padding:0 4px;font-size:12px}html:not([lang^=zh]) #sitebar .fx-films [data-film=ring]{width:calc(2.35em + 8px)}#sitebar .fx-films [data-film=update]{width:calc(2.95em + 8px)}}
+body:has(#sitebar) #depth{right:79px}@media (max-width:760px){body:has(#sitebar) #depth{right:72px}}#lang,#depth{transition:transform .2s}#sitebar.sb-away~:is(#lang,#depth):not(:focus-visible){transform:translateY(-60px)}@media (prefers-reduced-motion:reduce){#lang,#depth{transition:none}}#uncut{display:grid;padding:0 var(--side)}#uncut .reel{margin-top:10vh}html[data-only] #uncut{display:none}#show .sb-end{position:absolute;z-index:2;left:0;right:0;bottom:max(92px,13vh);display:grid;justify-items:center;pointer-events:none}#show .fx-next{pointer-events:auto}@media (min-aspect-ratio:1/1){#show .sb-end{top:clamp(16px,9vh,96px);bottom:auto}}
+</style>
+</head>
+<body>
+<nav id="sitebar" aria-label="Films"><a class="sb-home" href="../index.html"><span class="sb-en"><i>NOBODY</i> <i>WROTE THIS</i></span><span class="sb-zh"><i>没人</i><i>写过</i></span></a><span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="../index.html#film" data-film="ring" aria-current="true"><span class="fx-en">LET IT RING</span><span class="fx-zh">别接</span></a><a href="../drive/index.html" data-film="drive">DRIVE</a><a href="../update/index.html" data-film="update">DRIVER UPDATE</a></span></nav><script>{ const part = /[?&]only=/.test(location.search), warm = () => { const v = document.querySelector('video.night'); if (v) v.preload = 'auto'; }; if (part) document.getElementById('sitebar').remove(); if (part && /[?&]hold/.test(location.search)) addEventListener('DOMContentLoaded', warm); else for (const k of ['scroll', 'wheel', 'touchmove', 'pointerdown', 'keydown']) addEventListener(k, warm, { once: true, passive: true }); }</script>
+<button type="button" id="depth" aria-pressed="false"><span class="p"><span class="en">Deep</span><span class="zh">讲技术</span></span><span class="d"><span class="en">Plain</span><span class="zh">说人话</span></span></button><button id="lang" type="button">中文</button>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="seat" viewBox="0 0 60 60"><path fill="currentColor" d="M21 3h18l3 5v7l-3 3H21l-3-3V8zM15 20h30l3 5v17H12V25zM5 31l5-2v14h40V29l5 2v20l-5 4H10l-5-4z"/></symbol>
+<symbol id="noor" viewBox="0 0 60 60"><path fill="#07060A" stroke="#FF8570" stroke-width="2.4" stroke-linejoin="round" d="M22 9l3-5 9-2 6 4 1 8-3 6 6 3 5 14-4 3-4-6-1 9 6 3 3 12h-7l-4-7h-9l-3 7h-8l3-13 5-3-1-8-4 6-4-3 4-13 6-4-4-5z"/></symbol>
+<symbol id="sunday" viewBox="0 0 60 60"><path fill="#07060A" stroke="#FF9A3C" stroke-width="2.4" stroke-linejoin="round" d="M26 3h8l3 4-1 7-3 3 12 3 9 6 2 10-7 1-2-5 2 15 5 9H36l-6-16-6 16H6l5-9 2-15-2 5-7-1 2-10 9-6 12-3-3-3-1-7z"/></symbol></svg>
+<main>
+
+<section id="live" aria-label="LET IT RING">
+  <div class="stage">
+    <canvas class="map" aria-hidden="true"></canvas>
+    <p class="cap down"><span class="en">The street, from above</span><span class="zh">这条街，从上面看</span></p>
+    <aside class="mind">
+      <div class="chips"></div>
+      <h3><b></b><sup></sup><span class="strip"></span></h3>
+      <div class="sd"><small class="a"></small><p></p></div>
+      <div class="un"><small class="b"></small><p></p><small class="orig"></small></div>
+      <div class="bh"></div>
+    </aside>
+    <div class="pg"><em></em><pre></pre></div>
+    <div class="bar"><button type="button" class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M5 2l17 10L5 22z"/><path class="h" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button><time></time><div class="moms"></div><input type="range" min="0" max="300" step="0.1" value="0"></div>
+    <div class="pic"><video class="night" muted playsinline preload="none"></video><canvas class="close" aria-hidden="true"></canvas><picture class="hero"><source media="(max-aspect-ratio:1/1)" srcset="media/hero_tall.jpg"><img src="media/hero.jpg" alt=""></picture><i class="glow" aria-hidden="true"></i><p class="cap up"><span class="game"><span class="en">The same second, in the game</span><span class="zh">同一秒，在游戏里</span></span><span class="near"><span class="en">The same second, closer</span><span class="zh">同一秒，凑近看</span></span></p></div>
+    <canvas class="wires" aria-hidden="true"></canvas>
+    <div class="subs"></div>
+    <div class="fin"><p></p><button type="button"></button></div>
+    <button type="button" class="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span><span class="en">Play the night</span><span class="zh">看这一夜</span></span></button>
+    <div class="open">
+      <h1 aria-label="LET IT RING 别接"><span class="en">LET IT<br><b>RING</b></span><span class="zh">别<b>接</b></span></h1>
+      <p class="paper"><span class="en">She picked up.</span><span class="zh">她接了。</span></p>
+      <p class="six"><span class="en">Six AIs live this night.<br>Nobody wrote their words, or&nbsp;the&nbsp;ending.</span><span class="zh">这一夜，六个 AI 自己过。<br>台词没人写，结局也没人写。</span></p>
+      <div class="ways"><button id="film" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span class="en">Play the film</span><span class="zh">看短片</span></button><button id="into" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span class="en">Into the night</span><span class="zh">进入这一夜</span></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="deep" id="machine">
+  <div><b><span class="en">Six minds</span><span class="zh">六个大脑</span></b><p><span class="en">One large language model, six times over. Each has its own card, its own memory, its own eyes and ears; what the others think never reaches it. It is asked whenever something happens: something comes at it, somebody speaks to it, a deed is done or has failed. That makes one question every two and a half seconds, on average.</span><span class="zh">同一个大模型，开了六个。每个都有自己的人物卡、自己的记忆、自己的眼睛和耳朵；别人心里想什么，到不了它那儿。一有事就问它一次：有东西冲它来了，有人跟它说话，手上的事做成了或者没做成。算下来，平均两秒半问一次。</span></p></div>
+  <div><b><span class="en">Nobody waits</span><span class="zh">谁也不等谁</span></b><p><span class="en">An answer is used line by line while it is still arriving: do, say, think, and up to three plans, <i>if this happens, then I do that</i>. When a plan’s moment comes, the body moves 0.15 to 0.3&nbsp;seconds later, without asking the mind again.</span><span class="zh">回答还没出完，来一行就用一行：做什么、说什么、心里想什么，还有最多三条“要是……就……”的打算。真碰上了，0.15 到 0.3&nbsp;秒后身体就动，不用再回头问大脑。</span></p></div>
+  <div><b><span class="en">The real street</span><span class="zh">真的那条街</span></b><p><span class="en">The night runs beside the game in real time, thirty steps a second. Fifteen times a second it tells the game what to move; ten times a second the game tells it where everybody really is. That is what the minds get to see.</span><span class="zh">这一夜跟游戏同时跑，一秒走 30 步。它一秒告诉游戏 15 次该动什么，游戏一秒报回来 10 次：每个人到底在哪儿。六个大脑能看到的，就是报回来的这些。</span></p></div>
+  <div><b><span class="en">Two of them write code</span><span class="zh">有两个会写程序</span></b><p><span class="en">Night Shift and the red one write Python while the night goes on. Writing one takes about ten seconds, four at best, fifteen at worst; then it runs by itself and moves cars, lamps and steel arms, until the next one takes its place.</span><span class="zh">夜班和“红的那个”，一边过着这一夜，一边写 Python。写一段大约十秒，最快四秒，最慢十五秒，写完它就自己跑：开车，控灯，动那双钢手臂，直到下一段来接班。</span></p></div>
+</section>
+
+<section id="films" hidden>
+  <button type="button" class="reel" data-film="FILM" hidden><img src="media/hero.jpg" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span class="t"><b><span class="en">Let it ring</span><span class="zh">别接</span></b><time></time></span></button>
+</section>
+
+<section id="fold"><button type="button" aria-expanded="false" aria-controls="after"><small><span class="en">Watch the film first.</span><span class="zh">先看短片。</span></small><b><span class="en">The same night, four&nbsp;times.</span><span class="zh">同一个晚上，<wbr>过了四遍。</span></b><i aria-hidden="true"></i></button></section>
+
+<div id="after" hidden>
+<section id="four" aria-label="The same night, four times.">
+  <div class="askpic"><video class="ask" muted playsinline loop preload="none" src="media/q/ask.mp4" data-poster="media/q/ask.jpg"></video><h2><span class="en">The same night,<br>four times.</span><span class="zh">同一个晚上，<br>过了四遍。</span></h2><p><b><span class="en">They remember nothing.</span><span class="zh">他们什么都不记得。</span></b></p></div>
+  <div class="cols"></div>
+  <p class="hint"><span class="en">Touch a sentence, and hear it.</span><span class="zh">点一句话，听听怎么说的。</span><a class="send en" href="media/same_en.jpg" target="_blank" download="four-nights.jpg">Save it as a card for a friend</a><a class="send zh" href="media/same_zh.jpg" target="_blank" download="four-nights.jpg">存成卡片，发给朋友</a></p>
+  <p class="deep note"><span class="en">No memory goes from one night to the next. The four nights started from the seeds 33, 7, 11 and 5.</span><span class="zh">上一夜的事，一点都不会带进下一夜。四个晚上的随机种子是 33、7、11、5。</span></p>
+  <p class="only"><small><span class="en">Night 4</span><span class="zh">第四夜</span></small><span class="en">The only night he told her&nbsp;himself. The&nbsp;only night he&nbsp;flew.</span><span class="zh">只有这一夜，他自己告诉了她。<wbr>也只有这一夜，他飞走了。</span></p>
+  <ol class="last">
+    <li data-snd="c2"><button type="button"><video muted playsinline preload="none" src="media/q/l2.mp4" data-poster="media/q/l2.jpg"></video><time>02:31:19</time></button><p style="--c:#FF8570"><b>Noor</b><q><span class="en">“Sunday? Sunday, you there? You breathing?”</span><span class="zh">“Sunday？Sunday，你在吗？你还喘气吗？”</span></q></p></li>
+    <li data-snd="c3"><button type="button"><video muted playsinline preload="none" src="media/q/l3.mp4" data-poster="media/q/l3.jpg"></video><time>02:31:22</time></button><p style="--c:#FF9A3C"><b>Sunday</b><q><span class="en">“Noor? It’s me. She was alive, girl. She was alive and I said me. I’m sorry.”</span><span class="zh">“Noor？是我。她当时还活着，丫头。她还活着，我却说，是我。对不起。”</span></q></p></li>
+    <li data-snd="c4"><button type="button"><video muted playsinline preload="none" src="media/q/l4.mp4" data-poster="media/q/l4.jpg"></video><time>02:31:56</time></button><p style="--c:#FF9A3C"><b>Sunday</b><q><span class="en">“There’s soup in the blue pot, girl. Warm it, don’t eat it cold.”</span><span class="zh">“蓝锅里有汤，丫头。热一热，别喝凉的。”</span></q></p></li>
+  </ol>
+</section>
+
+<section id="uncut">
+  <button type="button" class="reel second" data-film="FOURTH" hidden><img src="media/fourth.jpg" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span class="t"><b><span class="en">The fourth night, uncut</span><span class="zh">第四夜，一刀不剪</span></b><time></time></span></button>
+</section>
+
+<section id="nights"><ol></ol></section>
+
+<section id="again">
+  <header><h2><span class="en">Twenty-one<br>dry runs</span><span class="zh">二十一次<br>试跑</span></h2><p><span class="en">The nights above were played in the game while it ran; these twenty-one were dry runs on a model of the street.</span><span class="zh">上面那四夜，是游戏开着的时候现场跑的；这二十一次，是在这条街的模型上试跑的。</span></p><div class="r"><time>02:26:20</time><button type="button" id="rerun"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 8 8h-3a5 5 0 1 1-5-5v4l7-5.5L12 0z"/></svg><span class="en">Run them again</span><span class="zh">再跑一遍</span></button></div></header>
+  <div class="streets"><canvas aria-hidden="true"></canvas><ol></ol><button type="button" id="runall" class="start" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span class="en">Run all twenty-one</span><span class="zh">二十一次一起跑</span></button></div>
+  <p class="sum"><span class="en">The same night, 21&nbsp;dry&nbsp;runs.</span><span class="zh">同一个晚上，六个 AI 试跑了 21 次。</span><button type="button" id="picked"><span class="en">One night, he&nbsp;picked&nbsp;up.</span><span class="zh">只有一次，他接了。</span>&#8288;<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg></button></p>
+</section>
+</div>
+
+<section id="count"><ol class="six" aria-hidden="true"></ol><p></p><div class="deep tab"><table></table></div></section>
+</main>
+<footer><p><span class="en">This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span><span class="zh">非官方同人作品，未经 CD PROJEKT RED 认可或背书。This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span></p></footer>
+
+<dialog id="one"><div class="player"></div><p class="which"></p><button type="button" class="shut"></button></dialog>
+<dialog id="show"><video controls playsinline preload="none"></video><span class="sb-end" data-of="#show video"><a class="fx-next" href="../drive/index.html" data-film="drive" aria-label="DRIVE" hidden><img src="../media/drive.jpg" alt="" loading="lazy"><span class="fx-tell"><small><span class="fx-en">Next film</span><span class="fx-zh">下一部</span></small><span class="fx-name fx-drive" aria-hidden="true"><span>DRIVE</span></span><em><span class="fx-en">6½ min</span><span class="fx-zh">6 分半</span></em></span><i class="fx-go"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M1 0v22l18-11z" fill="currentColor"/></svg></i></a></span><button type="button" class="shut"></button></dialog>
+
+<script>window.NIGHTS = window.NIGHTS || {}; document.write(`<script src="data/${NIGHT}.js"><\/script><script src="data/words_${NIGHT}.js"><\/script>`);</script>
+<script src="js/street.js"></script>
+<script src="js/player.js"></script>
+<script src="js/live.js"></script>
+<script src="data/four.js"></script>
+<script src="js/four.js"></script>
+<script src="js/page.js"></script>
+<script>
+{
+  const W = new Map(), of = v => { let w = W.get(v); if (!w) W.set(v, w = { n: 0, t: 0 }); return w; };
+  const again = v => { if (!v.error || !v.isConnected) return; const w = of(v), run = w.run; v.load(); if (w.t > 0 && !v.due) v.addEventListener('loadedmetadata', () => { if (v.currentTime < .1) v.currentTime = w.t; }, { once: true }); if (run) v.play().catch(() => { }); };
+  document.addEventListener('timeupdate', e => { const v = e.target; if (v.tagName !== 'VIDEO' || !(v.currentTime > 0)) return; const w = of(v); w.src = v.currentSrc; w.t = v.currentTime; w.n = 0; }, true);
+  document.addEventListener('error', e => { const v = e.target; if (!v || v.tagName !== 'VIDEO' || !v.error) return; const w = of(v); if (w.src !== v.currentSrc) { w.t = 0; w.src = v.currentSrc; } w.run = !v.paused; if (++w.n < 7) setTimeout(again, 900 * w.n, v); }, true);
+  addEventListener('online', () => W.forEach((w, v) => { w.n = 0; again(v); }));
+}
+/* the bar over the rooms: away while one reads down, back as soon as one goes up */
+(() => {
+  const H = document.documentElement, b = document.getElementById('sitebar'), q = new URLSearchParams(location.search), keep = (k, v) => { try { localStorage.setItem(k, v); return localStorage.getItem(k) === v; } catch { return false; } }; if (!b) return;
+  let y0 = scrollY; addEventListener('scroll', () => { const y = scrollY, d = y - y0; if (y < 50) b.classList.remove('sb-away'); else if (Math.abs(d) < 9) return; else b.classList.toggle('sb-away', d > 0); y0 = y; }, { passive: true }); b.addEventListener('focusin', () => b.classList.remove('sb-away'));
+  /* the next film, when this one has ended: it comes out, starts nothing by itself, and goes again when the film is turned back or played once more. Whoever saw it in full screen gets the page back first, also out of the telephone's own player */
+  for (const box of document.querySelectorAll('.sb-end')) {
+    const v = document.querySelector(box.dataset.of), c = box.querySelector('.fx-next'), O = document; if (!v || !c) continue;
+    const back = () => { try { if (O.fullscreenElement) O.exitFullscreen().catch(() => { }); else if (O.webkitFullscreenElement) O.webkitExitFullscreen(); } catch { } try { if (v.webkitDisplayingFullscreen) v.webkitExitFullscreen(); } catch { } };
+    v.addEventListener('ended', () => { back(); c.hidden = false; }); for (const k of ['play', 'seeking', 'emptied']) v.addEventListener(k, () => { if (!v.ended) c.hidden = true; });
+  }
+  /* language and depth go along to the next page: in the memory they share, and where there is none (a page opened from the disk) in the address */
+  const L = /^(en|zh)/.exec(q.get('lang') || ''), D = /^(plain|deep)$/.exec(q.get('depth') || ''); if (D) keep('nwt-depth', D[1]);
+  /* what the address says counts once: kept, it leaves the address, or the browser's back button would bring back a language that has been changed since */
+  if (L && keep('drive-lang', L[1]) && location.protocol !== 'file:') { q.delete('lang'); try { history.replaceState(history.state, '', location.pathname + (q.size || String(q) ? '?' + q : '') + location.hash); } catch { } }
+  const put = e => { const a = e.target.closest && e.target.closest('a[href*="index.html"]'); if (!a) return; const l = /^zh/i.test(H.lang) ? 'zh' : 'en', ok = keep('drive-lang', l); if (ok && location.protocol !== 'file:') return; const u = new URL(a.href); u.searchParams.set('lang', l); const d = H.dataset.depth || (D && D[1]); if (d) u.searchParams.set('depth', d); a.href = u.href; };
+  for (const k of ['pointerdown', 'mousedown', 'touchstart', 'focusin', 'click', 'contextmenu']) document.addEventListener(k, put, { capture: true, passive: true });
+  /* back with the browser's own button to a page that was only asleep: the language may have been changed on another one */
+  addEventListener('pageshow', e => { if (!e.persisted) return; let l; try { l = localStorage.getItem('drive-lang'); } catch { } const s = document.getElementById('lang'); if (s && /^(en|zh)$/.test(l || '') && l !== (/^zh/i.test(H.lang) ? 'zh' : 'en')) s.click(); });
+})();
+</script>
+</body>
+</html>

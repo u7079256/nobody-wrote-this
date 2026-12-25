@@ -1,0 +1,40 @@
+/* foil.css: what foil.js needs. Colours and type of the page around it are not in here. */
+
+/* a sticker that shines (Foil.sticker) */
+.foil-s { position: relative; display: block; width: 100%; aspect-ratio: 1; }
+.foil-c { position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform; }
+
+/* the wall and what hangs on it (Foil.wall) */
+.foil-layer { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.foil-one { position: absolute; left: 0; top: 0; margin: 0; padding: 0; border: 0; background: none; border-radius: 50%; pointer-events: auto; touch-action: none; cursor: grab; transform-origin: 50% 50%; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.foil-one.foil-s { position: absolute; aspect-ratio: 1; }
+.foil-one:focus { outline: none; }
+.foil-keys .foil-one:focus { outline: 3px dashed #FFCB3D; outline-offset: 6px; border-radius: 18%; }
+.foil-busy, .foil-busy * { cursor: grabbing !important; }
+
+/* the sheet: a slot keeps the outline of the sticker that has been taken */
+.foil-slot { position: relative; flex: none; margin: 0; padding: 0; border: 0; background: none; touch-action: pan-x; cursor: grab; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.foil-slot:focus { outline: none; }
+.foil-keys .foil-slot:focus { outline: 3px dashed #0B0A0E; outline-offset: 2px; border-radius: 14%; }
+.foil-inner { display: block; }
+.foil-ghost { position: absolute; inset: 0; background-size: contain; background-repeat: no-repeat; background-position: 50% 50%; filter: brightness(0); opacity: 0; transition: opacity .2s; }
+.is-out .foil-ghost { opacity: .10; }
+.is-out .foil-inner { visibility: hidden; }
+
+/* a card (Foil.card): --asp is height / width */
+.foil-card { position: relative; display: block; width: 100%; aspect-ratio: 1 / var(--asp, 1.4); perspective: 900px; cursor: pointer; margin: 0; padding: 0; border: 0; background: none; touch-action: pan-y; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+.foil-card:focus { outline: none; }
+.foil-keys .foil-card:focus .foil-face { box-shadow: 0 0 0 3px #0B0A0E, 0 0 0 6px #FFCB3D; }
+.foil-body { position: absolute; inset: 0; display: block; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; will-change: transform; }
+.foil-face { position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 4.6% / 3.3%; background: #0B0A0E; box-shadow: 0 .6px 0 rgba(255,255,255,.22) inset, 0 18px 34px -14px rgba(0,0,0,.75); }
+.foil-back { transform: rotateY(180deg); }
+
+/* without WebGL: the picture, and a shine that moves with --fx / --fy (in per cent) */
+.foil-plain .foil-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.foil-plain .foil-css { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: color-dodge; opacity: .75; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-source-type: luminance; mask-mode: luminance;
+  background-image: linear-gradient(115deg, transparent 42%, rgba(255,255,255,.55) 50%, transparent 58%), repeating-linear-gradient(115deg, #ff3f6c55 0%, #ffcb3d55 7%, #5dffb055 14%, #2fa8ff55 21%, #c04bff55 28%, #ff3f6c55 35%);
+  background-size: 260% 260%, 300% 300%; background-position: calc(50% - var(--fx, 0%)) calc(50% - var(--fy, 0%)), calc(50% + var(--fx, 0%)) calc(50% + var(--fy, 0%)); }
+.foil-plain .foil-css.nomask { display: none; }
+@supports not (mask-mode: luminance) { .foil-plain .foil-css { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { .foil-c, .foil-body { transition: none; } }

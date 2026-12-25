@@ -1,0 +1,16 @@
+@import "../lib/street.css";
+/* the pale blue enamel of the arm rental, at the foot of the page */
+.db{position:fixed;z-index:2147480000;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));box-sizing:border-box;display:grid;gap:10px;padding:12px;background:#C5D6FF;color:#0a1230;font-family:var(--play-shout);box-shadow:0 0 0 1px #fff inset,0 0 0 4px #0a1230,0 0 0 5px #7F9BE8,0 18px 60px rgba(0,0,0,.7);transform:translateY(calc(100% + 40px));transition:transform .55s cubic-bezier(.2,.9,.2,1)}
+.db *{box-sizing:border-box}.db.there{transform:none}.db p,.db .play-h2{margin:0;max-width:none}
+.db-plate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:end}
+.db-from{grid-column:1/-1;font:600 14px/1.1 var(--play-shout);letter-spacing:.09em;text-transform:uppercase;color:#33478c}
+.db-hello,.db-say{text-wrap:balance}.db-hello{font:800 clamp(24px,6.600vw,31px)/1 var(--play-shout);letter-spacing:0;color:#0a1230;padding:0}
+.db:lang(zh-CN) .db-hello{font-size:clamp(19px,5.500vw,29px);line-height:1.2}
+.db-sum{display:grid;justify-items:end;background:#0a1230;color:#DCE7FF;padding:7px 10px 8px;font:600 14px/1 var(--play-shout);letter-spacing:.16em}.db-num{font:800 34px/.94 var(--play-shout);letter-spacing:.01em;color:#fff;font-variant-numeric:tabular-nums}
+.db-do{display:grid;grid-template-columns:1fr 1.150fr;gap:8px}.db button{text-align:center;appearance:none;border:0;border-radius:.44em;cursor:pointer;min-height:48px;padding:0 10px;font:800 20px/1 var(--play-shout);letter-spacing:.015em;color:#fff;background:#0a1230;-webkit-tap-highlight-color:transparent}.db button.db-advert{background:#fff;color:#0a1230}.db button:focus-visible{outline:3px solid #0a1230;outline-offset:2px}
+.db-small{font:600 14px/1.2 var(--play-shout);letter-spacing:.02em;color:#33478c}
+.db-say,.db-deep{display:none}.db.db-said .db-say{display:block;font:800 clamp(24px,6.600vw,29px)/1.05 var(--play-shout)}.db.db-said .db-do,.db.db-said .db-small,.db.db-said .db-hello{display:none}.db.db-said .db-plate{grid-template-columns:1fr auto}.db.db-said .db-from{grid-column:1;align-self:start}.db.db-said.db-is-gone .db-sum{display:none}
+.db.db-said .db-deep:not(:empty){display:block;font:400 14px/1.45 system-ui,-apple-system,"PingFang SC","Noto Sans SC",sans-serif;color:#1c2a5c}
+@media (min-width:760px){.db{left:22px;right:auto;bottom:22px;width:470px;padding:16px}.db-hello{font-size:33px}}
+@media (hover:hover){.db button:hover{background:#24377f}.db button.db-advert:hover{background:#FFE9A8}}
+.db-all{position:fixed;inset:0;z-index:2147480500;pointer-events:none;overflow:hidden}.db-all i{position:absolute;transform:translate(-50%,-50%) rotate(var(--r)) scale(var(--s));display:grid;justify-items:center;background:#C5D6FF;color:#0a1230;font:600 17px/1 var(--play-shout);font-style:normal;letter-spacing:.18em;padding:9px 16px 10px;box-shadow:0 0 0 1px #fff inset,0 0 0 3px #0a1230,0 8px 26px rgba(0,0,0,.6);will-change:transform}.db-all b{font:800 46px/.92 var(--play-shout);letter-spacing:0}
