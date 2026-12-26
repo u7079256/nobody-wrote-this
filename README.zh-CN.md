@@ -1,6 +1,8 @@
 <p align="center"><a href="https://u7079256.github.io/nobody-wrote-this/?lang=zh"><img src=".github/art/header_zh.svg" width="100%" alt="没人写过。雨夜的街上，四个人背对我们站在斑马线上，抬头看着这块霓虹灯牌。"></a></p>
 
-<p align="center"><b>《赛博朋克 2077》开着，没人在玩。<br>我们放了六个 AI 进去，给每人塞了一个秘密，按下录像键。<br>他们说的每句话，都没人写过。</b></p>
+<h1 align="center">六个秘密，没有剧本</h1>
+
+<p align="center"><b>《赛博朋克 2077》开着，但没有人在玩。</b><br>六个 AI 演六个人，个个心里都藏着事。<br>台词没人写，他们心里在想什么，你都看得见。</p>
 
 <p align="center"><sub>他们说的是英文。中文在上，原话在下。</sub></p>
 

@@ -10,14 +10,14 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LET IT RING</title>
-<meta name="description" content="Six AIs live this night. Nobody wrote their words, or the ending.">
+<meta name="description" content="Cyberpunk 2077 is running, and nobody is playing. Six AIs play six people, each with something to hide. Nobody wrote what they say, and nobody knew the ending.">
 <meta property="og:url" content="https://u7079256.github.io/nobody-wrote-this/ring/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="LET IT RING">
-<meta property="og:description" content="Six AIs live this night. Nobody wrote their words, or the ending.">
+<meta property="og:description" content="Cyberpunk 2077 is running, and nobody is playing. Six AIs play six people, each with something to hide. Nobody wrote what they say, and nobody knew the ending.">
 <meta property="og:image" content="https://u7079256.github.io/nobody-wrote-this/ring/media/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#07060A">
+<meta name="theme-color" content="#04060C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060A'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23FFD94A' stroke-width='3.4'/%3E%3Crect x='14' y='14' width='4' height='4' fill='%23FF0A2A'/%3E%3C/svg%3E">
 <script>
 /* the night of the film: this one word chooses what the page opens with */
@@ -26,6 +26,11 @@ const NIGHT = 'n01';
 const LIVE = ['n01', 'n03', 'n05', 'n07'];
 /* the films: write their paths here, e.g. 'media/film.mp4' and 'media/fourth.mp4'. A place without its file does not show. SUBS: subtitles, only if they are not in the picture. */
 const FILM = '../films/let_it_ring.mp4', FOURTH = '../films/night4_uncut.mp4', LONG = { FILM: 311.80, FOURTH: 349.60 }, SUBS = { en: '', zh: '' };
+/* the nights whose film has a sound of its own in it: { n01: 1 }. pages.py puts media/n01.m4a (second 0 = second 0) into the film and writes it in here */
+const SOUND = { n01: 1, n07: 1 };
+/* the nights that have a larger picture for wide windows: { n01: 1 } = media/n01_720.mp4 and .jpg, same length, same second 0. pages.py looks for them */
+const SHARP = { n01: 1, n03: 1, n05: 1, n07: 1 };
+{ const o = /[?&]only=(\w+)/.exec(location.search); if (o) document.documentElement.dataset.only = o[1]; }
 (() => { let l; try { l = localStorage.getItem('drive-lang'); } catch { } if (/lang=en/.test(location.search)) l = 'en'; if (/lang=zh/.test(location.search)) l = 'zh'; document.documentElement.lang = (l || (/^zh/i.test(navigator.language) ? 'zh' : 'en')) === 'en' ? 'en' : 'zh-CN'; })();
 </script>
 <link rel="preload" as="font" type="font/ttf" crossorigin href="fonts/BarlowCondensed-ExtraBold.ttf"><link rel="preload" as="font" type="font/ttf" crossorigin href="fonts/BarlowCondensed-SemiBold.ttf">
@@ -41,147 +46,173 @@ const FILM = '../films/let_it_ring.mp4', FOURTH = '../films/night4_uncut.mp4', L
 html[lang^=zh] .fx-en,html:not([lang^=zh]) .fx-zh{display:none!important}
 .fx-films,.fx-next,.fx-pair{--fx-shout:Street,"Nwt Street",StreetHan,"Nwt StreetHan",Impact,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--fx-plate:Plate,"Nwt Plate","Arial Narrow","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;letter-spacing:0;text-transform:none;text-align:left}
 html[lang^=zh] :is(.fx-films,.fx-next,.fx-pair){--fx-shout:StreetHan,"Nwt StreetHan",Street,"Nwt Street","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
-.fx-films a,.fx-next,.fx-pair a{color:#F5F0E4;text-decoration:none;cursor:pointer}
+.fx-films a,.fx-next,.fx-pair a{color:#EAF3F6;text-decoration:none;cursor:pointer}
 .fx-films svg,.fx-next svg,.fx-pair svg{display:block}
 
-/* ---------- the switch: three tabs of enamel, the lit one is the film one is in ---------- */
-.fx-films{display:flex;flex:none;border-radius:7px;background:#1b1a1d;padding:3px;box-shadow:0 0 0 1px rgba(245,240,228,.26)}
-.fx-films a{display:flex;align-items:center;justify-content:center;min-height:30px;padding:0 11px;border-radius:5px;font:800 16px/1 var(--fx-shout);white-space:nowrap;color:rgba(245,240,228,.78);transition:color .12s}
-.fx-films a:hover{color:#FFCC32}
-.fx-films a[aria-current]{background:#F5F0E4;color:#0a0a0b;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18),0 0 14px rgba(245,240,228,.35)}
-.fx-films a:focus-visible,.fx-next:focus-visible,.fx-pair a:focus-visible{outline:3px solid #FFCC32;outline-offset:2px}
+/* ---------- the switch: three tabs, the lit one is the film one is in ---------- */
+.fx-films{display:flex;flex:none;background:#0A1322;padding:3px;box-shadow:0 0 0 1px rgba(110,225,255,.30)}
+.fx-films a{display:flex;align-items:center;justify-content:center;min-height:30px;padding:0 11px;font:800 16px/1 var(--fx-shout);white-space:nowrap;color:rgba(226,240,246,.84);transition:color .12s,background .12s}
+.fx-films a:hover{color:#22E3F2}
+.fx-films a[aria-current]{background:#22E3F2;color:#03161B;box-shadow:0 0 14px rgba(34,227,242,.45);clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
+.fx-films a:focus-visible,.fx-next:focus-visible,.fx-pair a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 /* ---------- the names, each in its own lettering ---------- */
 .fx-name{display:block;font:800 44px/.92 var(--fx-shout);white-space:nowrap}
-.fx-ring{color:#FFF6E6}.fx-ring b{font-weight:inherit;color:#FFCC32;text-shadow:0 0 14px rgba(255,190,40,.55)}
+.fx-ring{color:#F4FBFF}.fx-ring b{font-weight:inherit;color:#FCEE0A;text-shadow:0 0 14px rgba(252,238,10,.45)}
 .fx-drive{color:rgba(255,140,50,.10);-webkit-text-stroke:.042em #fff6ea;letter-spacing:.02em;filter:drop-shadow(0 0 .05em rgba(255,150,60,1)) drop-shadow(0 0 .22em rgba(255,110,30,.9))}
-.fx-update{color:#F5F0E4}.fx-update span{display:inline-block}.fx-update span::after{content:"";display:block;height:.10em;margin-top:.10em;border-radius:1em;background:linear-gradient(90deg,#3b82ff 97%,rgba(220,228,240,.35) 97%)}
+.fx-update{color:#F4FBFF}.fx-update span{display:inline-block}.fx-update span::after{content:"";display:block;height:.10em;margin-top:.10em;border-radius:1em;background:linear-gradient(90deg,#3b82ff 97%,rgba(220,228,240,.35) 97%)}
 
-/* ---------- what can be pressed is gold and rings ---------- */
-.fx-go{display:flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;border-radius:13px;background:#FFCC32;color:#140d00;box-shadow:0 0 0 4px rgba(0,0,0,.55),0 0 0 6px rgba(255,204,50,.85),0 0 0 10px rgba(0,0,0,.35),0 0 0 11.5px rgba(255,204,50,.4)}
-.fx-go svg{width:18px;height:20px;margin-left:3px}
-@media (hover:hover){:is(.fx-next,.fx-pair a):hover .fx-go{filter:brightness(1.12);box-shadow:0 0 0 4px rgba(0,0,0,.55),0 0 0 7px rgba(255,204,50,1),0 0 0 13px rgba(0,0,0,.35),0 0 0 15px rgba(255,204,50,.55)}.fx-pair a:hover img{filter:brightness(1.16)}}
-.fx-next em,.fx-pair em{font:600 17px/1.1 var(--fx-plate);font-style:normal;color:rgba(245,240,228,.8);white-space:nowrap}
+/* ---------- the sign on a poster: on a link that leads to a film's page a cyan chevron; only where a press starts the film itself (data-play) the yellow key with its triangle ---------- */
+.fx-go{display:flex;align-items:center;justify-content:center;flex:none;width:46px;height:46px;background:linear-gradient(#06101C,#06101C) 50%/calc(100% - 4px) calc(100% - 4px) no-repeat,#22E3F2;color:#22E3F2;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 11px,100% 100%,11px 100%,0 calc(100% - 11px));transition:background .12s,color .12s}
+.fx-go svg{width:16px;height:20px}
+[data-play] .fx-go{background:#FCEE0A;color:#0B0C02}[data-play] .fx-go svg{width:18px;margin-left:3px}
+@media (hover:hover){:is(.fx-next,.fx-pair a):hover .fx-go{background:#22E3F2;color:#03161B}.fx-pair a:hover .fx-pic{box-shadow:0 0 0 2px #22E3F2}.fx-pair a:hover img{filter:brightness(1.16)}}
+.fx-next em,.fx-pair em{font:600 17px/1.1 var(--fx-plate);font-style:normal;color:rgba(214,232,240,.82);white-space:nowrap}
 
 /* ---------- at the end of a film: the one that comes next ---------- */
-.fx-next{display:flex;align-items:stretch;gap:0;width:min(520px,calc(100vw - 32px));height:148px;overflow:hidden;border-radius:12px;background:#0b0a0d;box-shadow:0 0 0 2px #FFCC32,0 14px 50px rgba(0,0,0,.8);position:relative}
+.fx-next{display:flex;align-items:stretch;gap:0;width:min(520px,calc(100vw - 32px));height:148px;overflow:hidden;background:#0A1322;box-shadow:0 0 0 2px #22E3F2,0 14px 50px rgba(0,0,0,.8);position:relative}
 .fx-next[hidden]{display:none}
 .fx-next img{width:46%;height:100%;object-fit:cover;flex:none}
 .fx-next .fx-tell{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:9px;min-width:0;flex:1;padding:0 12px 0 18px}
-.fx-next small{font:800 20px/1 var(--fx-shout);color:#FFCC32}
+.fx-next small{font:800 20px/1 var(--fx-shout);color:#22E3F2}
 .fx-next .fx-name{font-size:42px}.fx-next .fx-update{font-size:33px}
 .fx-next .fx-go{position:absolute;left:calc(46% - 66px);bottom:18px}
-@media (max-width:520px){.fx-next{height:122px}.fx-next img{width:42%}.fx-next .fx-tell{gap:7px;padding:0 8px 0 14px}.fx-next small{font-size:18px}.fx-next .fx-name{font-size:36px}.fx-next .fx-update{font-size:27px}.fx-next .fx-go{left:14px;bottom:14px;width:38px;height:38px;border-radius:11px}.fx-go svg{width:15px;height:17px}}
+@media (max-width:520px){.fx-next{height:122px}.fx-next img{width:42%}.fx-next .fx-tell{gap:7px;padding:0 8px 0 14px}.fx-next small{font-size:18px}.fx-next .fx-name{font-size:36px}.fx-next .fx-update{font-size:27px}.fx-next .fx-go{left:14px;bottom:14px;width:38px;height:38px}.fx-go svg{width:15px;height:17px}}
 
 /* ---------- the two others: posters with their names on them ---------- */
 .fx-pair{display:block;margin:0}
 .fx-pair>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px}
-.fx-pair .fx-also{margin:0 0 14px;font:800 30px/1 var(--fx-shout);color:#F5F0E4}
-.fx-pair a{display:block;min-width:0;border-radius:10px}
-.fx-pair .fx-pic{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;background:#0b0a0d;box-shadow:0 0 0 1px rgba(245,240,228,.22)}
-.fx-pair .fx-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(0,0,0,.78))}
+.fx-pair .fx-also{margin:0 0 14px;font:800 30px/1 var(--fx-shout);color:#EAF3F6}
+.fx-pair a{display:block;min-width:0}
+.fx-pair .fx-pic{display:block;position:relative;aspect-ratio:16/9;overflow:hidden;background:#0A1322;box-shadow:0 0 0 1px rgba(110,225,255,.30);transition:box-shadow .12s}
+.fx-pair .fx-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(4,6,12,.82))}
 .fx-pair img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .15s}
 .fx-pair .fx-pic .fx-name{position:absolute;z-index:1;left:18px;bottom:16px;font-size:clamp(34px,5vw,72px)}.fx-pair .fx-pic .fx-update{font-size:clamp(27px,3.9vw,56px)}
 .fx-pair .fx-pic .fx-go{position:absolute;z-index:1;right:22px;bottom:22px}
 .fx-pair .fx-tell{display:block;padding:13px 2px 0}
-.fx-pair .fx-line{display:block;font:600 21px/1.22 var(--fx-plate);color:#F5F0E4}html[lang^=zh] .fx-pair .fx-line{font-weight:500;font-size:17px;line-height:1.5}
+.fx-pair .fx-line{display:block;font:600 21px/1.22 var(--fx-plate);color:#EAF3F6}html[lang^=zh] .fx-pair .fx-line{font-weight:500;font-size:17px;line-height:1.5}
 .fx-pair .fx-tell em{display:block;margin-top:6px}
 @media (max-width:620px){.fx-pair>div{grid-template-columns:minmax(0,1fr)}.fx-pair .fx-pic .fx-name{font-size:50px}.fx-pair .fx-pic .fx-update{font-size:40px}}
 /* the slim row: a small picture, the name beside it */
 .fx-small>div{gap:12px 22px}
-.fx-small .fx-also{font-size:22px;margin-bottom:11px;color:rgba(245,240,228,.86)}
-.fx-small a{display:flex;align-items:stretch;gap:0;overflow:hidden;background:rgba(8,8,10,.78);box-shadow:0 0 0 1px rgba(245,240,228,.24)}
-.fx-small .fx-pic{flex:none;width:186px;aspect-ratio:auto;border-radius:0;box-shadow:none}.fx-small .fx-pic::after{background:linear-gradient(90deg,transparent 60%,rgba(8,8,10,.78))}
-.fx-small a[data-film=drive] img{object-position:88% 50%}.fx-small .fx-pic .fx-go{left:16px;right:auto;bottom:16px;width:36px;height:36px;border-radius:10px}.fx-small .fx-go svg{width:14px;height:16px}
+.fx-small .fx-also{font-size:22px;margin-bottom:11px;color:rgba(226,240,246,.88)}
+.fx-small a{display:flex;align-items:stretch;gap:0;overflow:hidden;background:rgba(8,15,28,.86);box-shadow:0 0 0 1px rgba(110,225,255,.30)}
+.fx-small .fx-pic{flex:none;width:186px;aspect-ratio:auto;border-radius:0;box-shadow:none}.fx-small .fx-pic::after{background:linear-gradient(90deg,transparent 60%,rgba(8,15,28,.86))}
+.fx-small a[data-film=drive] img{object-position:88% 50%}.fx-small .fx-pic .fx-go{left:16px;right:auto;bottom:16px;width:36px;height:36px}.fx-small .fx-go svg{width:14px;height:16px}
 .fx-small .fx-tell{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:baseline;gap:7px 12px;flex:1;min-width:0;padding:15px 16px 15px 14px}
 .fx-small .fx-name{font-size:34px}.fx-small .fx-update{font-size:27px}
 .fx-small .fx-tell em{margin:0;grid-column:2;grid-row:1}
 .fx-small .fx-line{grid-column:1/-1;font-size:18px}html[lang^=zh] .fx-small .fx-line{font-size:15.5px;line-height:1.45}
-@media (hover:hover){.fx-small a:hover{box-shadow:0 0 0 2px #FFCC32}}
-@media (max-width:620px){.fx-small .fx-pic{width:118px}.fx-small .fx-pic .fx-go{left:12px;bottom:12px;width:30px;height:30px;border-radius:9px}.fx-small .fx-go svg{width:12px;height:14px}.fx-small .fx-tell{padding:12px 12px 12px 10px;gap:6px 8px}.fx-small .fx-name{font-size:30px}.fx-small .fx-update{font-size:24px}.fx-small .fx-line{font-size:17px}.fx-small .fx-tell em{font-size:16px}html[lang^=zh] .fx-small .fx-line{font-size:15px}}
+@media (hover:hover){.fx-small a:hover{box-shadow:0 0 0 2px #22E3F2}.fx-small a:hover .fx-pic{box-shadow:none}}
+@media (max-width:620px){.fx-small .fx-pic{width:118px}.fx-small .fx-pic .fx-go{left:12px;bottom:12px;width:30px;height:30px}.fx-small .fx-go svg{width:12px;height:14px}.fx-small .fx-tell{padding:12px 12px 12px 10px;gap:6px 8px}.fx-small .fx-name{font-size:30px}.fx-small .fx-update{font-size:24px}.fx-small .fx-line{font-size:17px}.fx-small .fx-tell em{font-size:16px}html[lang^=zh] .fx-small .fx-line{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.fx-films a,.fx-pair img{transition:none}}
 
-/* THE BAR: one plate above the street, the same on every page (src/topbar.html, js/9_topbar.js). One row, 48px, never leaves. Everything begins with #topbar: in a room nothing of the page comes in and nothing goes out.
-   Pages of build.py: it is fixed, --bar is its height. The three rooms: it is sticky and takes its place (.tb-room). */
+/* THE BAR: one plate above the street, the same on every page (src/topbar.html, js/9_topbar.js). One row, 48px, never leaves. At its left, in every room, the way back (ways.py, js/9_back.js). Everything begins with #topbar: in a room nothing of the page comes in and nothing goes out.
+   Pages of build.py: it is fixed, --bar is its height. The three rooms: it is sticky and takes its place (.tb-room).
+   Colours: whatever can be pressed answers in cyan, where one is is cyan. The rooms do not know the names of 1_street.css, so the colours stand here under names of their own. */
 :root{--bar:48px;--second:0px}@media (max-width:819px){:root{--second:0px}}
-#topbar,#topbar :where(.tb-home,.tb-home *,.tb-films,.tb-films span,.tb-menu,.tb-menu *,.tb-more,.tb-more *,.tb-lang,.tb-lang *){all:revert;box-sizing:border-box}
-#topbar{--tb-shout:Street,"Nwt Street",StreetHan,"Nwt StreetHan",Impact,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--tb-plate:Plate,"Nwt Plate","Arial Narrow","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
-  position:fixed;z-index:60;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;height:48px;margin:0;padding:0 max(10px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));background:#050506;box-shadow:inset 0 -1px 0 rgba(245,240,228,.2);color:#F5F0E4;font:800 19px/1 var(--tb-shout);font-feature-settings:normal;letter-spacing:0;word-spacing:0;text-transform:none;text-align:left;text-indent:0;text-shadow:none;text-rendering:auto;-webkit-text-stroke:0;white-space:nowrap;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+#topbar,#topbar :where(.tb-back,.tb-back span,.tb-home,.tb-home *,.tb-films,.tb-films span,.tb-menu,.tb-menu *,.tb-more,.tb-more>a,.tb-more>a *,.tb-more>button,.tb-more>button *,.tb-lang,.tb-lang *),.nw-out,.nw-out :where(a,span){all:revert;box-sizing:border-box}
+#topbar,.nw-out{--tb-cy:#22E3F2;--tb-night:#04060C;--tb-deep:#0A1322;--tb-line:rgba(110,225,255,.24);--tb-bone:#EAF3F6;--tb-dim:rgba(214,232,240,.78);
+  --tb-shout:Street,"Nwt Street",StreetHan,"Nwt StreetHan",Impact,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--tb-plate:Plate,"Nwt Plate","Arial Narrow","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
+html[lang^=zh] :is(#topbar,.nw-out){--tb-shout:StreetHan,"Nwt StreetHan",Street,"Nwt Street","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
+#topbar{position:fixed;z-index:60;top:0;left:0;right:0;display:flex;align-items:center;gap:14px;height:48px;margin:0;padding:0 max(10px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));background:var(--tb-night);box-shadow:inset 0 -1px 0 var(--tb-line);color:var(--tb-bone);font:800 19px/1 var(--tb-shout);font-feature-settings:normal;letter-spacing:0;word-spacing:0;text-transform:none;text-align:left;text-indent:0;text-shadow:none;text-rendering:auto;-webkit-text-stroke:0;white-space:nowrap;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 #topbar.tb-room{position:sticky}
-html[lang^=zh] #topbar{--tb-shout:StreetHan,"Nwt StreetHan",Street,"Nwt Street","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
 #topbar>*{flex:none}
-#topbar :is(.tb-home,.tb-more a){color:inherit;text-decoration:none;cursor:pointer}
+#topbar :is(.tb-home,.tb-more>a){color:inherit;text-decoration:none;cursor:pointer}
 #topbar .tb-home{display:flex;align-items:center;height:48px}#topbar .tb-home i{font-style:normal}
 #topbar :is(.en,.fx-en){font-family:inherit}html[lang^=zh] #topbar .en,html:not([lang^=zh]) #topbar .zh{display:none!important}
-#topbar :is(.tb-home,.tb-lang,.tb-menu,.tb-more a,.motion):hover{color:#FFCC32}
-#topbar :is(.tb-home,.tb-lang,.tb-menu,.tb-more a,.motion):focus-visible{outline:3px solid #fff;outline-offset:-3px;border-radius:7px}
+#topbar :is(.tb-home,.tb-lang,.tb-menu,.tb-more>a,.motion):hover{color:var(--tb-cy)}
+#topbar :is(.tb-home,.tb-lang,.tb-menu,.tb-more>a,.motion):focus-visible{outline:3px solid #fff;outline-offset:-3px;border-radius:7px}
+
+/* the way back: a chevron and where it leads. The plate with the cut corner is drawn behind the words; the whole height of the bar can be pressed */
+#topbar .tb-back,.nw-out .nw-back{position:relative;isolation:isolate;display:inline-flex;align-items:center;color:var(--tb-cy);text-decoration:none;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+#topbar .tb-back{--tb-in:7px;--tb-cut:9px;--tb-chev:9px;height:48px;gap:8px;padding:0 13px 0 10px;font:800 17.5px/1 var(--tb-shout)}
+:is(#topbar .tb-back,.nw-out .nw-back)::before,:is(#topbar .tb-back,.nw-out .nw-back)::after{content:"";position:absolute;z-index:-1;inset:var(--tb-in) 0;background:var(--tb-cy);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--tb-cut)),calc(100% - var(--tb-cut)) 100%,0 100%)}
+:is(#topbar .tb-back,.nw-out .nw-back)::after{inset:calc(var(--tb-in) + 1.5px) 1.5px;background:#06222c}
+:is(#topbar .tb-back,.nw-out .nw-back) svg{display:block;flex:none;width:var(--tb-chev);height:calc(var(--tb-chev)*1.667)}
+@media (hover:hover){:is(#topbar .tb-back,.nw-out .nw-back):hover{color:#04060C}:is(#topbar .tb-back,.nw-out .nw-back):hover::after{background:var(--tb-cy)}}
+:is(#topbar .tb-back,.nw-out .nw-back):active{color:#04060C}:is(#topbar .tb-back,.nw-out .nw-back):active::after{background:var(--tb-cy)}
+#topbar .tb-back:focus-visible{outline:3px solid #fff;outline-offset:-5px}.nw-out .nw-back:focus-visible{outline:3px solid #fff;outline-offset:4px}
+/* once more, large, at the end of the room */
+.nw-out{display:block;margin:clamp(34px,5vw,64px) 0;padding:0 var(--side,clamp(16px,4vw,48px));text-align:left;position:relative;z-index:1}
+.fx-pair+.nw-out{margin:clamp(24px,3vw,40px) 0 clamp(36px,5vw,64px);padding:0}
+.nw-out .nw-back{--tb-in:0px;--tb-cut:16px;--tb-chev:15px;gap:16px;min-height:68px;padding:0 34px 0 22px;font:800 32px/1 var(--tb-shout);letter-spacing:0;text-transform:none}
+html[lang^=zh] .nw-out .nw-back{font-size:28px}
+@media (max-width:760px){.nw-out .nw-back{display:flex;justify-content:center;padding:0 22px;min-height:62px;font-size:28px}html[lang^=zh] .nw-out .nw-back{font-size:25px}}
+
+/* the three films */
+#topbar .tb-films{display:none;align-items:center;gap:7px;margin:0 -5px 0 6px;font:600 17px/1 var(--tb-plate);color:var(--tb-dim)}#topbar .tb-films svg{display:block;width:10px;height:11px;color:var(--tb-cy)}
+#topbar .fx-films{margin:0;background:var(--tb-deep);box-shadow:0 0 0 1px var(--tb-line)}#topbar .fx-films a{min-height:32px;color:var(--tb-dim)}
+#topbar .fx-films a:hover{color:var(--tb-cy)}#topbar .fx-films a[aria-current]{background:var(--tb-cy);color:#04060C;box-shadow:none}
 #topbar .fx-films a:focus-visible{outline:3px solid #fff;outline-offset:1px}
-#topbar .tb-films{display:flex;align-items:center;gap:7px;margin:0 -4px 0 8px;font:600 17px/1 var(--tb-plate);color:rgba(245,240,228,.8)}#topbar .tb-films svg{display:block;width:10px;height:11px;color:#FFCC32}
-#topbar .fx-films{margin:0}#topbar .fx-films a{min-height:34px}
+#topbar .tb-more .fx-films{display:none}
+
 #topbar button{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:0;color:inherit;cursor:pointer;font:inherit;touch-action:manipulation}
-#topbar .tb-lang{position:relative;order:3;min-width:50px;height:36px;padding:0 11px;border-radius:7px;background:#1b1a1d;box-shadow:0 0 0 1px rgba(245,240,228,.26);font:800 16px/1 var(--tb-shout);text-align:center}
+#topbar .tb-lang{position:relative;order:3;min-width:50px;height:36px;padding:0 11px;border-radius:7px;background:var(--tb-deep);box-shadow:0 0 0 1px var(--tb-line);font:800 16px/1 var(--tb-shout);text-align:center}
+#topbar a.tb-lang{display:grid;place-items:center;margin-left:auto;color:inherit;text-decoration:none}
 html:not([lang^=zh]) #topbar .tb-lang{font:600 16px/1 "PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
 #topbar :is(.tb-lang,.tb-menu)::after{content:"";position:absolute;inset:-6px -3px}                       /* a finger needs 44px */
-#topbar .motion{display:inline-flex;align-items:center;gap:9px;font:600 17px/1 var(--tb-plate);color:rgba(245,240,228,.86)}
-#topbar .motion::after{content:"";width:28px;height:15px;border-radius:9px;background:radial-gradient(circle at 8px 50%,#8e8a80 5px,transparent 5.6px) #2a2a2e}
-#topbar .motion[aria-pressed=true]::after{background:radial-gradient(circle at 20px 50%,#140d00 5px,transparent 5.6px) #FFCC32}
+#topbar .motion{display:inline-flex;align-items:center;gap:9px;font:600 17px/1 var(--tb-plate);color:var(--tb-dim)}
+#topbar .motion::after{content:"";width:28px;height:15px;border-radius:9px;background:radial-gradient(circle at 8px 50%,#7f93a3 5px,transparent 5.6px) #1a2738}
+#topbar .motion[aria-pressed=true]::after{background:radial-gradient(circle at 20px 50%,#04060C 5px,transparent 5.6px) var(--tb-cy)}
 
-/* wide: the four ways stand in the row */
+/* wide: the ways stand in the row */
 @media (min-width:1180px){
   #topbar .tb-menu{display:none}
   #topbar .tb-more{display:flex;align-items:center;gap:22px;margin-left:auto;margin-right:4px}
-  #topbar .tb-more a{display:flex;align-items:center;height:48px;font:600 18px/1 var(--tb-plate);color:rgba(245,240,228,.86)}
-  html[lang^=zh] #topbar .tb-more :is(a,.motion),html[lang^=zh] #topbar .tb-films{font-size:16px}
+  #topbar .tb-more>a{display:flex;align-items:center;height:48px;font:600 18px/1 var(--tb-plate);color:var(--tb-dim)}
+  html[lang^=zh] #topbar .tb-more>:is(a,.motion),html[lang^=zh] #topbar .tb-films{font-size:16px}
   #topbar .tb-more small{display:none}
-  #topbar .tb-more a:hover,#topbar .tb-more a[aria-current]{color:#FFCC32}
+  #topbar .tb-more>a:hover{color:var(--tb-cy)}#topbar .tb-more>a[aria-current]{color:var(--tb-cy);box-shadow:inset 0 -3px 0 var(--tb-cy)}
 }
+@media (min-width:1300px){#topbar .tb-films{display:flex}}
 /* narrow: they come down on a sheet under the bar, large, each with a line that says what is there */
 @media (max-width:1179px){
   #topbar .tb-lang{margin-left:auto;order:2}
-  #topbar .tb-menu{position:relative;order:3;display:grid;align-content:center;justify-items:center;gap:5px;width:44px;height:36px;border-radius:7px;background:#1b1a1d;box-shadow:0 0 0 1px rgba(245,240,228,.26)}
+  #topbar .tb-menu{position:relative;order:3;display:grid;align-content:center;justify-items:center;gap:5px;width:44px;height:36px;border-radius:7px;background:var(--tb-deep);box-shadow:0 0 0 1px var(--tb-line)}
   #topbar .tb-menu i{display:block;width:20px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .16s,opacity .1s}
+  #topbar .tb-menu[aria-expanded=true]{color:var(--tb-cy)}
   #topbar .tb-menu[aria-expanded=true] i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}#topbar .tb-menu[aria-expanded=true] i:nth-child(2){opacity:0}#topbar .tb-menu[aria-expanded=true] i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
-  #topbar .tb-more{position:absolute;top:48px;right:0;width:min(430px,100vw);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain;display:block;visibility:hidden;opacity:0;transform:translateY(-10px);transition:transform .16s,opacity .16s,visibility 0s .16s;padding:6px 18px 16px;background:#050506;box-shadow:0 0 0 1px rgba(245,240,228,.2),0 26px 60px #000}
+  #topbar .tb-more{position:absolute;top:48px;right:0;width:min(430px,100vw);max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px);overflow:auto;overscroll-behavior:contain;display:block;visibility:hidden;opacity:0;transform:translateY(-10px);transition:transform .16s,opacity .16s,visibility 0s .16s;padding:6px 18px 16px;background:var(--tb-night);box-shadow:0 0 0 1px var(--tb-line),0 26px 60px #000}
   #topbar .tb-more.on{visibility:visible;opacity:1;transform:none;transition:transform .16s,opacity .16s,visibility 0s}
-  #topbar .tb-more a{display:block;padding:13px 0 13px;border-bottom:1px solid rgba(245,240,228,.16);font:800 28px/1 var(--tb-shout);white-space:normal}
-  #topbar .tb-more a[aria-current]{color:#FFCC32}
-  #topbar .tb-more small{display:block;margin-top:6px;font:600 17px/1.2 var(--tb-plate);color:rgba(245,240,228,.76)}
-  html[lang^=zh] #topbar .tb-more a{font-size:25px}html[lang^=zh] #topbar .tb-more small{font-size:15.5px;line-height:1.4}
-  #topbar .tb-more .motion{width:100%;justify-content:space-between;min-height:48px;padding-top:8px;font-size:20px}#topbar .tb-more .motion::after{width:44px;height:24px;border-radius:12px;background:radial-gradient(circle at 12px 50%,#8e8a80 8px,transparent 8.6px) #2a2a2e}#topbar .tb-more .motion[aria-pressed=true]::after{background:radial-gradient(circle at 32px 50%,#140d00 8px,transparent 8.6px) #FFCC32}
+  #topbar .tb-more>a{display:block;padding:13px 0 13px;border-bottom:1px solid var(--tb-line);font:800 28px/1 var(--tb-shout);white-space:normal}
+  #topbar .tb-more>a[aria-current]{color:var(--tb-cy)}
+  #topbar .tb-more small{display:block;margin-top:6px;font:600 17px/1.2 var(--tb-plate);color:var(--tb-dim)}
+  html[lang^=zh] #topbar .tb-more>a{font-size:25px}html[lang^=zh] #topbar .tb-more small{font-size:15.5px;line-height:1.4}
+  #topbar .tb-more .motion{width:100%;justify-content:space-between;min-height:48px;padding-top:8px;font-size:20px}#topbar .tb-more .motion::after{width:44px;height:24px;border-radius:12px;background:radial-gradient(circle at 12px 50%,#7f93a3 8px,transparent 8.6px) #1a2738}#topbar .tb-more .motion[aria-pressed=true]::after{background:radial-gradient(circle at 32px 50%,#04060C 8px,transparent 8.6px) var(--tb-cy)}
 }
-@media (max-width:1179px) and (min-width:761px){#topbar{gap:14px}}
-/* a telephone: the name and the films in two lines each, like small street signs, so that everything keeps one row */
+/* a small tablet and a telephone: the films go onto the sheet, in its first row; the bar holds the way back, the name, the language and the menu, whole words in one row */
+@media (max-width:860px){
+  #topbar>.fx-films{display:none}
+  #topbar .tb-more .fx-films{display:flex;margin:10px 0 6px}#topbar .tb-more .fx-films a{flex:1 1 auto;min-height:44px;padding:0 6px;font-size:18px}
+}
+/* a telephone: the name in two lines, like a small street sign */
 @media (max-width:760px){
-  #topbar{gap:8px;padding-left:max(12px,env(safe-area-inset-left))}
-  #topbar .tb-films{gap:4px;margin:0 -3px 0 2px;font-size:13px!important}#topbar .tb-films svg{width:8px;height:9px}
+  #topbar{gap:12px;padding-left:max(10px,env(safe-area-inset-left))}
   #topbar .tb-home{font-size:14.5px;line-height:.98}#topbar .tb-home i{display:block}
-  #topbar .tb-lang{min-width:42px;padding:0 7px;font-size:15px!important}#topbar .tb-menu{width:40px}
-  #topbar .fx-films a{min-height:36px;padding:0 8px;font-size:13.5px;line-height:.98;text-align:center;white-space:normal}
-  html:not([lang^=zh]) #topbar .fx-films [data-film=ring]{width:calc(2.35em + 16px)}#topbar .fx-films [data-film=update]{width:calc(2.95em + 16px)}
+  #topbar .tb-lang{min-width:44px;padding:0 7px;font-size:15px!important}#topbar .tb-menu{width:42px}
 }
-@media (max-width:389px){#topbar .tb-films{gap:0;margin:0 -3px 0 2px}#topbar .tb-films span{display:none!important}}
-@media (max-width:379px){#topbar .tb-films{display:none}}
-@media (max-width:374px){#topbar{gap:5px;padding-left:8px;padding-right:7px}#topbar .tb-home{font-size:13px}#topbar .tb-menu{width:36px}#topbar .tb-lang{min-width:38px;padding:0 5px}#topbar .fx-films{padding:2px}#topbar .fx-films a{padding:0 6px;font-size:12.5px}html:not([lang^=zh]) #topbar .fx-films [data-film=ring]{width:calc(2.35em + 12px)}#topbar .fx-films [data-film=update]{width:calc(2.95em + 12px)}}
-@media (max-width:340px){#topbar{padding-left:6px;padding-right:5px;gap:4px}#topbar .tb-home{font-size:12px}#topbar .tb-menu{width:32px}#topbar .tb-lang{min-width:34px;padding:0 3px}#topbar .fx-films a{padding:0 4px;font-size:12px}html:not([lang^=zh]) #topbar .fx-films [data-film=ring]{width:calc(2.35em + 8px)}#topbar .fx-films [data-film=update]{width:calc(2.95em + 8px)}}
+@media (max-width:360px){#topbar{gap:8px;padding-left:7px;padding-right:7px}#topbar .tb-back{font-size:16px;padding:0 10px 0 7px;gap:6px}#topbar .tb-home{font-size:13px}#topbar .tb-menu{width:36px}#topbar .tb-lang{min-width:38px;padding:0 5px}}
 @media (prefers-reduced-motion:reduce){#topbar *{transition:none!important}}
 
-#uncut{display:grid;padding:0 var(--side)}#uncut .reel{margin-top:10vh}html[data-only] #uncut{display:none}#show .sb-end{position:absolute;z-index:2;left:0;right:0;bottom:max(92px,13vh);display:grid;justify-items:center;pointer-events:none}#show .fx-next{pointer-events:auto}@media (min-aspect-ratio:1/1){#show .sb-end{top:clamp(16px,9vh,96px);bottom:auto}}
+#uncut{display:grid;padding:0 var(--side)}#uncut .reel{margin-top:10vh}html[data-only] :is(#uncut,#out){display:none}#out{padding:14vh var(--side) 4vh}#show .sb-end{position:absolute;z-index:2;left:0;right:0;bottom:max(92px,13vh);display:grid;justify-items:center;pointer-events:none}#show .fx-next{pointer-events:auto}@media (min-aspect-ratio:1/1){#show .sb-end{top:clamp(16px,9vh,96px);bottom:auto}}
 </style>
 <script>
 /* a press on a film counts from the first moment one can see the button: it is kept here until the player is there, and the film is on its way already */
-addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'), F = {"ring":"films/let_it_ring.mp4","uncut":"films/night4_uncut.mp4","drive":"drive/media/film.mp4","update":"update/media/driver_update.mp4"}; if (!b) return; const p = b.dataset.play, k = F[p] ? p : Object.keys(F).find(x => p.endsWith(F[x])); if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = '../' + F[k]; if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
+addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'), F = {"ring":"films/let_it_ring.mp4","uncut":"films/night4_uncut.mp4","drive":"drive/media/film.mp4","takeA":"drive/media/takeA.mp4","takeB":"drive/media/takeB.mp4","update":"update/media/driver_update.mp4"}; if (!b) return; const p = b.dataset.play, k = F[p] ? p : Object.keys(F).find(x => p.endsWith(F[x])); if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = '../' + F[k]; if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
 </script>
-<link rel="stylesheet" href="../player.css?be4e252b"><script src="../player.js?be4e252b" defer></script>
+<link rel="stylesheet" href="../player.css?0628decf"><script src="../player.js?0628decf" defer></script>
 </head>
 <body>
 <nav id="topbar" class="tb-room" aria-label="The bar / 顶栏">
-  <a class="tb-home" href="../index.html"><span class="fx-en"><i>NOBODY</i> <i>WROTE THIS</i></span><span class="fx-zh"><i>没人</i><i>写过</i></span></a>
-  <span class="tb-films" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M1 0v22l18-11z" fill="currentColor"/></svg><span class="en">Films</span><span class="zh">片子</span></span>
+  <a class="tb-back" data-back href="../index.html" aria-label="Back to: Main page / 返回：主页"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2.500 10l7.500 8" fill="none" stroke="currentColor" stroke-width="3.200"/></svg><span><span class="fx-en">Main page</span><span class="fx-zh">回主页</span></span></a>
+  <a class="tb-home" href="../index.html" data-back><span class="fx-en"><i>NOBODY</i> <i>WROTE THIS</i></span><span class="fx-zh"><i>没人</i><i>写过</i></span></a>
+  <span class="tb-films" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M1 0v22l18-11z" fill="currentColor"/></svg><span class="en">Films</span><span class="zh">短片</span></span>
   <span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="../ring/index.html" data-film="ring" aria-current="page"><span class="fx-en">LET IT RING</span><span class="fx-zh">别接</span></a><a href="../drive/index.html" data-film="drive">DRIVE</a><a href="../update/index.html" data-film="update">DRIVER UPDATE</a></span>
   <button type="button" class="tb-menu" aria-expanded="false" aria-controls="tb-more" aria-label="Menu / 菜单"><i></i><i></i><i></i></button>
   <div class="tb-more" id="tb-more">
-    <a href="../index.html#six" data-to="six"><span class="en">Six heads</span><span class="zh">六个人在想什么</span><small><span class="en">One second, and what each of them thinks</span><span class="zh">同一秒，每个人心里在想什么</span></small></a>
-    <a href="../ring/index.html#night" data-to="night"><span class="en">Into the night</span><span class="zh">进入这一夜</span><small><span class="en">The whole night: picture, map, thoughts</span><span class="zh">一整夜从头看：画面、地图、心里话</span></small></a>
+    <span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="../ring/index.html" data-film="ring" aria-current="page"><span class="fx-en">LET IT RING</span><span class="fx-zh">别接</span></a><a href="../drive/index.html" data-film="drive">DRIVE</a><a href="../update/index.html" data-film="update">DRIVER UPDATE</a></span>
+    <a href="../index.html#night" data-to="night"><span class="en">Inside the night</span><span class="zh">走进这一夜</span><small><span class="en">The video, the street from above, and what they are thinking</span><span class="zh">录像、从上往下看的街，还有他们心里在想什么</span></small></a>
     <a href="../how/index.html" data-to="how"><span class="en">How it works</span><span class="zh">怎么做到的</span><small><span class="en">For whoever wants to look under the lid</span><span class="zh">想掀开盖子看看的，走这边</span></small></a>
     <a href="../index.html#take" data-to="take"><span class="en">Stickers</span><span class="zh">贴纸</span><small><span class="en">Cards and wallpapers, too</span><span class="zh">还有卡片和壁纸</span></small></a>
     <button type="button" class="motion" aria-pressed="true"><span class="en">Motion</span><span class="zh">动效</span></button>
@@ -191,16 +222,16 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
 <button id="lang" type="button">中文</button>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
 <symbol id="seat" viewBox="0 0 60 60"><path fill="currentColor" d="M21 3h18l3 5v7l-3 3H21l-3-3V8zM15 20h30l3 5v17H12V25zM5 31l5-2v14h40V29l5 2v20l-5 4H10l-5-4z"/></symbol>
-<symbol id="noor" viewBox="0 0 60 60"><path fill="#07060A" stroke="#FF8570" stroke-width="2.4" stroke-linejoin="round" d="M22 9l3-5 9-2 6 4 1 8-3 6 6 3 5 14-4 3-4-6-1 9 6 3 3 12h-7l-4-7h-9l-3 7h-8l3-13 5-3-1-8-4 6-4-3 4-13 6-4-4-5z"/></symbol>
-<symbol id="sunday" viewBox="0 0 60 60"><path fill="#07060A" stroke="#FF9A3C" stroke-width="2.4" stroke-linejoin="round" d="M26 3h8l3 4-1 7-3 3 12 3 9 6 2 10-7 1-2-5 2 15 5 9H36l-6-16-6 16H6l5-9 2-15-2 5-7-1 2-10 9-6 12-3-3-3-1-7z"/></symbol></svg>
+<symbol id="noor" viewBox="0 0 60 60"><path fill="#04060C" stroke="#FF8570" stroke-width="2.4" stroke-linejoin="round" d="M22 9l3-5 9-2 6 4 1 8-3 6 6 3 5 14-4 3-4-6-1 9 6 3 3 12h-7l-4-7h-9l-3 7h-8l3-13 5-3-1-8-4 6-4-3 4-13 6-4-4-5z"/></symbol>
+<symbol id="sunday" viewBox="0 0 60 60"><path fill="#04060C" stroke="#FF9A3C" stroke-width="2.4" stroke-linejoin="round" d="M26 3h8l3 4-1 7-3 3 12 3 9 6 2 10-7 1-2-5 2 15 5 9H36l-6-16-6 16H6l5-9 2-15-2 5-7-1 2-10 9-6 12-3-3-3-1-7z"/></symbol></svg>
 <main>
 
 <section id="live" aria-label="LET IT RING">
   <div class="stage">
     <canvas class="map" aria-hidden="true"></canvas>
-    <button type="button" class="lift"><i aria-hidden="true"></i><span class="en">Map and programs</span><span class="zh">地图和程序</span></button>
+    <div class="head"><div class="sw" role="group" aria-label="How to watch / 怎么看"><button type="button" data-v="plain" aria-pressed="false"><span class="en">Just the video</span><span class="zh">只看录像</span></button><button type="button" data-v="inside" aria-pressed="true"><span class="en">With map and thoughts</span><span class="zh">带地图和心里话</span></button></div><div class="menu which4"><button type="button" aria-haspopup="true" aria-expanded="false"></button><ul hidden></ul></div><button type="button" class="leave"><span class="en">Close</span><span class="zh">关上</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
     <p class="key"><span class="en">The colored line joins three things: a dot on the map, the same person in the picture, and what they’re thinking.</span><span class="zh">这条彩色的线，连的是同一个人：地图上的点，画面里的人，还有心里的话。</span></p>
-    <p class="cap down"><span class="en">The street, from above</span><span class="zh">这条街，从上面看</span></p>
+    <p class="cap down"><span class="en">The street, from above</span><span class="zh">这条街，从天上看</span></p>
     <aside class="mind">
       <div class="chips"></div>
       <h3><b></b><sup></sup><span class="strip"></span></h3>
@@ -209,24 +240,19 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
       <div class="bh"></div>
     </aside>
     <div class="pg"><em></em><pre></pre></div>
-    <div class="bar"><button type="button" class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M5 2l17 10L5 22z"/><path class="h" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button><time></time><div class="moms"></div><input type="range" min="0" max="300" step="0.1" value="0"></div>
-    <div class="pic"><video class="night" muted playsinline preload="none"></video><canvas class="close" aria-hidden="true"></canvas><picture class="hero"><source media="(max-aspect-ratio:1/1)" srcset="media/hero_tall.jpg"><img src="media/hero.jpg" alt=""></picture><i class="glow" aria-hidden="true"></i><p class="cap up"><span class="game"><span class="en">The same second, in the game</span><span class="zh">同一秒，在游戏里</span></span><span class="near"><span class="en">The same second, closer</span><span class="zh">同一秒，凑近看</span></span></p></div>
+    <div class="bar"><button type="button" class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M5 2l17 10L5 22z"/><path class="h" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button><time></time><div class="moms"></div><div class="rail"><input type="range" min="0" max="300" step="0.1" value="0"></div><p class="tip" aria-hidden="true"></p>
+      <div class="tools"><button type="button" class="prg" aria-pressed="false"><i aria-hidden="true"></i><span class="en">Programs</span><span class="zh">程序</span></button><div class="menu speed"><button type="button" aria-haspopup="true" aria-expanded="false">1×</button><ul hidden></ul></div><button type="button" class="snd" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3 9v6h4l5 5V4L7 9z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13"/><path class="m" d="M16 9l6 6M22 9l-6 6"/></svg></button><button type="button" class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div>
+    <div class="pic"><video class="night" muted playsinline preload="none"></video><canvas class="close" aria-hidden="true"></canvas><picture class="hero"><source media="(max-aspect-ratio:1/1)" srcset="media/hero_tall.jpg"><img src="media/hero.jpg" alt="" loading="lazy"></picture><i class="glow" aria-hidden="true"></i><p class="cap up"><span class="game"><span class="en">The same second, in the game</span><span class="zh">同一秒，在游戏里</span></span><span class="near"><span class="en">The same second, closer</span><span class="zh">同一秒，凑近看</span></span></p></div>
     <canvas class="wires" aria-hidden="true"></canvas>
     <div class="subs"></div>
     <p class="tale" aria-live="off"><b></b><span></span></p>
     <div class="fin"><p></p><button type="button"></button></div>
-    <div class="whose" role="group" aria-labelledby="whoseq" hidden>
-      <h2 id="whoseq"><span class="en">Whose head do you want to be&nbsp;in?</span><span class="zh">想看谁的心里话？</span></h2>
-      <p><span class="en">02:26 at night. This part is silent. You can change heads whenever you like.</span><span class="zh">凌晨两点二十六。这里没有声音，随时可以换人。</span></p>
-      <div class="who6"></div>
-      <button type="button" class="any"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span class="en">Take me from head to head</span><span class="zh">不挑了，六个人轮着看</span></button>
-    </div>
     <button type="button" class="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span><span class="en">Play the night</span><span class="zh">看这一夜</span></span></button>
     <div class="open">
       <h1 aria-label="LET IT RING 别接"><span class="en">LET IT<br><b>RING</b></span><span class="zh">别<b>接</b></span></h1>
       <p class="paper"><span class="en">She picked up.</span><span class="zh">她接了。</span></p>
-      <p class="six"><span class="en">Cyberpunk 2077 is running, nobody is playing.<br>Six AIs live this night.<br>Nobody wrote their words, or&nbsp;the&nbsp;ending.</span><span class="zh">《赛博朋克 2077》开着，没人在玩。<br>这一夜，六个 AI 自己过。<br>台词没人写，结局也没人写。</span></p>
-      <div class="ways"><button id="film" type="button" data-play="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span class="en">Play the film</span><span class="zh">看短片</span></button><button id="into" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span class="en">Into the night</span><span class="zh">进入这一夜</span></button></div>
+      <p class="six"><span class="en">Cyberpunk 2077 is running, and nobody is playing. Six AIs play six people, each with something to hide. Nobody wrote what they say, and nobody knew the&nbsp;ending.</span><span class="zh">《赛博朋克 2077》开着，但没有人在玩。<br>六个 AI 演六个人，个个心里都藏着事。<br>台词没人写，结局没人知道。</span></p>
+      <div class="ways"><button id="film" type="button" data-play="ring"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span class="en">Watch the film</span><span class="zh">看短片</span></button><button id="into" type="button"><span class="en">Inside the night</span><span class="zh">走进这一夜</span></button></div>
       <script>/* a press before the night has arrived counts */ document.getElementById('into').onclick = e => { window.DUE = 1; e.currentTarget.classList.add('due'); };</script>
     </div>
   </div>
@@ -234,13 +260,12 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
 
 <section id="how"><details><summary><b><span class="en">How is this done?</span><span class="zh">这是怎么做到的？</span></b><i aria-hidden="true"></i></summary>
   <p><span class="en">Six minds, one for each. A mind is told only what somebody on that spot could see, hear and feel, and answers in a few lines: what it does, what it says, what it keeps to itself. The night runs beside the game in real time, and nobody waits for anybody. Night Shift and the red one also write programs, and those move cars, lamps and steel arms.</span><span class="zh">六个人，六个脑子，一人一个。站在那个位置能看见、听见、感觉到什么，它就只知道什么。它回几行字：做什么，说什么，心里想什么。这一夜跟游戏同时跑，谁也不等谁。夜班和“红的那个”还会写程序，车、路灯、那双钢手臂，都是靠程序动的。</span></p>
-  <a href="../how/index.html#minds"><span class="en">All of it, in HOW IT WORKS</span><span class="zh">想看全的，去“怎么做到的”</span></a></details></section>
+  <a href="../how/index.html#minds"><span class="en">The longer answer is in How it works</span><span class="zh">想知道得更细，去看“怎么做到的”</span></a></details></section>
 
 <section id="films" hidden>
-  <button type="button" class="reel" data-film="FILM" data-play="ring" hidden><img src="media/hero.jpg" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span class="t"><b><span class="en">Let it ring</span><span class="zh">别接</span></b><time></time></span></button>
 </section>
 
-<section id="fold"><button type="button" aria-expanded="false" aria-controls="after"><small><span class="en">Watch the film first.</span><span class="zh">先看短片。</span></small><b><span class="en">The same night, four&nbsp;times.</span><span class="zh">同一个晚上，<wbr>过了四遍。</span></b><i aria-hidden="true"></i></button></section>
+<section id="fold"><h2><span class="en">The same night, four&nbsp;times.</span><span class="zh">同一个晚上，<wbr>过了四遍。</span></h2><p><span class="en">Behind this button is the ending.</span><span class="zh">按下去就是结局，没看完先别按。</span></p><button type="button" class="opens" aria-expanded="false" aria-controls="after"><span class="en">I have watched it</span><span class="zh">我看完了</span></button></section>
 
 <div id="after" hidden>
 <section id="four" aria-label="The same night, four times.">
@@ -269,11 +294,12 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
 </div>
 
 <section id="count"><ol class="six" aria-hidden="true"></ol><p></p></section>
+<section id="out"><nav class="fx-pair" aria-label="Two more films"><p class="fx-also"><span class="fx-en">Two more films</span><span class="fx-zh">另外两部</span></p><div><a href="../drive/index.html" data-film="drive" aria-label="DRIVE"><span class="fx-pic"><img src="../media/drive.jpg" alt="" loading="lazy"><span class="fx-name fx-drive" aria-hidden="true"><span>DRIVE</span></span><i class="fx-go"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M4 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></i></span><span class="fx-tell"><span class="fx-line"><span class="fx-en">One forgets everything, every night. The other remembers, and has never said so.</span><span class="fx-zh">一个每晚都会失忆，另一个什么都记得，就是不说。</span></span><em><span class="fx-en">6½ min</span><span class="fx-zh">6 分半</span></em></span></a><a href="../update/index.html" data-film="update" aria-label="DRIVER UPDATE"><span class="fx-pic"><img src="../media/update.jpg" alt="" loading="lazy"><span class="fx-name fx-update" aria-hidden="true"><span>DRIVER UPDATE</span></span><i class="fx-go"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M4 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></i></span><span class="fx-tell"><span class="fx-line"><span class="fx-en">V’s legs run on software. In the middle of a crossing it starts an update, and a truck is coming.</span><span class="fx-zh">V 的机械腿突然开始更新，人钉在路中间，一辆刹不住的卡车冲过来。</span></span><em><span class="fx-en">4 min</span><span class="fx-zh">4 分钟</span></em></span></a></div></nav><nav class="nw-out"><a class="nw-back" data-back href="../index.html" aria-label="Back to: Main page / 返回：主页"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2.500 10l7.500 8" fill="none" stroke="currentColor" stroke-width="3.200"/></svg><span><span class="fx-en">Main page</span><span class="fx-zh">回主页</span></span></a></nav></section>
 </main>
 <footer><p><span class="en">This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span><span class="zh">非官方同人作品，未经 CD PROJEKT RED 认可或背书。This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span></p></footer>
 
 <dialog id="one"><div class="player"></div><p class="which"></p><button type="button" class="shut"></button></dialog>
-<dialog id="show"><video controls playsinline preload="none"></video><span class="sb-end" data-of="#show video"><a class="fx-next" href="../drive/index.html" data-film="drive" aria-label="DRIVE" hidden><img src="../media/drive.jpg" alt="" loading="lazy"><span class="fx-tell"><small><span class="fx-en">Next film</span><span class="fx-zh">下一部</span></small><span class="fx-name fx-drive" aria-hidden="true"><span>DRIVE</span></span><em><span class="fx-en">6½ min</span><span class="fx-zh">6 分半</span></em></span><i class="fx-go"><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M1 0v22l18-11z" fill="currentColor"/></svg></i></a></span><button type="button" class="shut"></button></dialog>
+<dialog id="show"><video controls playsinline preload="none"></video><span class="sb-end" data-of="#show video"><a class="fx-next" href="../drive/index.html" data-film="drive" aria-label="DRIVE" hidden><img src="../media/drive.jpg" alt="" loading="lazy"><span class="fx-tell"><small><span class="fx-en">Next film</span><span class="fx-zh">下一部</span></small><span class="fx-name fx-drive" aria-hidden="true"><span>DRIVE</span></span><em><span class="fx-en">6½ min</span><span class="fx-zh">6 分半</span></em></span><i class="fx-go"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M4 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></i></a></span><button type="button" class="shut"></button></dialog>
 
 <script>window.NIGHTS = window.NIGHTS || {}; document.write(`<script src="data/${NIGHT}.js"><\/script><script src="data/words_${NIGHT}.js"><\/script>`);</script>
 <script src="js/street.js"></script>
@@ -308,7 +334,73 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
   /* back with the browser's own button to a page that was only asleep: the language may have been changed on another one */
   addEventListener('pageshow', e => { if (!e.persisted) return; let l; try { l = localStorage.getItem('drive-lang'); } catch { } const s = document.getElementById('lang'); if (s && /^(en|zh)$/.test(l || '') && l !== (/^zh/i.test(H.lang) ? 'zh' : 'en')) s.click(); });
 })();
-/* THE BAR (src/topbar.html): the sheet of a narrow window, the place one is in, language and motion inside the three rooms, the keyboard goes along to where a way leads, and Back finds the place again */
+/* THE WAY BACK: every link with data-back leads to the very place one left (ways.py makes them; anybody may use it: <a data-back href="../index.html">).
+   When the page it leads to lies behind this one in the same tab, the browser goes back to it, however many steps that are (places inside a page, a film that was opened, other rooms). The tab's history does not grow, so nobody walks in circles.
+   When it does not lie there (one came from outside), the link is a link: to the top, or to where that page was left last in this tab.
+   A stop of the history: its page, its film (the player lays one on top, src/player), its place. Kept in sessionStorage, one tab one list. */
+(() => {
+  if (window.top !== window) return;                                                                          // a part of a page inside another one
+  const H = document.documentElement, KEY = 'nwt-ways', page = u => { try { return new URL(u, location.href).pathname.replace(/index\.html$/, ''); } catch { return ''; } }, me = page(location.href);
+  const nav = window.navigation && navigation.entries && navigation.currentEntry ? navigation : null;             // newer browsers know their stops; for the others each one gets a number (history.state.nwt)
+  const read = () => { let W; try { W = JSON.parse(sessionStorage.getItem(KEY)); } catch { } W = W || {}; W.at = W.at || {}; W.last = W.last || {}; return W; }, write = W => { try { sessionStorage.setItem(KEY, JSON.stringify(W)); } catch { } };
+  const push = history.pushState, put = history.replaceState, num = () => { const s = history.state; return s && typeof s.nwt === 'number' ? s.nwt : null; };
+
+  /* this stop: its name in the list. A new one without a number gets it: how far it is from the first, also over pages that are not ours. From the fiftieth on the browser drops the oldest and the length stands still: off counts on */
+  function stop(W) {
+    if (nav) return nav.currentEntry ? nav.currentEntry.key : '';
+    let n = num(); if (n === null) {
+      if (history.length === 1) { W.at = {}; W.off = 0; } n = history.length - 1 + (W.off || 0); if (history.length >= 50 && W.now != null && n <= W.now) { W.off = (W.off || 0) + W.now + 1 - n; n = W.now + 1; }
+      for (const k of Object.keys(W.at)) if (+k >= n) delete W.at[k]; try { put.call(history, Object.assign({}, history.state, { nwt: n }), ''); } catch { }
+    }
+    W.now = n; return String(n);
+  }
+  /* the place on the page: how far down, and the nearest part of the page with its distance, for a page that has another length when one comes back (another language, pictures that have come) */
+  const parts = () => [...document.querySelectorAll('main :is(section,article,header,h1,h2,h3,[id]),#page :is(section,header,h1,h2,h3)')], top = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
+  const loose = e => { for (; e && e !== document.body; e = e.parentElement) if (/sticky|fixed/.test(getComputedStyle(e).position)) return true; return false; };
+  function place() {
+    const y = Math.round(scrollY), o = { y, h: H.scrollHeight, w: innerWidth }; if (y < 4) return o;
+    const L = parts(), line = y + innerHeight * .4, near = L.map((e, i) => e.offsetParent ? [Math.abs(top(e) - line), i] : null).filter(Boolean).sort((a, b) => a[0] - b[0]).slice(0, 12).find(([, i]) => !loose(L[i]));
+    if (near) { const e = L[near[1]]; o.i = near[1]; o.n = L.length; if (e.id) o.id = e.id; o.off = Math.round(top(e) - y); } return o;
+  }
+  const where = o => { if (o.y < 4 || o.off === undefined || o.w === innerWidth && Math.abs(H.scrollHeight - o.h) < 3) return o.y; const L = o.id ? null : parts(), e = o.id ? document.getElementById(o.id) : L.length === o.n ? L[o.i] : null; return e && e.offsetParent ? top(e) - o.off : o.y; };
+
+  /* before one leaves, and whenever a stop comes or changes */
+  /* measured while the page stands still, and at every press: in the moment in which it goes away a page may already be laid out differently (seen in Chrome with Chinese text: 64 px), and one would come back to the wrong line */
+  let good = null, rest = 0; addEventListener('scroll', () => { clearTimeout(rest); rest = setTimeout(() => { good = place(); }, 220); }, { passive: true });
+  function note(leave, now) { const W = read(), k = stop(W); if (!k) return; const s = W.at[k] = W.at[k] || {}; s.p = me; s.f = history.state && history.state.film ? 1 : 0; if (leave) { if (now || !good || good.y !== Math.round(scrollY) || good.w !== innerWidth) good = place(); s.o = W.last[me] = good; } const K = Object.keys(W.at); for (const x of K.slice(0, Math.max(0, K.length - 90))) delete W.at[x]; write(W); }
+  history.pushState = function (s, t, u) { note(true); if (s && s.nwt != null) { s = Object.assign({}, s); delete s.nwt; } push.call(history, s, t, u); note(); };
+  history.replaceState = function (s, t, u) { const n = num(); put.call(history, n === null ? s : Object.assign({}, s, { nwt: n }), t, u); note(); };
+  addEventListener('hashchange', () => note()); addEventListener('popstate', () => note(), true); let away = false;
+  addEventListener('pagehide', () => { if (!away) note(true); away = true; }); document.addEventListener('visibilitychange', () => { if (document.hidden && !away) note(true); });        // between leaving and coming back a page out of the memory may stand at the top for a moment: that is no place to remember
+
+  /* one has come: by the browser's way back, by ours, or by a link that is a way back. The page is held at the place while its parts still grow, until somebody touches it */
+  let held = 0;
+  function hold(o) {
+    const me = ++held, off = () => { if (held === me) held++; }, t0 = performance.now(); for (const k of ['wheel', 'touchstart', 'pointerdown', 'mousedown', 'keydown']) addEventListener(k, off, { once: true, passive: true, capture: true });
+    let end = t0 + 2600; if (document.readyState !== 'complete') { end = t0 + 9000; addEventListener('load', () => { end = performance.now() + 1600; }, { once: true }); }
+    const step = () => { if (held !== me) return; if (!H.classList.contains('film-on')) { const y = Math.max(0, Math.min(where(o), H.scrollHeight - innerHeight)); if (Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: 'instant' }); } if (performance.now() < end) setTimeout(step, 80); }; step();
+  }
+  function come(again) {
+    const W = read(), k = stop(W), due = W.due, s = W.at[k]; delete W.due; write(W); let type = ''; try { type = performance.getEntriesByType('navigation')[0].type; } catch { }
+    const o = due && due.p === me && Date.now() - due.t < 60000 ? W.last[me] : again || type === 'back_forward' ? s && s.p === me && s.o : null; note(); if (o) hold(o);
+  }
+  addEventListener('pageshow', e => { if (e.persisted) come(true); away = false; }); come(false);
+
+  /* the stops of this tab before this one, the nearest first */
+  function before() {
+    if (nav) return nav.entries().slice(0, nav.currentEntry.index).reverse().map(e => ({ k: e.key, p: page(e.url), go: () => { const r = nav.traverseTo(e.key); for (const x of ['committed', 'finished']) if (r[x]) r[x].catch(() => { }); } }));
+    const W = read(), n = +stop(W); return Object.keys(W.at).map(Number).filter(k => k < n).sort((a, b) => b - a).map(k => ({ k: String(k), p: W.at[k].p, go: () => history.go(k - n) }));
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; note(true, true);
+    if (a.dataset.back === undefined || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target) return;
+    const to = page(a.href), W = read(), s = before().find(b => b.p === to && !(W.at[b.k] || {}).f), link = () => { if (!a.hash) { const W = read(); W.due = { p: to, t: Date.now() }; write(W); } };
+    if (!s) { link(); return; }
+    e.preventDefault(); let gone = false; addEventListener('pagehide', () => { gone = true; }, { once: true }); s.go(); setTimeout(() => { if (!gone) { link(); location.href = a.href; } }, 3000);      // a browser that does not go: the link does
+  }, true);
+})();
+
+/* THE BAR (src/topbar.html; the way back at its left: 9_back.js): the sheet of a narrow window, the place one is in, language and motion inside the three rooms, the keyboard goes along to where a way leads, and Back finds the place again */
 (() => {
   const H = document.documentElement, bar = document.getElementById('topbar'); if (!bar) return;
   const $ = s => bar.querySelector(s), more = $('.tb-more'), menu = $('.tb-menu'), lang = $('.tb-lang'), motion = $('.motion'), room = bar.classList.contains('tb-room');
@@ -323,7 +415,7 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
   more.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
 
   /* where one is: the way that leads to the part in the middle of the window is lit */
-  const ways = [...more.querySelectorAll('a')], here = () => { let to = H.dataset.way || (document.body.matches('.how,.room') ? 'how' : ''); if (!to && !room) for (const a of ways) { const e = a.pathname === location.pathname && a.hash && document.getElementById(a.hash.slice(1)); if (!e) continue; const r = e.getBoundingClientRect(); if (r.top < innerHeight * .5 && r.bottom > innerHeight * .5) to = a.dataset.to; } for (const a of ways) if ((a.dataset.to === to) !== a.hasAttribute('aria-current')) a.toggleAttribute('aria-current', a.dataset.to === to); };
+  const ways = [...more.querySelectorAll('a[data-to]')], here = () => { let to = H.dataset.way || (document.body.matches('.how,.room') ? 'how' : ''); if (!to && !room) for (const a of ways) { const e = a.pathname === location.pathname && a.hash && document.getElementById(a.hash.slice(1)); if (!e) continue; const r = e.getBoundingClientRect(); if (r.top < innerHeight * .5 && r.bottom > innerHeight * .5) to = a.dataset.to; } for (const a of ways) if ((a.dataset.to === to) !== a.hasAttribute('aria-current')) a.toggleAttribute('aria-current', a.dataset.to === to); };
   let due = 0; addEventListener('scroll', () => { if (!due) due = setTimeout(() => { due = 0; here(); }, 120); }, { passive: true }); new MutationObserver(here).observe(H, { attributes: true, attributeFilter: ['data-way'] }); setTimeout(here, 0);
 
   /* a way inside the page: the keyboard goes along, to the heading of the place. After Back, and when a page is opened at a place, the place is found again once everything stands */

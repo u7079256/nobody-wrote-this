@@ -313,9 +313,9 @@ function paint(cv, W, H, o) {
   cv.width = W; cv.height = H; const c = cv.getContext('2d'), wide = W > H * 1.2, s = document.documentElement, V = getComputedStyle(s), shout = V.getPropertyValue('--play-shout') || 'sans-serif'; o.F = (w, z) => `${w} ${z}px ${shout}`; const one = t => { const f = whole(c, t, shout); return (w, z) => `${w} ${z}px ${f}`; }; o.N = one(o.name || 'A'); o.K = one(o.kin || 'A');
   const S = wide ? H * .00104 : W * .00092, cx = wide ? W * .305 : W * .5, cy = wide ? H * .5 : H * .36, turn = wide ? -.075 : -.055; o.k = S; street(c, W, H, o.lit, cx, cy, 560 * S);
   c.save(); c.translate(cx, cy); c.rotate(turn); c.scale(S, S); card(c, o); c.restore();
-  c.textAlign = 'left'; c.textBaseline = 'alphabetic'; const gold = '#FFD24A', x = wide ? W * .635 : W * .085, w = wide ? W * .325 : W * .83; let y = wide ? H * .33 : H * .715;
-  if (o.text) { let z = wide ? H * .092 : W * .074; c.font = o.F(800, z); let L = lines(c, o.text, w); if (wide && /[\u3400-\u9fff]/.test(o.text)) while (L.some(l => !/[。？！”]$/.test(l)) && z > H * .066) { z *= .96; c.font = o.F(800, z); L = lines(c, o.text, w); } if (!wide && L.length > 2) y -= H * .012; while (L.length > (wide ? 5 : 3) && z > 24) { z *= .92; c.font = o.F(800, z); L = lines(c, o.text, w); } c.fillStyle = '#F7EFD9'; for (const l of L) { c.fillText(l, x, y); y += z * 1.08; } if (o.small) { const z2 = z * .5; c.font = o.F(600, z2); c.fillStyle = '#b8b1c4'; y += z2 * .35; for (const l of lines(c, o.small, w)) { c.fillText(l, x, y); y += z2 * 1.2; } } }
-  if (o.foot) { const z = wide ? H * .042 : W * .034; c.font = o.F(800, z); c.fillStyle = gold; const fy = H * (wide ? .93 : .955); c.fillText(o.title, x, fy - (wide ? z * 1.25 : 0)); if (wide) { c.font = o.F(600, z * .8); c.fillStyle = '#b8b1c4'; fitText(c, o.foot, x, fy, w); } else { const t = c.measureText(o.title).width; c.font = o.F(600, z * .86); c.fillStyle = '#b8b1c4'; c.textAlign = 'right'; fitText(c, o.foot, W * .915, fy, W * .83 - t - 30); } }
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic'; const gold = '#22E3F2', x = wide ? W * .635 : W * .085, w = wide ? W * .325 : W * .83; let y = wide ? H * .33 : H * .715;
+  if (o.text) { let z = wide ? H * .092 : W * .074; c.font = o.F(800, z); let L = lines(c, o.text, w); if (wide && /[\u3400-\u9fff]/.test(o.text)) while (L.some(l => !/[。？！”]$/.test(l)) && z > H * .066) { z *= .96; c.font = o.F(800, z); L = lines(c, o.text, w); } if (!wide && L.length > 2) y -= H * .012; while (L.length > (wide ? 5 : 3) && z > 24) { z *= .92; c.font = o.F(800, z); L = lines(c, o.text, w); } c.fillStyle = '#EAF3F6'; for (const l of L) { c.fillText(l, x, y); y += z * 1.08; } if (o.small) { const z2 = z * .5; c.font = o.F(600, z2); c.fillStyle = '#A9C0CE'; y += z2 * .35; for (const l of lines(c, o.small, w)) { c.fillText(l, x, y); y += z2 * 1.2; } } }
+  if (o.foot) { const z = wide ? H * .042 : W * .034; c.font = o.F(800, z); c.fillStyle = gold; const fy = H * (wide ? .93 : .955); c.fillText(o.title, x, fy - (wide ? z * 1.25 : 0)); if (wide) { c.font = o.F(600, z * .8); c.fillStyle = '#A9C0CE'; fitText(c, o.foot, x, fy, w); } else { const t = c.measureText(o.title).width; c.font = o.F(600, z * .86); c.fillStyle = '#A9C0CE'; c.textAlign = 'right'; fitText(c, o.foot, W * .915, fy, W * .83 - t - 30); } }
   return { x: (cx - 442 * S * Math.cos(turn) + 0) / W, y: (cy + 36 * S) / H, w: 880 * S / W, size: 128 * S, turn };
 }
 function fitText(c, t, x, y, w) { while (t.length > 4 && c.measureText(t).width > w) { const m = /(\d+(\.\d+)?)px/.exec(c.font); if (+m[1] < 12) break; c.font = c.font.replace(m[0], m[1] * .94 + 'px'); } c.fillText(t, x, y); }
@@ -789,114 +789,10 @@ function mount(element, opt = {}) {
     unmount() { dead = true; clearTimeout(timer); free1(); if (run) { run.red.end(); run.gold.end(); run.shut?.(); run.clean?.(); } spot.remove(); }
   };
 }
-const BODY = `<svg viewBox="0 0 150 104" aria-hidden="true"><defs><linearGradient id="pk-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".55" stop-color="#FFD24A"/><stop offset="1" stop-color="#E08A1C"/></linearGradient></defs>
+const BODY = `<svg viewBox="0 0 150 104" aria-hidden="true"><defs><linearGradient id="pk-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9FEFF"/><stop offset=".55" stop-color="#37DDF0"/><stop offset="1" stop-color="#0B7FC4"/></linearGradient></defs>
 <path d="M16 62 L95 25 Q100 23 104 26 L139 52 Q143 56 138 59 L58 97 Q53 99 49 96 L15 70 Q11 66 16 62z" fill="#050507"/><path d="M16 57 L95 20 Q100 18 104 21 L139 47 Q143 51 138 54 L58 92 Q53 94 49 91 L15 65 Q11 61 16 57z" fill="#1d1c25" stroke="#4b4a58" stroke-width="1"/>
 <path class="scr" d="M31 58 L95 28.500 L127 51 L60 82.500z" fill="#15130f"/><path class="lit" d="M31 58 L95 28.500 L127 51 L60 82.500z" fill="url(#pk-s)"/><g class="lit"><ellipse cx="71" cy="70.500" rx="6.400" ry="3.900" transform="rotate(-8 71 70.500)" fill="#D21F2C"/><ellipse cx="111" cy="52" rx="6.400" ry="3.900" transform="rotate(-8 111 52)" fill="#1E8E4A"/></g><ellipse data-no="" cx="71" cy="70.500" rx="17" ry="13" fill="transparent"/><path d="M22 60.500 l5 -2.300" stroke="#07060A" stroke-width="2.400" stroke-linecap="round"/><path d="M128.500 46 l4 3" stroke="#07060A" stroke-width="2" stroke-linecap="round"/></svg>`;
 
 return { get mount() { return mount; } };
 })();
-/* silence/silence.js */
-M["silence/silence.js"] = (() => {
-// SILENCE. A lit window with a price: thirty seconds of silence. Paid with nothing. The page stops, turns blue, the rain hangs in the air, a thin number counts down, one sentence of the nights stands alone.
-// mount(element, { lang, depth, data }) -> { setLang, buy, unmount }
-// data (all of it may be missing): root = what shall stop (document.body), secs = 30, lines = [[en, zh, who, whoZh, night, time], …] instead of the ten below
-const { el, css, calm, clauses, follow, zh, life, rnd, visit, tell, stage } = M["lib/base.js"];
-const S = M["lib/sound.js"];
-const { street } = M["lib/street.js"];
-
-const T = {
-  sign: ['SILENCE', '安静'], secs: [n => `${n} SECONDS`, n => `${n} 秒`], ask: ["Thirty seconds of silence? It’s free.", "要三十秒安静吗？免费。"], buy: ['Buy thirty seconds of silence', '买三十秒安静'], text: ["That night somebody upstairs paid for thirty seconds of silence, and the whole street went quiet.", "那天夜里，楼上真有人花钱买过，整条街都静了下来。"], stop: ['Enough', '够了'],
-  bought: ['Silence has been purchased. Thirty seconds. Thank you.', '已有人买下安静。三十秒。谢谢。'], end: ['Extension declined. Enjoy your night.', '安静未续费。祝您今晚愉快。'], posts: ['The lamp posts', '路灯广播']
-};
-/* word for word out of the nights; nothing of them tells how the film ends */
-const LINES = [
-  ['Thirty-one shops, and she was tapping me on the shoulder the whole time.', '问遍三十一家店，原来她一直在拍我的肩膀。', 'Noor', 'Noor', 'Night 1', '第一夜', '3:08'], ['They are her mother’s arms. What is a mother?', '这是她妈妈的手臂。妈妈是什么？', 'The red one', '红的那个', 'Night 1', '第一夜', '2:54'],
-  ['They hold on to each other. Nobody closed a lid.', '他们都互相抓着。没人扣上盒盖。', 'The red one', '红的那个', 'Night 4', '第四夜', '4:55'], ['Two years, and it fits in one breath.', '两年了，其实一口气就说得完。', 'Sunday', 'Sunday', 'Night 4', '第四夜', '1:11'],
-  ['Third ring. I have never let one get to three.', '第三声了。我从没让哪个电话响过三声。', 'Night Shift', '夜班', 'Night 1', '第一夜', '0:46'], ['It wants a heart. I have six. None is mine.', '它要一颗心。我有六颗。没有一颗是我的。', 'The red one', '红的那个', 'Night 1', '第一夜', '1:07'],
-  ['She threw it to me. Nobody has given me a thing before.', '她把它扔给了我。从来没人给过我东西。', 'The red one', '红的那个', 'Night 1', '第一夜', '4:08'], ['The nurse lies down and does not answer. The card is warm from Noor. I would like to know what warm is.', '护士倒下了，叫不应了。那张卡是温的，Noor 刚攥过它。我想知道温是什么。', 'The red one', '红的那个', 'Night 4', '第四夜', '3:54'],
-  ['She counts and he stands still. Nobody counted for me.', '她在数，他站着不动。没有人替我数过。', 'The red one', '红的那个', 'Night 4', '第四夜', '3:58'], ['One seat, and four people being noble about it.', '一个座，四个人都在让，一个比一个高尚。', 'Night Shift', '夜班', 'Night 2', '第二夜', '2:02']
-];
-
-function mount(element, opt = {}) {
-  const D = opt.data || {}, secs = D.secs || 30, pool = D.lines || LINES; let L = zh(opt.lang) ? 1 : 0, dead = false, run = null;
-  const sign = el('b.sl-sign'), n = el('span.sl-n'), price = el('span.sl-price'), tale = el('span.sl-text');
-  const win = el('button.sl-win', { type: 'button', 'data-pl': 'silence', on: { click: () => buy() } }, el('span.sl-glass', {}, el('i.sl-who', { 'aria-hidden': 'true' }), sign, n), tale, el('span.sl-tag', {}, price)), free = follow(win);
-  const text = () => { sign.textContent = T.sign[L]; n.textContent = T.secs[L](secs); price.replaceChildren(...clauses(T.ask[L], L, true)); tale.replaceChildren(...clauses(T.text[L], L)); win.lang = L ? 'zh-CN' : 'en'; win.setAttribute('aria-label', `${T.text[L]} ${T.ask[L]}`); };
-  css(new URL('silence.css', new URL("play/silence/silence.js", ROOT).href)).then(() => { if (dead) return; text(); element.append(win); });
-
-  /** everything on the page that moves stops where it is; back() lets it go on from there */
-  function freeze(root) {
-    const A = document.getAnimations().filter(a => a.playState === 'running' && !a.effect?.target?.closest?.('[data-pl=quiet],.ps-light,.ps-posts')), V = [...document.querySelectorAll('video,audio')].filter(v => !v.paused); A.forEach(a => { try { a.pause(); } catch { } }); V.forEach(v => v.pause()); document.documentElement.dataset.plLight = 'blue';
-    return { a: A.length, v: V.length, back() { A.forEach(a => { try { a.play(); } catch { } }); V.forEach(v => v.play().catch(() => { })); delete document.documentElement.dataset.plLight; } };
-  }
-  /** rain that hangs: every drop stands where it was when the silence was bought, a few glimmer; at the end it falls */
-  function rain(cv) {
-    const k = Math.min(2, devicePixelRatio || 1), W = cv.width = innerWidth * k, H = cv.height = innerHeight * k, c = cv.getContext('2d'), N = Math.round(Math.min(420, innerWidth * innerHeight / 2100)), R = []; for (let i = 0; i < N; i++) { const z = rnd(.25, 1) ** 1.6; R.push({ x: rnd(W), y: rnd(-H * .1, H), z, l: (10 + 46 * z) * k * rnd(.7, 1.3), a: .10 + .5 * z }); }
-    const g = c.createLinearGradient(0, 0, 0, 1); g.addColorStop(0, 'rgba(190,212,255,0)'); g.addColorStop(1, 'rgba(214,228,255,1)');
-    const draw = (dy, len = 1) => { c.clearRect(0, 0, W, H); for (const d of R) { const y = (d.y + dy * (0.4 + d.z) + H * .1) % (H * 1.1) - H * .1, l = d.l * len; c.setTransform((.7 + 1.5 * d.z) * k, 0, 0, l, d.x, y); c.globalAlpha = d.a; c.fillStyle = g; c.fillRect(-.5, 0, 1, 1); c.setTransform(1, 0, 0, 1, 0, 0); if (d.z > .55) { c.globalAlpha = d.a * .9; c.fillStyle = '#EAF1FF'; c.beginPath(); c.arc(d.x, y + l, (.8 + 1.3 * d.z) * k, 0, 7); c.fill(); } } };
-    return { N, H, draw };
-  }
-
-  async function buy() {
-    if (run || dead || !stage.take('silence')) return; S.wake(); const q = life(); run = q; const back = document.activeElement, before = freeze(D.root), light = street();
-    const last = +(visit.get('silence.n') || -1); let i = last < 0 ? Math.floor(Math.random() * pool.length) : (last + 1 + Math.floor(Math.random() * 3)) % pool.length; if (i === last) i = (i + 1) % pool.length; visit.set('silence.n', i); const s = pool[i];
-    const cv = el('canvas.sl-rain', { 'aria-hidden': 'true' }), num = el('span.sl-count', { 'aria-hidden': 'true', text: secs }), post = el('p.sl-post', { role: 'status' }), line = el('figure.sl-line', {}, el('blockquote', {}, clauses(s[L] || s[0], L)), L ? el('p.sl-orig', { lang: 'en', text: s[0] }) : null, el('figcaption', {}, el('b', { text: L ? `${s[3]}心想` : `${s[2]} thinks` }), L ? `，${s[5]} ${s[6]}` : `, ${s[4].toLowerCase()}, ${s[6]}`)), dark = el('div.sl-dark', { 'data-pl': 'quiet', 'aria-hidden': 'true' }), stop = el('button.sl-stop', { type: 'button', text: T.stop[L], on: { click: () => q.hurry() } });
-    const over = el('div.sl-front', { 'data-pl': 'quiet', role: 'dialog', 'aria-modal': 'true', 'aria-label': T.buy[L], lang: L ? 'zh-CN' : 'en' }, cv, line, num, post, stop), f2 = follow(over);
-    const no = e => e.preventDefault(), keys = e => { if (e.key === 'Escape') { e.preventDefault(); q.hurry(); } else if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', 'Tab', ' '].includes(e.key)) { if (e.key === ' ' && document.activeElement === stop) return; e.preventDefault(); if (e.key === 'Tab') stop.focus(); } };
-    document.body.append(dark, over); over.addEventListener('wheel', no, { passive: false }); over.addEventListener('touchmove', no, { passive: false }); addEventListener('keydown', keys, true); light.show(); stop.focus({ preventScroll: true }); const r = rain(cv); r.draw(0);
-    const speak = async t => { post.textContent = ''; post.append(el('b', { text: T.posts[L] }), t); post.classList.add('there'); }; tell('silence', { on: true }); S.hush(); void over.offsetWidth; dark.classList.add('there'); over.classList.add('there'); light.lamps.forEach(l => l.set('blue')); tell('light', { color: 'blue', at: 1 }); speak(T.bought[L]);
-    const t0 = performance.now(); let raf = 0, quietAt = 2600, shown = secs; q.wait(quietAt).then(() => post.classList.remove('there')); q.wait(1500).then(() => line.classList.add('there'));
-    const tick = now => { const t = (now - t0) / 1000, left = Math.max(0, Math.ceil(secs - t)); if (left !== shown) { shown = left; num.textContent = left; } if (run === q && !q.quick) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick);
-    q.clean = () => { cancelAnimationFrame(raf); before.back(); light.gone(); done(); };
-    await q.wait(secs * 1000); cancelAnimationFrame(raf); num.textContent = q.quick ? shown : 0; if (dead) return; q.calm();
-    /* time is up: the street says so, politely, and everything falls */
-    S.wake(); S.chime(true); line.classList.remove('there'); dark.classList.remove('there'); speak(T.end[L]); over.classList.add('falls'); S.drop(0); const t1 = performance.now(), fall = now => { const t = (now - t1) / 1000; r.draw(calm() ? t * 60 : r.H * (t * .4 + t * t * 1.5), 1 + Math.min(2, t * 2)); if (t < 1.7 && !dead) requestAnimationFrame(fall); }; requestAnimationFrame(fall);
-    before.back(); light.rest(q); over.classList.add('ends'); await q.wait(2900); if (dead) return; over.classList.remove('there'); await new Promise(r2 => setTimeout(r2, calm() ? 0 : 450)); if (!dead) done(); function done() { f2(); dark.remove(); over.remove(); removeEventListener('keydown', keys, true); run = null; stage.leave('silence'); tell('silence', { on: false }); back?.isConnected && back.focus?.({ preventScroll: true }); }
-  }
-  return { setLang(l) { L = zh(l) ? 1 : 0; text(); }, buy, unmount() { dead = true; const q = run; q?.clean?.(); q?.end(); free(); win.remove(); } };
-}
-
-return { get mount() { return mount; } };
-})();
-/* debt/debt.js */
-M["debt/debt.js"] = (() => {
-// DEBT. Where other pages ask about cookies, the arm rental says good evening. It goes away politely and never comes twice.
-// mount(element, { lang, depth, data }) -> { setLang, setDepth, show, unmount }
-// data (all of it may be missing): after = ms until it comes (5000; 0 = only by show()), always = true for trying it out, stay = ms until it leaves by itself (30000)
-const { el, css, calm, clauses, follow, zh, rnd, tell, stage } = M["lib/base.js"];
-const S = M["lib/sound.js"];
-
-const T = {
-  from: ['Arm rental', '手臂租赁'], hello: ['Good evening! Forty-one days overdue.', '晚上好！您已逾期四十一天。'], due: ['DUE', '应还'], later: ['Pay later', '以后再付'], excuse: ["Isn’t that an advert?", "这不就是广告吗"], small: ["No cookies on this page. Only this.", "本页没有广告，只有这个。"],
-  a: { later: ['Wonderful! Forty-two days tomorrow. Sleep well.', '太好了！明天就是第四十二天。祝您睡个好觉。'], advert: ['It is! The whole street has them. Please enjoy this free sample.', '没错！满大街都是。请享用本次免费试用。'], gone: ['No answer. We quite understand. Good night.', '无人应答。我们完全理解。晚安。'] },
-  deep: ['Night 1, second 27: the rental says this out of Sunday’s wrist, and his steel fingers open by themselves. That sentence is ours. What he made of it five seconds later is his: “That’s an advert, the whole street has them!”', '第一夜第 27 秒，租赁公司从 Sunday 的手腕里说出这句话，他的钢手指自己弹开了。这句话是我们写的。五秒后他怎么圆，是他自己的：“那声音是广告，满大街都是！”']
-};
-const KEY = 'play.debt', known = () => { try { return !!localStorage.getItem(KEY); } catch { return false; } }, note = () => { try { localStorage.setItem(KEY, '1'); } catch { } };
-
-function mount(element, opt = {}) {
-  const D = opt.data || {}; let L = zh(opt.lang) ? 1 : 0, deep = opt.depth === 'deep', dead = false, there = false, said = '', sum = 8200, t = 0, t2 = 0;
-  const from = el('p.db-from'), hello = el('h2.db-hello'), num = el('b.db-num'), due = el('span.db-due'), b1 = el('button.db-later', { type: 'button', on: { click: () => answer('later') } }), b2 = el('button.db-advert', { type: 'button', on: { click: () => answer('advert') } }), small = el('small.db-small'), say = el('p.db-say', { role: 'status' }), more = el('p.db-deep');
-  const box = el('aside.db', { 'data-pl': 'debt' }, el('div.db-plate', {}, from, hello, el('p.db-sum', {}, num, due)), el('div.db-do', {}, b1, b2), small, say, more), free = follow(box);
-  const n = v => v.toLocaleString('en-US'), text = () => { box.lang = L ? 'zh-CN' : 'en'; box.setAttribute('aria-label', T.from[L]); from.textContent = T.from[L]; hello.replaceChildren(...clauses(T.hello[L], L, true)); num.textContent = n(sum); due.textContent = T.due[L]; b1.textContent = T.later[L]; b2.textContent = T.excuse[L]; small.textContent = T.small[L]; say.replaceChildren(...(said ? clauses(T.a[said][L], L, true) : [])); more.textContent = deep && said ? T.deep[L] : ''; };
-  const room = () => document.documentElement.style.setProperty('--play-bottom', there && innerWidth < 760 ? box.offsetHeight + 14 + 'px' : '0px');
-  css(new URL('debt.css', new URL("play/debt/debt.js", ROOT).href)).then(() => { if (!dead && D.after !== 0 && (D.always || !known())) t = setTimeout(show, D.after ?? 5000); });
-
-  function show() { clearTimeout(t); if (dead || there) return; if (stage.busy || document.hidden) { t = setTimeout(show, 3000); return; } there = true; note(); text(); document.body.append(box); void box.offsetWidth; box.classList.add('there'); room(); if (S.ok()) S.chime(); tell('debt', { on: true }); t = setTimeout(() => answer('gone'), D.stay ?? 30000); }
-  function answer(k) {
-    if (said) return; clearTimeout(t); said = k; if (k !== 'gone') { S.wake(); S.chime(k === 'later'); } box.classList.add('db-said', 'db-is-' + k); text(); room();
-    if (k === 'later') { let i = 0; const up = () => { if (i++ >= 41 || dead) return; sum++; num.textContent = n(sum); if (i % 2) S.key(); t2 = setTimeout(up, 34 + i); }; t2 = setTimeout(up, 350); }          // a day costs one more
-    if (k === 'advert') adverts(); t = setTimeout(leave, k === 'gone' ? 2600 : deep ? 14000 : 4600);
-  }
-  /** the whole street has them */
-  function adverts() {
-    const all = el('div.db-all', { 'data-pl': 'debt', 'aria-hidden': 'true' }), N = innerWidth < 700 ? 9 : 16; for (let i = 0; i < N; i++) { const a = el('i', { style: { left: (i % 3 + .5) * 33.300 + rnd(-13, 13) + '%', top: (Math.floor(i / 3) + .5) * (300 / N) + rnd(-7, 7) + '%', '--r': rnd(-13, 13) + 'deg', '--s': rnd(.72, 1.25) } }, el('b', { text: '8,200' }), T.due[L]); all.append(a);
-      const at = 120 + i * 62, on = `translate(-50%,-50%) rotate(var(--r)) scale(var(--s))`; if (calm()) a.animate([{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 3400, delay: at, fill: 'both' }); else { a.animate([{ transform: on + ' scale(1.7)', opacity: 0 }, { transform: on, opacity: 1 }], { duration: 130, delay: at, fill: 'both', easing: 'cubic-bezier(.2,.9,.2,1)' }); a.animate([{ transform: on }, { transform: `translate(-50%,120vh) rotate(${rnd(-70, 70)}deg) scale(var(--s))` }], { duration: rnd(620, 950), delay: 2350 + rnd(500), fill: 'forwards', easing: 'cubic-bezier(.5,0,.9,.5)' }); } setTimeout(() => S.thud(), at); }
-    document.body.append(all); setTimeout(() => all.remove(), 4300);
-  }
-  function leave() { there = false; box.classList.remove('there'); room(); setTimeout(() => box.remove(), 600); tell('debt', { on: false }); }
-  return { setLang(l) { L = zh(l) ? 1 : 0; text(); room(); }, setDepth(d) { deep = d === 'deep'; text(); room(); }, /** now */ show, unmount() { dead = true; clearTimeout(t); clearTimeout(t2); there = false; room(); free(); box.remove(); document.querySelectorAll('.db-all').forEach(x => x.remove()); } };
-}
-
-return { get mount() { return mount; } };
-})();
-window.PLAY = Object.fromEntries(["heads", "client", "pickup", "silence", "debt"].map(n => [n, M[n + '/' + n + '.js']])); })();
+window.PLAY = Object.fromEntries(["heads", "client", "pickup"].map(n => [n, M[n + '/' + n + '.js']])); })();

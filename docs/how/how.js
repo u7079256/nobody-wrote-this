@@ -31,6 +31,11 @@
     li.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); let i = k + d; while (i > 0 && i < n.length - 1 && !n[i]) i += d; if (n[i]) show(i); });
   });
 
+  /* a program in colours: what the language says, names, numbers, what is done, a note */
+  const KW = new Set('def while for in if else elif not and or return break continue pass True False None is lambda'.split(' ')), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const paint = s => { let o = '', i = 0; const R = /(#[^\n]*)|('[^'\n]*'|"[^"\n]*")|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b(?=(\()?)/g; for (let m; (m = R.exec(s));) { const c = m[1] ? 'cc' : m[2] ? 'cs' : m[3] ? 'cn' : KW.has(m[4]) ? 'kw' : m[5] ? 'cf' : ''; o += esc(s.slice(i, m.index)) + (c ? `<span class="${c}">${esc(m[0])}</span>` : esc(m[0])); i = m.index + m[0].length; } return o + esc(s.slice(i)); };
+  $$('.src code').forEach(c => { c.innerHTML = paint(c.textContent); });
+
   /* whoever has seen the ending on the first page sees here, too, what belongs behind it */
   try { if (localStorage.getItem('nwt-seen')) $$('[data-after]').forEach(e => { e.hidden = false; }); } catch { }
 })();

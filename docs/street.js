@@ -42,11 +42,12 @@ $$('.motion').forEach(b => b.onclick = () => { const m = STREET.calm ? 'on' : 'c
 function motionMarks() { $$('.motion').forEach(b => b.setAttribute('aria-pressed', String(!STREET.calm))); } motionMarks();
 
 /* ---------- the lamp post has the colour of the place that stands in the middle; a toy of the street may take it over ---------- */
-const LAMPS = $$('[data-light]').filter(e => e !== H); let taken = null, light = 'white';
+const LAMPS = $$('[data-light]').filter(e => e !== H); let taken = null, light = '';
+const LIGHT_OF = { white: 'cyan', gold: 'magenta', blue: 'violet' };                    /* cyan, magenta, violet, red; the old names go on working */
 const PLACES = $$('#page>header, #page section[id]'); let at = '';
-function lampNow() { const mid = innerHeight * .52; let c = 'white', w = ''; for (const e of LAMPS) { const r = e.getBoundingClientRect(); if (r.top < mid && r.bottom > mid && r.height && r.left < innerWidth * .6 && r.right > innerWidth * .4) c = e.dataset.light; } for (const e of PLACES) { const r = e.getBoundingClientRect(); if (r.top < innerHeight * .8 && r.bottom > innerHeight * .2) w = e.id; } if (w !== at) H.dataset.at = at = w; setLight(taken || c); }
-function setLight(c) { if (c === light) return; light = c; H.dataset.light = c; const p = $('#post'); if (p && !STREET.calm) { p.classList.remove('turns'); void p.offsetWidth; p.classList.add('turns'); } if (window.RAIN) RAIN.color(LIGHT[c]); STREET.say('light', c); }
-const LIGHT = { red: '255,96,106', gold: '255,214,130', blue: '160,186,255' };
+function lampNow() { const mid = innerHeight * .52; let c = 'cyan', w = ''; for (const e of LAMPS) { const r = e.getBoundingClientRect(); if (r.top < mid && r.bottom > mid && r.height && r.left < innerWidth * .6 && r.right > innerWidth * .4) c = e.dataset.light; } for (const e of PLACES) { const r = e.getBoundingClientRect(); if (r.top < innerHeight * .8 && r.bottom > innerHeight * .2) w = e.id; } if (w !== at) H.dataset.at = at = w; setLight(taken || c); }
+function setLight(c) { c = LIGHT_OF[c] || c; if (c === light) return; const first = !light; light = c; H.dataset.light = c; const p = $('#post'); if (p && !first && !STREET.calm) { p.classList.remove('turns'); void p.offsetWidth; p.classList.add('turns'); } if (window.RAIN) RAIN.color(LIGHT[c]); STREET.say('light', c); }
+const LIGHT = { cyan: '190,240,248', magenta: '255,176,214', violet: '186,178,255', red: '255,96,106' };
 let lampTick = 0; addEventListener('scroll', () => { H.classList.add('walk'); H.classList.toggle('off', scrollY > 24); if (!lampTick) lampTick = requestAnimationFrame(() => { lampTick = 0; lampNow(); if (!STREET.calm) H.style.setProperty('--far', (-Math.min(6, scrollY / Math.max(1, H.scrollHeight - innerHeight) * 6)).toFixed(2) + 'vh'); }); }, { passive: true }); setTimeout(lampNow, 0); $$('.steps').forEach(s => s.addEventListener('scroll', lampNow, { passive: true }));
 document.addEventListener('play:light', e => { taken = e.detail && e.detail.color || null; lampNow(); });
 /* pictures run only while they are seen */
@@ -71,7 +72,7 @@ new IntersectionObserver(([e]) => H.classList.toggle('past', !e.isIntersecting),
 
 /* ---------- rain: it falls on the things of the page and breaks there ---------- */
 var RAIN = (() => {
-  const c = $('#rain'); if (!c) return null; const x = c.getContext('2d'); let W, Q, D, drops = [], bits = [], roofs = [], last = 0, on = false, col = '226,236,240';
+  const c = $('#rain'); if (!c) return null; const x = c.getContext('2d'); let W, Q, D, drops = [], bits = [], roofs = [], last = 0, on = false, col = '190,240,248';
   const R = Math.random, make = first => { const z = R(); return { x: R() * W * 1.12, y: first ? R() * Q : -40 - R() * Q * .5, v: (760 + 900 * z) * D, l: (9 + 24 * z) * D, a: .05 + .17 * z * z, z }; };
   function size() { D = Math.min(devicePixelRatio || 1, 1.5); W = c.width = innerWidth * D | 0; Q = c.height = innerHeight * D | 0; const n = Math.min(170, 40 + innerWidth * innerHeight / 7600) * (STREET.calm ? .34 : 1) | 0; drops = Array.from({ length: n }, () => make(true)); look(); }
   function look() {                                           // what lies in the way: [left, right, top] of everything that says data-wet
@@ -97,7 +98,7 @@ var RAIN = (() => {
   }
   const go = v => { if (v && !on) { on = true; last = performance.now(); dirty = true; requestAnimationFrame(frame); } else if (!v) on = false; };
   size(); go(true); document.addEventListener('visibilitychange', () => go(!document.hidden));
-  STREET.on('motion', size); return { color(c2) { col = c2 || '226,236,240'; }, go };
+  STREET.on('motion', size); return { color(c2) { col = c2 || '190,240,248'; }, go };
 })();
 
 /* eleven seconds of six heads, as fast as they were: left of the white line it has happened */
@@ -179,7 +180,38 @@ addEventListener('DOMContentLoaded', () => {
 /* six heads on a telephone: the panel that opens stands under the bar, wherever the finger was */
 document.addEventListener('click', e => { const f = e.target.closest('.hd-face'); if (!f || innerWidth >= 760) return; setTimeout(() => { const h = f.closest('.hd'), s = h && h.querySelector('.hd-stage'); if (!s || !h.classList.contains('has')) return; const t = s.getBoundingClientRect().top - 60; if (t < 0 || t > innerHeight * .3) scrollBy({ top: t, behavior: STREET.calm ? 'auto' : 'smooth' }); }, 90); });
 
-/* the main page: somebody on strings, the stickers, the six cards, the wall that can be sent on */
+/* the main page: the stage, somebody on strings, the stickers, the six cards, the wall that can be sent on */
+
+/* ---------- THE STAGE: ring/ itself inside this page (ring/embed.js, RingPart: it brings its own switch, its bar and its height along). It comes when somebody walks towards it, never with the first screen. Here: the four nights under it ---------- */
+(() => {
+  const sec = $('#night'), box = $('#stage'); if (!sec || !box) return; const knobs = $$('[data-night]', sec), wait = $('.n-wait span', box), full = $('.n-full a', sec);
+  let part = null, asked = false, night = 'n01', due = null, since = 0, was = false, eye = 0;
+  const live = () => { try { return part.frame.contentWindow.RINGPAGE.live; } catch { return null; } }, name = id => { const n = 1 + ['n01', 'n03', 'n05', 'n07'].indexOf(id); return STREET.zh ? `第${'一二三四'[n - 1]}夜马上就来` : `Night ${n} is coming up`; };
+  const mark = () => knobs.forEach(k => { const n = k.dataset.night; k.setAttribute('aria-pressed', String(n === (due || night))); k.classList.toggle('is-due', !!due && n === due); });
+  /* somebody pressed: the picture says so in the same moment, the stage follows as soon as the night is there */
+  function call(n) { due = n; since = performance.now(); wait.textContent = name(n); box.dataset.state = 'coming'; mark(); clearTimeout(eye); look(); }
+  function look() { if (!due) return; const l = live(), t = performance.now() - since; if (l ? l.id === due && t > 260 && (!l.v || l.v.readyState > 1 || t > 7000) : t > 7000) { night = due; due = null; box.dataset.state = 'on'; mark(); return; } eye = setTimeout(look, 90); }
+  /* the heading goes with the switch: what they hid is dark while only the video is shown */
+  const seen = v => { v = v === 'plain' ? 'plain' : 'inside'; if (sec.dataset.view === v) return; sec.dataset.view = v; clearTimeout(seen.t); sec.classList.toggle('catches', v === 'inside' && !STREET.calm); seen.t = setTimeout(() => sec.classList.remove('catches'), 900); };
+  try { if (localStorage.getItem('nwt-stage') === 'plain') sec.dataset.view = 'plain'; } catch { }
+  const news = (what, v) => { if (what === 'mode') seen(v); if (what === 'night' && !due) { night = v; mark(); } };
+  function make() {
+    if (asked) return; asked = true; call(due || night); const s = document.createElement('script'); s.src = 'ring/embed.js'; s.onerror = () => { asked = false; due = null; box.dataset.state = 'far'; mark(); };
+    s.onload = () => { const n = due || night; part = STREET.stage = RingPart(box, { part: 'stage', night: n, mode: 'inside', auto: STREET.calm ? 0 : 1, lang: STREET.zh ? 'zh' : 'en', now: 1, on: news }); if (window.FILM && FILM.on) { was = true; part.stop(); } }; document.head.append(s);
+  }
+  addEventListener('scroll', () => { if (!asked && box.getBoundingClientRect().top < innerHeight * 1.7) make(); }, { passive: true });
+  $$('a[href="#night"]').forEach(a => ['pointerover', 'touchstart', 'focus', 'click'].forEach(n => a.addEventListener(n, make, { passive: true })));
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); make(); } }, { threshold: .08 }).observe(box);
+  knobs.forEach(k => { k.onclick = () => {
+    const n = k.dataset.night; if (part) { call(n); part.go({ night: n, t: 0, who: k.dataset.who }); } else { night = n; if (asked) call(n); else make(); }
+    const top = box.getBoundingClientRect().top - (parseFloat(getComputedStyle(box).scrollMarginTop) || 0); if (Math.abs(top) > 60) scrollBy({ top, behavior: STREET.calm ? 'auto' : 'smooth' });
+  }; });
+  /* the large room opens at the same night, the same second, the same head */
+  for (const n of ['pointerdown', 'focus', 'click']) full.addEventListener(n, () => { if (part) full.setAttribute('href', part.href()); });
+  /* while a film plays the stage stands still */
+  document.addEventListener('film:open', () => { const l = live(); was = !!part && (!l || l.on); if (part) part.stop(); }); document.addEventListener('film:close', () => { if (was && part && !STREET.calm) part.play(); });
+  STREET.on('lang', l => { if (part) part.lang(l); if (due) wait.textContent = name(due); }); STREET.on('motion', m => { if (part) m === 'calm' ? part.stop() : part.play(); });
+})();
 
 /* ---------- strings that hang from a script, and somebody who cuts them. Whoever walks past without cutting sees them cut all the same ---------- */
 (() => {
@@ -228,10 +260,7 @@ document.addEventListener('play:pickup', e => { const q = $('#q-phone'); if (q &
 const HOMEPAGE = () => { const u = location.href.split(/[?#]/)[0]; return /^https?:/.test(u) ? new URL(STREET.zh ? 'zh.html' : './', u).href : u; }, sayOf = (b, n) => b.dataset[n + (STREET.zh ? 'Zh' : 'En')];
 const COPYLINE = async t => { try { await navigator.clipboard.writeText(t); return true; } catch { return false; } };
 (() => {
-  const b = $('.h-send'); if (!b) return; const s = $('span', b), cab = b.parentElement, go = $('.h-play', cab); let back = 0, was = s.innerHTML;
-  /* right beside the play button, however long the words on that are; where there is no room, above it */
-  const put = () => { const c = cab.getBoundingClientRect(), p = go.getBoundingClientRect(), w = b.offsetWidth; if (!p.width || !w) return; const room = c.right - p.right > w + 48; b.style.right = 'auto'; b.style.left = (room ? p.right - c.left + 28 : p.left - c.left - 6) + 'px'; b.style.bottom = c.bottom - (room ? p.top + p.height / 2 + b.offsetHeight / 2 : p.top - 26) + 'px'; };
-  const eye = new ResizeObserver(put); [cab, go, b].forEach(e => eye.observe(e)); if (document.fonts) document.fonts.ready.then(put);
+  const b = $('.h-send'); if (!b) return; const s = $('span', b), was = s.innerHTML; let back = 0;
   b.onclick = async () => {
     const t = `${sayOf(b, 'line')} ${HOMEPAGE()}`; if (navigator.share) try { await navigator.share({ text: t }); return; } catch (e) { if (e.name === 'AbortError') return; }
     if (!await COPYLINE(t)) { prompt('', t); return; } s.textContent = sayOf(b, 'done'); clearTimeout(back); back = setTimeout(() => { s.innerHTML = was; }, 3200);
@@ -273,7 +302,73 @@ const COPYLINE = async t => { try { await navigator.clipboard.writeText(t); retu
   };
 })();
 
-/* THE BAR (src/topbar.html): the sheet of a narrow window, the place one is in, language and motion inside the three rooms, the keyboard goes along to where a way leads, and Back finds the place again */
+/* THE WAY BACK: every link with data-back leads to the very place one left (ways.py makes them; anybody may use it: <a data-back href="../index.html">).
+   When the page it leads to lies behind this one in the same tab, the browser goes back to it, however many steps that are (places inside a page, a film that was opened, other rooms). The tab's history does not grow, so nobody walks in circles.
+   When it does not lie there (one came from outside), the link is a link: to the top, or to where that page was left last in this tab.
+   A stop of the history: its page, its film (the player lays one on top, src/player), its place. Kept in sessionStorage, one tab one list. */
+(() => {
+  if (window.top !== window) return;                                                                          // a part of a page inside another one
+  const H = document.documentElement, KEY = 'nwt-ways', page = u => { try { return new URL(u, location.href).pathname.replace(/index\.html$/, ''); } catch { return ''; } }, me = page(location.href);
+  const nav = window.navigation && navigation.entries && navigation.currentEntry ? navigation : null;             // newer browsers know their stops; for the others each one gets a number (history.state.nwt)
+  const read = () => { let W; try { W = JSON.parse(sessionStorage.getItem(KEY)); } catch { } W = W || {}; W.at = W.at || {}; W.last = W.last || {}; return W; }, write = W => { try { sessionStorage.setItem(KEY, JSON.stringify(W)); } catch { } };
+  const push = history.pushState, put = history.replaceState, num = () => { const s = history.state; return s && typeof s.nwt === 'number' ? s.nwt : null; };
+
+  /* this stop: its name in the list. A new one without a number gets it: how far it is from the first, also over pages that are not ours. From the fiftieth on the browser drops the oldest and the length stands still: off counts on */
+  function stop(W) {
+    if (nav) return nav.currentEntry ? nav.currentEntry.key : '';
+    let n = num(); if (n === null) {
+      if (history.length === 1) { W.at = {}; W.off = 0; } n = history.length - 1 + (W.off || 0); if (history.length >= 50 && W.now != null && n <= W.now) { W.off = (W.off || 0) + W.now + 1 - n; n = W.now + 1; }
+      for (const k of Object.keys(W.at)) if (+k >= n) delete W.at[k]; try { put.call(history, Object.assign({}, history.state, { nwt: n }), ''); } catch { }
+    }
+    W.now = n; return String(n);
+  }
+  /* the place on the page: how far down, and the nearest part of the page with its distance, for a page that has another length when one comes back (another language, pictures that have come) */
+  const parts = () => [...document.querySelectorAll('main :is(section,article,header,h1,h2,h3,[id]),#page :is(section,header,h1,h2,h3)')], top = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
+  const loose = e => { for (; e && e !== document.body; e = e.parentElement) if (/sticky|fixed/.test(getComputedStyle(e).position)) return true; return false; };
+  function place() {
+    const y = Math.round(scrollY), o = { y, h: H.scrollHeight, w: innerWidth }; if (y < 4) return o;
+    const L = parts(), line = y + innerHeight * .4, near = L.map((e, i) => e.offsetParent ? [Math.abs(top(e) - line), i] : null).filter(Boolean).sort((a, b) => a[0] - b[0]).slice(0, 12).find(([, i]) => !loose(L[i]));
+    if (near) { const e = L[near[1]]; o.i = near[1]; o.n = L.length; if (e.id) o.id = e.id; o.off = Math.round(top(e) - y); } return o;
+  }
+  const where = o => { if (o.y < 4 || o.off === undefined || o.w === innerWidth && Math.abs(H.scrollHeight - o.h) < 3) return o.y; const L = o.id ? null : parts(), e = o.id ? document.getElementById(o.id) : L.length === o.n ? L[o.i] : null; return e && e.offsetParent ? top(e) - o.off : o.y; };
+
+  /* before one leaves, and whenever a stop comes or changes */
+  /* measured while the page stands still, and at every press: in the moment in which it goes away a page may already be laid out differently (seen in Chrome with Chinese text: 64 px), and one would come back to the wrong line */
+  let good = null, rest = 0; addEventListener('scroll', () => { clearTimeout(rest); rest = setTimeout(() => { good = place(); }, 220); }, { passive: true });
+  function note(leave, now) { const W = read(), k = stop(W); if (!k) return; const s = W.at[k] = W.at[k] || {}; s.p = me; s.f = history.state && history.state.film ? 1 : 0; if (leave) { if (now || !good || good.y !== Math.round(scrollY) || good.w !== innerWidth) good = place(); s.o = W.last[me] = good; } const K = Object.keys(W.at); for (const x of K.slice(0, Math.max(0, K.length - 90))) delete W.at[x]; write(W); }
+  history.pushState = function (s, t, u) { note(true); if (s && s.nwt != null) { s = Object.assign({}, s); delete s.nwt; } push.call(history, s, t, u); note(); };
+  history.replaceState = function (s, t, u) { const n = num(); put.call(history, n === null ? s : Object.assign({}, s, { nwt: n }), t, u); note(); };
+  addEventListener('hashchange', () => note()); addEventListener('popstate', () => note(), true); let away = false;
+  addEventListener('pagehide', () => { if (!away) note(true); away = true; }); document.addEventListener('visibilitychange', () => { if (document.hidden && !away) note(true); });        // between leaving and coming back a page out of the memory may stand at the top for a moment: that is no place to remember
+
+  /* one has come: by the browser's way back, by ours, or by a link that is a way back. The page is held at the place while its parts still grow, until somebody touches it */
+  let held = 0;
+  function hold(o) {
+    const me = ++held, off = () => { if (held === me) held++; }, t0 = performance.now(); for (const k of ['wheel', 'touchstart', 'pointerdown', 'mousedown', 'keydown']) addEventListener(k, off, { once: true, passive: true, capture: true });
+    let end = t0 + 2600; if (document.readyState !== 'complete') { end = t0 + 9000; addEventListener('load', () => { end = performance.now() + 1600; }, { once: true }); }
+    const step = () => { if (held !== me) return; if (!H.classList.contains('film-on')) { const y = Math.max(0, Math.min(where(o), H.scrollHeight - innerHeight)); if (Math.abs(scrollY - y) > 2) scrollTo({ top: y, behavior: 'instant' }); } if (performance.now() < end) setTimeout(step, 80); }; step();
+  }
+  function come(again) {
+    const W = read(), k = stop(W), due = W.due, s = W.at[k]; delete W.due; write(W); let type = ''; try { type = performance.getEntriesByType('navigation')[0].type; } catch { }
+    const o = due && due.p === me && Date.now() - due.t < 60000 ? W.last[me] : again || type === 'back_forward' ? s && s.p === me && s.o : null; note(); if (o) hold(o);
+  }
+  addEventListener('pageshow', e => { if (e.persisted) come(true); away = false; }); come(false);
+
+  /* the stops of this tab before this one, the nearest first */
+  function before() {
+    if (nav) return nav.entries().slice(0, nav.currentEntry.index).reverse().map(e => ({ k: e.key, p: page(e.url), go: () => { const r = nav.traverseTo(e.key); for (const x of ['committed', 'finished']) if (r[x]) r[x].catch(() => { }); } }));
+    const W = read(), n = +stop(W); return Object.keys(W.at).map(Number).filter(k => k < n).sort((a, b) => b - a).map(k => ({ k: String(k), p: W.at[k].p, go: () => history.go(k - n) }));
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; note(true, true);
+    if (a.dataset.back === undefined || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target) return;
+    const to = page(a.href), W = read(), s = before().find(b => b.p === to && !(W.at[b.k] || {}).f), link = () => { if (!a.hash) { const W = read(); W.due = { p: to, t: Date.now() }; write(W); } };
+    if (!s) { link(); return; }
+    e.preventDefault(); let gone = false; addEventListener('pagehide', () => { gone = true; }, { once: true }); s.go(); setTimeout(() => { if (!gone) { link(); location.href = a.href; } }, 3000);      // a browser that does not go: the link does
+  }, true);
+})();
+
+/* THE BAR (src/topbar.html; the way back at its left: 9_back.js): the sheet of a narrow window, the place one is in, language and motion inside the three rooms, the keyboard goes along to where a way leads, and Back finds the place again */
 (() => {
   const H = document.documentElement, bar = document.getElementById('topbar'); if (!bar) return;
   const $ = s => bar.querySelector(s), more = $('.tb-more'), menu = $('.tb-menu'), lang = $('.tb-lang'), motion = $('.motion'), room = bar.classList.contains('tb-room');
@@ -288,7 +383,7 @@ const COPYLINE = async t => { try { await navigator.clipboard.writeText(t); retu
   more.addEventListener('click', e => { if (e.target.closest('a')) open(false); });
 
   /* where one is: the way that leads to the part in the middle of the window is lit */
-  const ways = [...more.querySelectorAll('a')], here = () => { let to = H.dataset.way || (document.body.matches('.how,.room') ? 'how' : ''); if (!to && !room) for (const a of ways) { const e = a.pathname === location.pathname && a.hash && document.getElementById(a.hash.slice(1)); if (!e) continue; const r = e.getBoundingClientRect(); if (r.top < innerHeight * .5 && r.bottom > innerHeight * .5) to = a.dataset.to; } for (const a of ways) if ((a.dataset.to === to) !== a.hasAttribute('aria-current')) a.toggleAttribute('aria-current', a.dataset.to === to); };
+  const ways = [...more.querySelectorAll('a[data-to]')], here = () => { let to = H.dataset.way || (document.body.matches('.how,.room') ? 'how' : ''); if (!to && !room) for (const a of ways) { const e = a.pathname === location.pathname && a.hash && document.getElementById(a.hash.slice(1)); if (!e) continue; const r = e.getBoundingClientRect(); if (r.top < innerHeight * .5 && r.bottom > innerHeight * .5) to = a.dataset.to; } for (const a of ways) if ((a.dataset.to === to) !== a.hasAttribute('aria-current')) a.toggleAttribute('aria-current', a.dataset.to === to); };
   let due = 0; addEventListener('scroll', () => { if (!due) due = setTimeout(() => { due = 0; here(); }, 120); }, { passive: true }); new MutationObserver(here).observe(H, { attributes: true, attributeFilter: ['data-way'] }); setTimeout(here, 0);
 
   /* a way inside the page: the keyboard goes along, to the heading of the place. After Back, and when a page is opened at a place, the place is found again once everything stands */

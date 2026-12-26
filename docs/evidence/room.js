@@ -3,6 +3,11 @@
   document.addEventListener('click', e => { const b = e.target.closest('.more'); if (b) b.parentElement.classList.add('open'); const s = e.target.closest('.see'); if (s) s.parentElement.classList.toggle('open'); });
   const press = (bs, on) => bs.forEach(b => b.setAttribute('aria-pressed', String(on(b))));
 
+  /* a program in colours: what the language says, names, numbers, what is done, a note */
+  const KW = new Set('def while for in if else elif not and or return break continue pass True False None is lambda'.split(' ')), esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const paint = s => { let o = '', i = 0; const R = /(#[^\n]*)|('[^'\n]*'|"[^"\n]*")|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b(?=(\()?)/g; for (let m; (m = R.exec(s));) { const c = m[1] ? 'cc' : m[2] ? 'cs' : m[3] ? 'cn' : KW.has(m[4]) ? 'kw' : m[5] ? 'cf' : ''; o += esc(s.slice(i, m.index)) + (c ? `<span class="${c}">${esc(m[0])}</span>` : esc(m[0])); i = m.index + m[0].length; } return o + esc(s.slice(i)); };
+  $$('pre.code:not(.told) code, .lines code').forEach(c => { if (!c.children.length) c.innerHTML = paint(c.textContent); });
+
   /* ---------- the programs ---------- */
   const whose = $$('[data-w]'), when = $$('[data-m]');
   if (whose.length) {

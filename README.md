@@ -1,6 +1,8 @@
 <p align="center"><a href="https://u7079256.github.io/nobody-wrote-this/"><img src=".github/art/header.svg" width="100%" alt="NOBODY WROTE THIS. A wet street at night. Four people stand on the crossing with their backs to us and look at the neon sign."></a></p>
 
-<p align="center"><b>Cyberpunk 2077 is running. Nobody is playing.<br>We put six AIs into it, gave each of them a secret, and pressed record.<br>Nobody wrote what they said.</b></p>
+<h1 align="center">SIX SECRETS. NO SCRIPT.</h1>
+
+<p align="center"><b>Cyberpunk 2077 is running, and nobody is playing.</b><br>Six AIs play six people, each with something to hide.<br>Nobody wrote what they say, but you can read their minds.</p>
 
 <p align="center"><a href="https://u7079256.github.io/nobody-wrote-this/ring/"><img src=".github/art/watch_en.jpg" width="80%" alt="LET IT RING. The six walk side by side towards us out of the steam. Watch, 5 minutes, sound on."></a></p>
 
