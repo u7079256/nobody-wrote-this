@@ -94,7 +94,7 @@ hand_over('up', person('Sunday'))
 
 想看得更细，有一整页：[怎么做到的](https://u7079256.github.io/nobody-wrote-this/how/?lang=zh)。
 
-不信？那正好。[他们说过、想过、打算过、做过、写过的](https://u7079256.github.io/nobody-wrote-this/evidence/?lang=zh)，四个晚上，一秒一秒都在。你来挑一整夜，看能不能找出一句有人替他们写的话。我们跟他们说过的每一个字，六个人的完整设定、规矩、2924 次提问的原文，都锁在一个文件夹里。想看，[来申请](https://drive.google.com/drive/folders/1BewAMKQSY0Wt6DxRA0LSG0NxM0x967jE)，写一句你是谁、想拿它做什么。我们每封都看。
+不信？那正好。[他们说过、想过、打算过、做过、写过的](https://u7079256.github.io/nobody-wrote-this/evidence/?lang=zh)，四个晚上，一秒一秒都在。你来挑一整夜，看能不能找出一句有人替他们写的话。我们跟他们说过的每一个字，六个人的完整设定、规矩、2924 次提问的原文，都锁在一个文件夹里。想看，[来申请](https://drive.google.com/drive/folders/1BewAMKQSY0Wt6DxRA0LSG0NxM0x967jE)，选“查看者”，写一句你是谁、想拿它做什么。我们每封都看。
 
 ## 带点东西走
 

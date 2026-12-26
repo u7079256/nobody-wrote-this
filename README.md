@@ -92,7 +92,7 @@ There are more, each with its night and its second: [things nobody wrote](https:
 
 There is a whole page about it: [how it works](https://u7079256.github.io/nobody-wrote-this/how/).
 
-If you do not believe it, good: [everything the six said, thought, planned, did and wrote](https://u7079256.github.io/nobody-wrote-this/evidence/), four nights, second by second. Read a whole night. Find one line that somebody wrote for them. What we told them, the six cards in full, the rules and all 2,924 questions word for word, is in a locked folder. [Ask for access](https://drive.google.com/drive/folders/1BewAMKQSY0Wt6DxRA0LSG0NxM0x967jE) and write who you are and what you want to do with it. We read every request.
+If you do not believe it, good: [everything the six said, thought, planned, did and wrote](https://u7079256.github.io/nobody-wrote-this/evidence/), four nights, second by second. Read a whole night. Find one line that somebody wrote for them. What we told them, the six cards in full, the rules and all 2,924 questions word for word, is in a locked folder. [Ask for access](https://drive.google.com/drive/folders/1BewAMKQSY0Wt6DxRA0LSG0NxM0x967jE) as a viewer and write who you are and what you want to do with it. We read every request.
 
 ## Take something with you
 
