@@ -9,7 +9,7 @@
 /* one writes on the card itself */
 .cl-name{position:absolute;left:var(--x,9%);top:var(--y,48cqw);width:var(--w,81%);transform:rotate(var(--turn,-.055rad)) translateY(-58%);transform-origin:0 50%;appearance:none;border:0;border-radius:0;background:none;margin:0;padding:0 0 0 .04em;color:#1c1a22;font:800 calc(var(--z,.1)*100cqw)/1.1 var(--play-shout);outline:0;caret-color:#E3142B;z-index:3}
 .cl-name::placeholder{color:#6d6a75;opacity:1;font-size:.84em}.cl-name:focus::placeholder{opacity:.45}.is-lit .cl-name,.sparks .cl-name{visibility:hidden}
-.cl-scene:focus-within{outline:3px solid var(--play-gold);outline-offset:3px}.is-lit .cl-scene:focus-within{outline:0}
+.cl-scene:focus-within{outline:3px solid var(--play-gold);outline-offset:3px}.cl-name:focus{box-shadow:0 5px 0 -1px #E9A800}.is-lit .cl-scene:focus-within{outline:0}
 .cl-pulse{position:absolute;z-index:4;left:-10%;right:-10%;top:-6%;height:84%;background:radial-gradient(closest-side,rgba(214,238,255,.5),transparent);opacity:0;pointer-events:none;mix-blend-mode:screen}.is-lit .cl-pulse{animation:cl-heart 1.05s ease-out infinite}@keyframes cl-heart{0%{opacity:0}8%{opacity:.5}20%{opacity:.12}30%{opacity:.36}64%,100%{opacity:0}}
 .cl.play-calm.is-lit .cl-pulse{animation:cl-soft 4.2s ease-in-out infinite}@keyframes cl-soft{50%{opacity:.22}}
 .cl-side{position:relative;display:grid;gap:12px;align-content:center;justify-items:start}
@@ -18,6 +18,6 @@
 .cl button{text-align:center;appearance:none;border:0;border-radius:.44em;cursor:pointer;min-height:50px;padding:0 22px;font:800 21px/1 var(--play-shout);letter-spacing:.02em;-webkit-tap-highlight-color:transparent}.cl button:focus-visible,.cl-kin:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .cl-go,.cl-send{background:var(--play-gold);color:#130d02}.cl-save,.cl-wide,.cl-again{background:#25222f;color:#fff}.cl-hint{font:600 17px/1.2 var(--play-shout);color:#b8b1c4;letter-spacing:.02em}.cl-say{font:600 24px/1.22 var(--play-shout);color:#fff;min-height:1.22em}.cl-quiet{font:400 14px/1.45 system-ui,-apple-system,"PingFang SC",sans-serif;color:#a7a0b3}
 .cl-kin{appearance:none;width:100%;max-width:440px;height:50px;border:0;border-bottom:2px solid #6d6880;border-radius:8px 8px 0 0;background:#141219;color:#fff;font:600 20px/1 var(--play-shout);padding:0 12px}.cl-kin::placeholder{color:#a7a0b3;opacity:1}
-.cl-do{display:flex;flex-wrap:wrap;gap:8px}.cl-kin,.cl-do{display:none}.is-lit .cl-do{display:flex}.is-lit:not(.me) .cl-kin{display:block}.is-lit .cl-go,.is-lit .cl-hint,.is-lit .cl-title,.is-lit .cl-text{display:none}.me .cl-send{display:none}
-@container (max-width:759px){.cl-side{display:contents}.cl-title{order:-2}.cl-text{order:-1}}
-@container (min-width:760px){.cl-form{grid-template-columns:minmax(0,1.050fr) minmax(0,1fr);gap:44px;align-items:center}.cl-side{gap:16px}.cl-text{font-size:20px}.cl-say{font-size:30px}}
+.cl-do{display:flex;flex-wrap:wrap;gap:8px}.cl-kin,.cl-do{display:none}.is-lit .cl-do{display:flex}.is-lit:not(.me) .cl-kin{display:block}.is-lit .cl-go,.is-lit .cl-hint,.is-lit .cl-title,.is-lit .cl-friend,.is-lit .cl-text{display:none}.cl-friend{margin:0;font:800 clamp(24px,6.4cqw,34px)/1.1 var(--play-shout);color:var(--play-gold)}.me .cl-send{display:none}
+@container (max-width:679px){.cl-side{display:contents}.cl-title,.cl-friend{order:-2}.cl-text{order:-1}}
+@container (min-width:680px){.cl-form{grid-template-columns:minmax(0,1.050fr) minmax(0,1fr);gap:44px;align-items:center}.cl-side{gap:16px}.cl-text{font-size:20px}.cl-say{font-size:30px}}

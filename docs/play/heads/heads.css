@@ -64,3 +64,28 @@
 .hd-log{padding:20px 22px;gap:7px;height:100%;-webkit-mask-image:linear-gradient(transparent 30px,#000 74px);mask-image:linear-gradient(transparent 30px,#000 74px)}.hd-log p{display:block;font-size:23px;max-width:80%;padding:4px 9px 6px;background:rgba(7,6,10,.86)}.hd-log b{display:block;font-size:17px;margin:0}.hd.runs .hd-veil{background-color:rgba(7,6,10,.5)}.hd-log .p{font-size:21px}.hd-log .c{font-size:15px}.hd-log .red.s,.hd-log .red.t{font-size:18px}.hd.runs .hd-frame{height:auto;aspect-ratio:auto}
 .hd-bar{margin-left:auto;margin-right:auto;width:min(100%,720px)}.hd-slow{order:0;flex:0 0 auto;padding:0 20px}.hd-sum ul{grid-template-columns:repeat(4,1fr)}.hd-sum b{font-size:74px}.lane{height:18px}.lane i{top:4px}.hd-dots{justify-content:center}}
 .play-calm .hd-pic.hd-new,.hd.play-calm .hd-pic.hd-new{animation:hd-in .8s both}
+/* ---- 26 December: the real recording runs behind the lines; the time can be stopped anywhere; the numbers stand on the picture ---- */
+.hd-reel{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}.hd.reels .hd-reel{opacity:1}
+.hd.runs .hd-veil{background-color:rgba(7,6,10,.10)}.hd.done .hd-veil{background-color:rgba(7,6,10,.66)}
+.hd-sum{display:none;position:absolute;z-index:3;inset:0;padding:14px;flex-direction:column;justify-content:center;pointer-events:none}.hd.done .hd-sum{display:flex}.hd.has .hd-sum,.hd.has .hd-log{display:none}.hd-sum p{margin:0 0 6px;color:#fff}.hd-sum b{font-size:44px}.hd.done .hd-hint{display:none}
+.lanes{cursor:pointer;touch-action:pan-y;border-radius:3px}.lanes:focus-visible{outline:3px solid #fff;outline-offset:5px}.lanes .head{width:3px;margin-left:-1.5px}.hd.stands .lanes .head{background:#FFD24A}
+.hd-face img{object-position:50% 12%}
+@container (min-width:760px){
+.hd-face,.hd.has .hd-face{min-height:clamp(146px,13cqw,236px)}.hd-face img{object-position:50% 16%}
+.hd.has .hd-stage{min-height:460px}.hd-por video{object-position:50% 14%}
+.hd-sum{padding:30px 36px}.hd-sum b{font-size:clamp(56px,6cqw,92px)}.hd-sum li{font-size:20px}
+.hd-log{-webkit-mask-image:none;mask-image:none}.hd.runs .hd-veil{background:linear-gradient(90deg,rgba(7,6,10,.55),rgba(7,6,10,.12) 62%,transparent);background-color:transparent}.hd.done .hd-veil{background:rgba(7,6,10,.68)}
+.hd-score{margin-top:10px}.lane{height:16px}.lane i{top:3px}.hd-dots{margin-top:2px}
+}
+/* a finger needs 44 px */
+@container (max-width:759px){.hd-dots{margin:2px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(30px,1fr))}.hd-dots button{width:auto;height:44px}.hd-dots button::after{left:5px;right:5px;top:20px}}
+/* a tablet held upright: faces, not foreheads */
+@container (min-width:480px) and (max-width:759px){
+.hd-face{height:176px}.hd-face img{transform:translateY(-15%) scale(1.02)}.hd.has .hd-face{height:92px}.hd.has .hd-face img{transform:translateY(-24%)}
+.hd-por{height:430px}.hd-por video{height:100%;object-fit:cover;object-position:50% 22%;transform:none}.hd-txt{padding-top:300px}
+}
+/* a telephone: the lines, rings and diamonds come when the time runs; while a face is open the button that lets it run stays at the lower edge, in reach */
+@container (max-width:759.9px){
+.hd:not(.runs) .hd-score{display:none}
+.hd.has .hd-bar{position:sticky;z-index:6;bottom:0;margin:0;padding:8px 0 max(8px,env(safe-area-inset-bottom));background:#07060A}
+}

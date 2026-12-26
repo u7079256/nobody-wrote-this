@@ -22,7 +22,7 @@
 .is-out .foil-inner { visibility: hidden; }
 
 /* a card (Foil.card): --asp is height / width */
-.foil-card { position: relative; display: block; width: 100%; aspect-ratio: 1 / var(--asp, 1.4); perspective: 900px; cursor: pointer; margin: 0; padding: 0; border: 0; background: none; touch-action: pan-y; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+.foil-card { position: relative; display: block; width: 100%; aspect-ratio: 1 / var(--asp, 1.4); perspective: 900px; cursor: pointer; margin: 0; padding: 0; border: 0; background: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
 .foil-card:focus { outline: none; }
 .foil-keys .foil-card:focus .foil-face { box-shadow: 0 0 0 3px #0B0A0E, 0 0 0 6px #FFCB3D; }
 .foil-body { position: absolute; inset: 0; display: block; transform-style: preserve-3d; -webkit-transform-style: preserve-3d; will-change: transform; }

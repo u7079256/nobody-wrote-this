@@ -24,6 +24,5 @@
 .sl-post{position:absolute;left:clamp(20px,5vw,60px);right:clamp(20px,5vw,60px);top:max(22px,env(safe-area-inset-top));margin:0;max-width:none;font:600 clamp(19px,5.200vw,28px)/1.2 var(--play-shout);color:#EAF0FF;opacity:0;transition:opacity .5s}.sl-post.there{opacity:1}.sl-post b{display:block;font:600 17px/1.3 var(--play-shout);letter-spacing:.01em;color:#9DB3FF}
 .falls .sl-post{top:auto;bottom:max(34px,env(safe-area-inset-bottom));background:#0a1230;right:auto;max-width:calc(100vw - 40px);padding:12px 18px 14px}.falls .sl-count{opacity:0;transition:opacity .3s}.falls .sl-stop{display:none}
 .sl-stop{text-align:center;position:absolute;right:clamp(14px,4vw,56px);bottom:max(22px,env(safe-area-inset-bottom));appearance:none;border:1px solid rgba(190,206,255,.6);border-radius:.44em;background:rgba(8,14,44,.6);color:#DCE5FF;font:600 17px/1 var(--play-shout);letter-spacing:.05em;padding:12px 18px;min-height:44px;cursor:pointer}.sl-stop:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.sl-deep{position:absolute;right:clamp(14px,4vw,56px);bottom:88px;margin:0;width:min(58vw,360px);font:400 14px/1.45 system-ui,-apple-system,"PingFang SC",sans-serif;color:#B9C8FF;text-align:right}
 .play-calm .sl-who{animation:none}
 @media (max-height:480px){.sl-line{transform:translateY(-62%)}.sl-line blockquote{font-size:27px}.sl-count{font-size:76px}}

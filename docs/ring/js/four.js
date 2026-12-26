@@ -67,7 +67,7 @@ class Col {
 
 class Four {
   constructor(root, o) {
-    this.root = root; this.o = o; const box = root.querySelector('.cols'); this.cols = SAID.map((q, i) => { const d = el('div'); box.append(d); return new Col(d, q, i + 1, this); }); this.step = -1; this.wait = .7; this.words();
+    this.root = root; this.o = o; const box = root.querySelector('.cols'); this.cols = SAID.map((q, i) => { const d = el('div'); box.append(d); return new Col(d, q, i + 1, this); }); this.step = -1; this.wait = .15; this.words();
     root.querySelectorAll('.last li').forEach(l => { const v = l.querySelector('video'), go = () => { try { v.currentTime = 0; } catch { } const p = v.play(); if (p) p.catch(() => {}); hear(l.dataset.snd); }; l.firstElementChild.onclick = go; });
   }
   words() { this.cols.forEach(c => c.words()); }
@@ -75,9 +75,9 @@ class Four {
   /* everything at once: when the reader takes it into his own hand, and where nothing may move */
   all() { if (this.step >= 16) return; this.step = 16; this.cols.forEach(c => ROWS.forEach(k => c.show(k))); }
   frame(dt, vh) {
-    const r = this.root.getBoundingClientRect(); if (!r.height) return; if (r.top < vh * 1.5) this.o.need(SAID.map(q => q.night)); if (r.bottom < 0 || r.top > vh) return; let all = true; for (const c of this.cols) if (!c.ready()) all = false; if (all && !this.set) { this.set = 1; this.size(); if (calm || innerWidth <= 760) this.all(); }
+    const r = this.root.getBoundingClientRect(); if (!r.height) return; if (r.top < vh * 1.5) this.o.need(SAID.map(q => q.night)); if (r.bottom < 0 || r.top > vh) return; let all = true; for (const c of this.cols) if (!c.ready()) all = false; if (all && !this.set) { this.set = 1; this.size(); } if (this.step < 16 && (calm || innerWidth <= 760)) this.all();
     if (!calm) this.root.querySelectorAll('.ask,.last video').forEach(v => { const b = v.getBoundingClientRect(), on = b.bottom > 0 && b.top < vh; if (on && v.paused && !v.ended) v.play().catch(() => {}); else if (!on && !v.paused) v.pause(); });
-    const m = this.root.querySelector('.cols').getBoundingClientRect(); if (all && this.step < 16 && m.top < vh * .6 && m.bottom > vh * .1) { this.wait -= dt; if (this.wait <= 0) { this.step++; if (this.step < 16) { const k = this.step >> 2, c = this.step % 4; this.cols[c].show(ROWS[k]); this.wait = c === 3 ? 1.5 : k === 0 ? .95 : k === 1 ? .8 : .4; } } }
+    const m = this.root.querySelector('.cols').getBoundingClientRect(); /* the whole table stands within two seconds; whoever goes on faster finds it complete */ if (this.step < 16 && m.top < vh * .72) { this.wait -= dt; if (m.top < vh * -.05) this.all(); else while (this.wait <= 0 && this.step < 16) { this.step++; if (this.step < 16) { const k = this.step >> 2, c = this.step % 4; this.cols[c].show(ROWS[k]); this.wait += c === 3 ? .19 : .1; } } }
     for (const c of this.cols) c.frame(dt);
   }
 }

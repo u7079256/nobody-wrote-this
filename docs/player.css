@@ -1,0 +1,19 @@
+/* the player outside its own box: its letters, the sheet it stands on, what one sees between the press and the first picture, and "go on from" in a button of the page. All else is in inside.css */
+@font-face{font-family:"Fp Shout";font-weight:800;font-display:swap;src:url(fonts/Street.woff2) format("woff2")}
+@font-face{font-family:"Fp Han";font-weight:800;font-display:swap;src:url(fonts/StreetHan.woff2) format("woff2")}
+@font-face{font-family:"Fp Plate";font-weight:600;font-display:swap;src:url(fonts/Plate.woff2) format("woff2")}
+@font-face{font-family:"Fp Read";font-weight:500;font-display:swap;src:url(fonts/Read.woff2) format("woff2")}
+@font-face{font-family:"Fp Read";font-weight:600;font-display:swap;src:url(fonts/ReadBold.woff2) format("woff2")}
+@font-face{font-family:"Fp Code";font-weight:500;font-display:swap;src:url(fonts/Code.woff2) format("woff2")}
+dialog#film-player{all:revert;position:fixed;inset:0;z-index:2147483000;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;overflow:hidden;background:#000;color:#F5F0E4;overscroll-behavior:contain}
+dialog#film-player:not([open]){display:none}
+dialog#film-player::backdrop{background:#000}
+dialog#film-player>div{position:absolute;inset:0}
+html.film-on{overflow:hidden}
+html.film-on body{overflow:hidden}
+/* pressed before the player was there: the press shows at once */
+html.film-due::before{content:"Loading the film";position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;box-sizing:border-box;padding-top:112px;background:#000;color:#F5F0E4;font:600 22px/1.2 "Fp Plate","Arial Narrow","PingFang SC","Microsoft YaHei",sans-serif}
+html[lang^=zh].film-due::before{content:"片子马上来"}
+html.film-due::after{content:"";position:fixed;z-index:2147483001;left:50%;top:50%;width:64px;height:64px;margin:-44px 0 0 -32px;box-sizing:border-box;border-radius:50%;border:5px solid rgba(255,204,50,.22);border-top-color:#FFCC32;box-shadow:0 0 26px rgba(255,190,40,.35);animation:fp-turn 1s linear infinite}
+@keyframes fp-turn{to{transform:rotate(1turn)}}
+[data-goon][hidden]{display:none!important}

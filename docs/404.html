@@ -19,23 +19,37 @@
 <link rel="icon" href="./icon/favicon.svg" type="image/svg+xml"><link rel="icon" href="./icon/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="./icon/apple-touch-icon.png">
 <style>.lost{min-height:92svh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--side)}.lost h1{font:800 clamp(58px,12vw,190px)/.88 var(--shout)}.lost p{margin-top:22px;font-size:22px}</style>
 <script>
-(() => { const H = document.documentElement, q = new URLSearchParams(location.search); let l, d; try { l = localStorage.getItem('drive-lang'); d = localStorage.getItem('nwt-depth'); } catch { } let b; try { b = performance.getEntriesByType('navigation')[0].type === 'back_forward'; } catch { } l = (b && l) || q.get('lang') || l || (/^zh/i.test(navigator.language) ? 'zh' : 'en'); H.lang = /^zh/i.test(l) ? 'zh-CN' : 'en'; if (((b && d) || q.get('depth') || (q.has('deep') ? (q.get('deep') === '0' ? 'plain' : 'deep') : d)) === 'deep') H.classList.add('deep'); let m; try { m = localStorage.getItem('nwt-motion'); } catch { } H.dataset.motion = m || (matchMedia('(prefers-reduced-motion:reduce)').matches ? 'calm' : 'on'); H.dataset.light = 'white'; H.classList.add('js'); })();
+(() => { const H = document.documentElement, q = new URLSearchParams(location.search); let l; try { l = localStorage.getItem('drive-lang'); localStorage.removeItem('nwt-depth'); } catch { } let b; try { b = performance.getEntriesByType('navigation')[0].type === 'back_forward'; } catch { } l = (b && l) || q.get('lang') || l || (/^zh/i.test(navigator.language) ? 'zh' : 'en'); H.lang = /^zh/i.test(l) ? 'zh-CN' : 'en'; let m; try { m = localStorage.getItem('nwt-motion'); } catch { } H.dataset.motion = m || (matchMedia('(prefers-reduced-motion:reduce)').matches ? 'calm' : 'on'); H.dataset.light = 'white'; H.classList.add('js');
+  /* addresses from the time of the PLAIN / DEEP switch: the technical side is a room of its own now */
+  if (q.has('depth') || q.has('deep')) { const deep = q.get('depth') === 'deep' || (!q.has('depth') && q.get('deep') !== '0'), h = location.hash.slice(1), to = { six: 'head', strange: 'head', wrote: 'given', evidence: 'records', film: 'four-nights', four: 'four-nights', how: '' }; if (deep && './' === '' && /(\/|index\.html)$/.test(location.pathname)) { const w = h in to ? to[h] : h; location.replace('how/index.html' + (q.get('lang') ? '?lang=' + (l === 'zh' ? 'zh' : 'en') : '') + (w ? '#' + w : '')); return; } const u = new URL(location); u.searchParams.delete('depth'); u.searchParams.delete('deep'); try { history.replaceState(history.state, '', u); } catch { } } })();
 </script>
-<link rel="stylesheet" href="./street.css?d8fb3403">
+<link rel="stylesheet" href="./street.css?af87e1f0">
+<script>
+/* a press on a film counts from the first moment one can see the button: it is kept here until the player is there, and the film is on its way already */
+addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'), F = {"ring":"films/let_it_ring.mp4","uncut":"films/night4_uncut.mp4","drive":"drive/media/film.mp4","update":"update/media/driver_update.mp4"}; if (!b) return; const p = b.dataset.play, k = F[p] ? p : Object.keys(F).find(x => p.endsWith(F[x])); if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = './' + F[k]; if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
+</script>
+<link rel="stylesheet" href="./player.css?be4e252b"><script src="./player.js?be4e252b" defer></script>
 </head>
 <body class="">
 <div id="city" class="dim" aria-hidden="true"><i class="white"></i><i class="red"></i><i class="gold"></i><i class="blue"></i></div>
-<nav id="bar">
-  <button type="button" class="motion" aria-pressed="true"><span class="en">Motion</span><span class="zh">动效</span></button>
-  <a id="home" href="./#top"><span class="en">NOBODY WROTE THIS</span><span class="zh">没人写过</span></a>
-  <span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="./index.html#film" data-film="ring"><span class="fx-en">LET IT RING</span><span class="fx-zh">别接</span></a><a href="./drive/index.html" data-film="drive">DRIVE</a><a href="./update/index.html" data-film="update">DRIVER UPDATE</a></span>
-  <div id="ways"><a href="./#six"><span class="en">What they think</span><span class="zh">六个人<wbr>在想什么</span></a><a href="./#things"><span class="en">Best moments</span><span class="zh">名场面</span></a><a href="./#how"><span class="en">How it works</span><span class="zh">怎么<wbr>做到的</span></a><a href="./#take"><span class="en">Stickers</span><span class="zh">贴纸</span></a><a href="./#evidence"><span class="en">The record</span><span class="zh">全部记录</span></a></div>
-  <div id="sw"><div id="depth" role="group"><button type="button" data-d="0" aria-pressed="true"><span class="en">PLAIN</span><span class="zh">说人话</span></button><button type="button" data-d="1" aria-pressed="false"><span class="en">DEEP</span><span class="zh">讲技术</span></button></div><button type="button" id="lang"><span class="en" aria-label="切换到中文">中文</span><span class="zh" aria-label="Switch to English">EN</span></button></div>
+<nav id="topbar" class="" aria-label="The bar / 顶栏">
+  <a class="tb-home" href="./index.html"><span class="fx-en"><i>NOBODY</i> <i>WROTE THIS</i></span><span class="fx-zh"><i>没人</i><i>写过</i></span></a>
+  <span class="tb-films" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M1 0v22l18-11z" fill="currentColor"/></svg><span class="en">Films</span><span class="zh">片子</span></span>
+  <span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="./ring/index.html" data-film="ring"><span class="fx-en">LET IT RING</span><span class="fx-zh">别接</span></a><a href="./drive/index.html" data-film="drive">DRIVE</a><a href="./update/index.html" data-film="update">DRIVER UPDATE</a></span>
+  <button type="button" class="tb-menu" aria-expanded="false" aria-controls="tb-more" aria-label="Menu / 菜单"><i></i><i></i><i></i></button>
+  <div class="tb-more" id="tb-more">
+    <a href="./index.html#six" data-to="six"><span class="en">Six heads</span><span class="zh">六个人<wbr>在想什么</span><small><span class="en">One second, and what each of them thinks</span><span class="zh">同一秒，<wbr>每个人<wbr>心里<wbr>在想什么</span></small></a>
+    <a href="./ring/index.html#night" data-to="night"><span class="en">Into the night</span><span class="zh">进入<wbr>这一夜</span><small><span class="en">The whole night: picture, map, thoughts</span><span class="zh">一整夜<wbr>从头<wbr>看：<wbr>画面、<wbr>地图、<wbr>心里话</span></small></a>
+    <a href="./how/index.html" data-to="how"><span class="en">How it works</span><span class="zh">怎么<wbr>做到的</span><small><span class="en">For whoever wants to look under the lid</span><span class="zh">想掀开<wbr>盖子<wbr>看看的，<wbr>走这边</span></small></a>
+    <a href="./index.html#take" data-to="take"><span class="en">Stickers</span><span class="zh">贴纸</span><small><span class="en">Cards and wallpapers, too</span><span class="zh">还有<wbr>卡片<wbr>和壁纸</span></small></a>
+    <button type="button" class="motion" aria-pressed="true"><span class="en">Motion</span><span class="zh">动效</span></button>
+  </div>
+  <button type="button" class="tb-lang" id="lang"><span class="fx-en" lang="zh-CN" aria-label="切换到中文">中文</span><span class="fx-zh" lang="en" aria-label="Switch to English">EN</span></button>
 </nav>
 <canvas id="rain" aria-hidden="true"></canvas>
 <main class="lost"><h1><span class="en">NOBODY YOU KNOW IS CALLING</span><span class="zh">来电的人<wbr>你不认识</span></h1><p><span class="en">This page rings, but nobody is on the line.</span><span class="zh">这一页<wbr>响了，<wbr>可那头<wbr>没有<wbr>人。</span></p><p><a class="ring" href="./index.html"><span class="en">Hang up and go back</span><span class="zh">挂断，<wbr>回首页</span></a></p></main>
 <footer><p><span class="en">This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span><span class="zh">非<wbr>官方<wbr>同人<wbr>作品，<wbr>未经 CD PROJEKT RED 认可<wbr>或<wbr>背书。<wbr>This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span></p></footer>
 <script type="application/json" id="words">{"en": {"title": "NOBODY YOU KNOW IS CALLING", "description": "This page rings, but nobody is on the line."}, "zh": {"title": "来电的人你不认识", "description": "这一页响了，可那头没有人。"}}</script>
-<script src="./street.js?d8fb3403"></script>
+<script src="./street.js?af87e1f0"></script>
 </body>
 </html>

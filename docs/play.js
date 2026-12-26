@@ -1,5 +1,5 @@
 /* what happens on this street */
-(() => { const M = {};
+(() => { const M = {}, ROOT = document.currentScript.src;
 /* lib/base.js */
 M["lib/base.js"] = (() => {
 // small things that all four toys share
@@ -69,7 +69,7 @@ function wake() {
     if (!C) {
       const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
       C = new A({ latencyHint: 'interactive' }); build(C);
-      fetch(new URL('bell.m4a', new URL("play/lib/sound.js", document.baseURI).href)).then(r => r.arrayBuffer()).then(b => C.decodeAudioData(b)).then(b => { bellBuf = b; }).catch(() => { });
+      fetch(new URL('bell.m4a', new URL("play/lib/sound.js", ROOT).href)).then(r => r.arrayBuffer()).then(b => C.decodeAudioData(b)).then(b => { bellBuf = b; }).catch(() => { });
     }
     if (C.state !== 'running') C.resume();
   } catch { }
@@ -141,42 +141,44 @@ const { el, css, calm, clauses, follow, zh } = M["lib/base.js"];
 const S = M["lib/sound.js"];
 
 const HEADS = ['noor', 'sunday', 'teague', 'v', 'shift', 'red'], NAME = { noor: ['Noor', 'Noor'], sunday: ['Sunday', 'Sunday'], teague: ['Teague', 'Teague'], v: ['V', 'V'], shift: ['Night Shift', '夜班'], red: ['The red one', '红的那个'], street: ['The street', '街上'] };
-const IS = { noor: ['19. Looks for her mother’s arms', '19 岁，在找妈妈的手臂'], sunday: ['51. Is wearing them', '51 岁，手臂就在他身上'], teague: ['44. The doctor who put them on', '44 岁，手臂是这位医生装的'], v: ['Gets them home', '得把他们都带回家'], shift: ['The AI in V’s head', '住在 V 脑子里的 AI'], red: ['Has no body. Borrows whoever answers the phone', '没有身体，谁接电话就借谁的'] };
+const IS = { noor: ['19. Looks for her dead mother’s steel arms', '19 岁，在找去世的妈妈留下的钢手臂'], sunday: ['51. Is wearing Noor’s mother’s steel arms', '51 岁，身上装着 Noor 妈妈的钢手臂'], teague: ['44. The doctor who put the steel arms on Sunday', '44 岁，医生，Sunday 的钢手臂是他装的'], v: ['Has to get all of them home', '得把大家都带回家'], shift: ['An AI. Lives in V’s head', '一个 AI，住在 V 的脑子里'], red: ['Has no body. Borrows whoever answers the phone', '没有身体，谁接电话就借谁的'] };
 const T = {
-  night: [n => `Night ${n}`, n => `第${'一二三四'[n - 1]}夜`], touch: ['Time stands still. Touch a face.', '时间停住了。点一张脸看看。'], run: ["Let time run", "接着放"], slow: ["Again, slowly", "慢放，再看一遍"], stop: ['Stop the time', '停住'], next: ['Next second', '下一秒'], prev: ['The one before', '上一个'], back: ['Back to the street', '回到街上'],
+  night: [n => `Night ${n}`, n => `第${'一二三四'[n - 1]}夜`], touch: ['Time stands still. Touch a face.', '时间停住了。点一张脸看看。'], run: ["Let time run", "让时间走起来"], go: ['Go on', '接着走'], slow: ["Again, slowly", "慢放，再看一遍"], stop: ['Stop the time', '停住'], bars: ['The seconds of this moment. Press anywhere to go there.', '这几秒的时间线，点哪儿就到哪儿。'], next: ['Next second', '下一秒'], prev: ['The one before', '上一个'], back: ['Back to the street', '回到街上'],
   said: ['Said', '说了'], thought: ["Thought", "心想"], planned: ["Had planned", "早就想好了"], wrote: ['Was writing', '正在写'], nothing: ["Says nothing.", "没出声。"], onlyv: ['only V hears it', '只有 V 听得见'], quiet: ['keeps quiet', '没出声'], aloud: ['said', '开口了'], box: ['in the box', '在盒子里'], iff: ['If', '要是'], then: ['Then', '就'], came: ["And then the moment came.", "真用上了。"], hit: [t => `It came true at ${t}.`, t => `${t} 真用上了。`], ago: [n => `${n} seconds before`, n => `${n} 秒前`], from: [w => w, w => w],
   sum: [c => [[c.said, c.said === 1 ? 'sentence said aloud' : 'sentences said aloud'], [c.kept, 'thoughts nobody heard'], [c.plans, 'plans made'], [c.fired, c.fired === 1 ? 'plan went off' : 'plans went off']], c => [[c.said, '句说出了口'], [c.kept, '个念头没人听见'], [c.plans, '条打算'], [c.fired, '条打算真触发了']]], secs: [n => `In these ${n} seconds`, n => `这 ${n} 秒里`],
-  asked: ['Asked at', '问它的时刻'], first: ['First line after', '第一行回来用了'], whole: ['Whole answer after', '答完用了'], raw: ['What it answered, line by line', '它一行一行答的原文'], plansay: ['say', '说'], chart: ["A bar: said aloud. A ring: only thought. A diamond: planned, and then the moment came.", "横条是说出口的，圆圈是心里想的，菱形是早想好、真用上的。"], grey: ['Grey: the time from the question to the end of the answer.', '灰的：从问它到它答完。'], why: { urgent: ['something urgent', '有急事'], done: ['its last deed was finished', '上一件事做完了'], acted: ['somebody did something to it', '有人动了它'], news: ['something new to see', '看见了新情况'], said: ['somebody spoke to it', '有人跟它说话'], code: ['its program needed it', '程序要它看一眼'], 'by himself': ['nobody had asked it for a while', '有一阵没问它了'] }, because: ['because', '因为']
+  asked: ['Asked at', '问它的时刻'], first: ['First line after', '第一行回来用了'], whole: ['Whole answer after', '答完用了'], raw: ['What it answered, line by line', '它一行一行答的原文'], plansay: ['say', '说'], chart: ["A bar is something said aloud. A ring is a thought. A diamond is something decided beforehand, and now the moment for it has come.", "横条是说出口的话，圆圈是心里话，菱形是早就打好的主意，到这一刻真用上了。"], grey: ['Grey: the time from the question to the end of the answer.', '灰的：从问它到它答完。'], why: { urgent: ['something urgent', '有急事'], done: ['its last deed was finished', '上一件事做完了'], acted: ['its body had just acted on a plan', '身体刚按打算动了'], news: ['something new to see', '看见了新情况'], said: ['somebody spoke to it', '有人跟它说话'], code: ['time for another program', '该写下一段程序了'], 'by himself': ['nobody had asked it for a while', '有一阵没问它了'] }, because: ['because', '因为']
 };
 const clock = s => { const t = 2 * 3600 + 26 * 60 + 20 + s, p = n => String(Math.floor(n)).padStart(2, '0'); return `${p(t / 3600)}:${p(t / 60 % 60)}:${p(t % 60)}`; }, at = s => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`;
 
 function mount(element, opt = {}) {
-  const D = opt.data || {}, base = new URL('.', new URL("play/heads/heads.js", document.baseURI).href); let L = zh(opt.lang) ? 1 : 0, deep = opt.depth === 'deep', M = [], i = 0, who = null, raf = 0, dead = false, playing = null, seen = false, after = !!D.after;
+  const D = opt.data || {}, base = new URL('.', new URL("play/heads/heads.js", ROOT).href); let L = zh(opt.lang) ? 1 : 0, deep = opt.depth === 'deep', M = [], i = 0, who = null, raf = 0, dead = false, playing = null, stood = null, now = 0, seen = false, after = !!D.after;
   const x = k => T[k][L], w2 = a => a[L] || a[0];
   const root = el('div.hd', { 'data-pl': 'heads', role: 'group', 'aria-roledescription': 'toy' }), free = follow(root);
   const night = el('span.hd-night'), time = el('time.hd-time'), title = el('h3.hd-title'), what = el('p.hd-what'), hint = el('p.hd-hint');
   const pic = el('img.hd-pic', { alt: '', decoding: 'async' }), pic2 = el('img.hd-pic', { alt: '', decoding: 'async' }), veil = el('i.hd-veil'), stamp = el('span.hd-stamp', { 'aria-hidden': 'true' }), log = el('div.hd-log', { 'aria-live': 'off' }), one = el('div.hd-one', { 'aria-live': 'polite', tabindex: '-1' });
-  const mid = el('div.hd-mid', {}, el('div.hd-frame', {}, pic, pic2, veil), stamp, hint, log, one), F = {}, score = el('div.hd-score'), sum = el('div.hd-sum');
+  /* the recording of that night: it runs behind the lines while the time runs. The still picture stays until the first frame is there, and for good if there is none */
+  const reel = el('video.hd-reel', { muted: true, playsinline: true, preload: 'none', 'aria-hidden': 'true', tabindex: '-1' }); reel.muted = true; reel.addEventListener('playing', () => root.classList.add('reels'));
+  const sum = el('div.hd-sum'), mid = el('div.hd-mid', {}, el('div.hd-frame', {}, pic, pic2, reel, veil), stamp, hint, log, sum, one), F = {}, score = el('div.hd-score');
   for (const h of HEADS) F[h] = el('button.hd-face.' + h, { type: 'button', 'aria-pressed': 'false', on: { click: () => pick(h) } }, el('img', { src: new URL(`face/${h}.jpg`, base), alt: '', loading: 'lazy', width: 448, height: 560 }), el('span.hd-cap', {}, el('span.hd-n'), el('span.hd-m')), el('i.lamp'));
-  const bRun = el('button.hd-run', { type: 'button', on: { click: () => playing ? halt() : play(1) } }), bSlow = el('button.hd-slow', { type: 'button', hidden: true, on: { click: () => play(.25) } }), bPrev = el('button.hd-arrow.prev', { type: 'button', html: ARROW, on: { click: () => step(-1) } }), bNext = el('button.hd-arrow.next', { type: 'button', html: ARROW, on: { click: () => step(1) } }), dots = el('div.hd-dots', { role: 'group' });
-  root.append(el('header', {}, el('p.hd-when', {}, night, time), title, what), el('div.hd-stage', {}, HEADS.slice(0, 3).map(h => F[h]), mid, HEADS.slice(3).map(h => F[h])), el('div.hd-bar', {}, bPrev, bRun, bSlow, bNext), sum, score, dots);
+  const bRun = el('button.hd-run', { type: 'button', on: { click: () => playing ? stand(now) : stood !== null ? play(1, stood) : play(1) } }), bSlow = el('button.hd-slow', { type: 'button', hidden: true, on: { click: () => play(.25) } }), bPrev = el('button.hd-arrow.prev', { type: 'button', html: ARROW, on: { click: () => step(-1) } }), bNext = el('button.hd-arrow.next', { type: 'button', html: ARROW, on: { click: () => step(1) } }), dots = el('div.hd-dots', { role: 'group' });
+  root.append(el('header', {}, el('p.hd-when', {}, night, time), title, what), el('div.hd-stage', {}, HEADS.slice(0, 3).map(h => F[h]), mid, HEADS.slice(3).map(h => F[h])), el('div.hd-bar', {}, bPrev, bRun, bSlow, bNext), score, dots);
 
   const load = f => fetch(new URL(f, base)).then(r => r.json());
-  Promise.all([load('moments.json'), after ? load('after.json') : [], css(new URL('heads.css', new URL("play/heads/heads.js", document.baseURI).href))]).then(([a, b]) => { if (dead) return; M = a.concat(b); if (D.only) M = D.only.map(k => M.find(m => m.id === k)).filter(Boolean); i = Math.max(0, typeof D.start === 'number' ? D.start : M.findIndex(m => m.id === D.start)); element.append(root); show(0); near.observe(root); });
-  const near = new IntersectionObserver(E => { for (const e of E) { if (e.isIntersecting) { seen = true; for (const d of [1, -1]) { const m = M[(i + d + M.length) % M.length]; if (m) new Image().src = src(m); } } else if (playing) halt(); } }, { rootMargin: '100px' });
+  Promise.all([load('moments.json'), after ? load('after.json') : [], css(new URL('heads.css', new URL("play/heads/heads.js", ROOT).href))]).then(([a, b]) => { if (dead) return; M = a.concat(b); if (D.only) M = D.only.map(k => M.find(m => m.id === k)).filter(Boolean); i = Math.max(0, typeof D.start === 'number' ? D.start : M.findIndex(m => m.id === D.start)); element.append(root); show(0); near.observe(root); });
+  const near = new IntersectionObserver(E => { for (const e of E) { if (e.isIntersecting) { seen = true; for (const d of [1, -1]) { const m = M[(i + d + M.length) % M.length]; if (m) new Image().src = src(m); } } else if (playing) stand(now); } }, { rootMargin: '100px' });
   const src = m => new URL(`pic/${m.id}.jpg`, base).href;
 
   function say(b, text) { b.textContent = text; }
   /** a new second: dir -1, 0, 1 */
   function show(dir) {
-    halt(); const m = M[i]; if (!m) return; root.lang = L ? 'zh-CN' : 'en'; root.classList.toggle('hd-d', deep); say(night, T.night[L](m.night)); say(time, clock(m.s)); time.dateTime = clock(m.s); say(title, w2(m.title)); say(what, w2(m.what)); say(stamp, clock(m.s)); say(hint, x('touch'));
+    halt(); root.classList.remove('reels'); const m = M[i]; if (!m) return; root.lang = L ? 'zh-CN' : 'en'; root.classList.toggle('hd-d', deep); say(night, T.night[L](m.night)); say(time, clock(m.s)); time.dateTime = clock(m.s); say(title, w2(m.title)); say(what, w2(m.what)); say(stamp, clock(m.s)); say(hint, x('touch'));
     if (pic.src !== src(m)) { pic2.src = pic.src || src(m); pic.src = src(m); pic.classList.remove('hd-new'); void pic.offsetWidth; pic.classList.add('hd-new'); if (dir && !calm()) mid.animate([{ transform: `translateX(${dir * 26}px)` }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.9,.2,1)' }); }
     for (const h of HEADS) { const H = m.heads[h] || {}, b = F[h], [n, k] = b.querySelector('.hd-cap').children; n.textContent = NAME[h][L]; k.textContent = H.said ? x('aloud') : h === 'red' && !H.thought ? x('box') : x('quiet'); b.classList.toggle('spoke', !!H.said); b.setAttribute('aria-label', `${NAME[h][L]}, ${k.textContent}`); }
     say(bRun, x('run')); say(bSlow, x('slow')); bSlow.hidden = true; bPrev.setAttribute('aria-label', x('prev')); bNext.setAttribute('aria-label', x('next')); sum.replaceChildren(); drawScore(m);
     dots.replaceChildren(...M.map((q, k) => el('button', { type: 'button', 'aria-label': w2(q.title), 'aria-current': k === i ? 'true' : null, on: { click: () => { const d = Math.sign(k - i); i = k; who = null; show(d); } } }))); open(who, true);
   }
   function step(d) { i = (i + d + M.length) % M.length; who = null; S.ok() && S.key(); show(d); }
-  function pick(h) { S.wake(); if (playing) halt(); open(who === h ? null : h); if (who) S.gold(HEADS.indexOf(h), .2); }
+  function pick(h) { S.wake(); if (playing || stood !== null) halt(); open(who === h ? null : h); if (who) S.gold(HEADS.indexOf(h), .2); }
 
   /** one head comes forward and turns its eyes to whoever touched it */
   function open(h, quiet) {
@@ -188,7 +190,7 @@ function mount(element, opt = {}) {
     for (const q of H.wrote || []) sec('wrote', lab(x('wrote'), w2(q.w)), el('pre', { text: deep ? q.code : q.code.split('\n').slice(0, 5).join('\n') })); for (const q of H.note || []) sec('note', el('p', { text: w2(q) }));
     if (deep && H.deep) { const d = H.deep, why = T.why[d.why] || [d.why, d.why]; sec('deepest', el('dl', {}, [[x('asked'), at(d.asked)], [x('first'), d.first.toFixed(2) + ' s'], [x('whole'), d.whole.toFixed(2) + ' s'], [x('because'), why[L]]].map(q => el('div', {}, el('dt', { text: q[0] }), el('dd', { text: q[1] })))), lab(x('raw')), el('pre', { text: d.raw.map(r => `+${r[0].toFixed(2)}  ${r[1]}: ${r[2]}`).join('\n') })); }
     const v = el('video', { muted: true, playsinline: true, preload: 'auto', poster: new URL(`face/${h}.jpg`, base), src: new URL(`face/${h}.mp4`, base), 'aria-hidden': 'true', tabindex: '-1' }); v.muted = true;
-    one.replaceChildren(el('div.hd-por', {}, v), el('div.hd-txt', {}, el('h4', {}, NAME[h][L], el('small', { text: IS[h][L] })), P), el('button.hd-x', { type: 'button', 'aria-label': x('back'), html: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.400" fill="none"/></svg>', on: { click: () => { const f = F[who]; open(null); f?.focus({ preventScroll: true }); } } })); v.play?.().catch(() => { });
+    one.replaceChildren(el('div.hd-por', {}, v), el('div.hd-txt', {}, el('h4', {}, NAME[h][L], el('small', { text: IS[h][L] })), P), el('button.hd-x', { type: 'button', 'aria-label': x('back'), html: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.400" fill="none"/></svg>', on: { click: () => { const f = F[who]; open(null); f?.focus({ preventScroll: true }); } } })); if (!calm()) v.play?.().catch(() => { });
     if (!quiet) [...one.querySelectorAll('.hd-txt > *')].forEach((e, k) => e.animate([{ opacity: 0, transform: calm() ? 'none' : 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 340, delay: 90 + k * 110, fill: 'backwards', easing: 'cubic-bezier(.2,.9,.2,1)' }));
   }
 
@@ -198,29 +200,51 @@ function mount(element, opt = {}) {
     const lanes = Object.fromEntries(HEADS.map(h => [h, el('div.lane.' + h)])), W = m.b - m.a;
     for (const [h, a, , c] of m.asks) if (lanes[h]) lanes[h].append(el('u', { style: { left: X(m, a) + '%', width: Math.max(.6, X(m, c) - X(m, a)) + '%' } }));
     for (const e of m.run) { const l = lanes[e.w]; if (!l) continue; const n = el('i.' + e.k, { style: { left: X(m, e.t) + '%' } }); if (e.k === 's') n.style.width = Math.max(1.5, (Math.min(e.e, m.b) - e.t) / W * 100) + '%'; if (e.k === 'p') { const f = X(m, e.m); n.append(el('s', { style: { width: (X(m, e.t) - f) * 1 + 'cqw' } })); } e.el = n; l.append(n); }
-    const head = el('b.head', { style: { left: X(m, m.s) + '%' } }); m.head = head; score.replaceChildren(el('div.lanes', { 'aria-hidden': 'true' }, Object.values(lanes), head)); score.append(el('p', { text: x('chart') + (deep ? (L ? '' : ' ') + x('grey') : '') }));
+    const head = el('b.head', { style: { left: X(m, m.s) + '%' } }); m.head = head; const bars = el('div.lanes', { role: 'slider', tabindex: '0', 'aria-label': x('bars'), 'aria-valuemin': 0, 'aria-valuemax': Math.round(m.b - m.a), 'aria-valuenow': 0 }, Object.values(lanes), head); m.bars = bars; hold(bars, m); score.replaceChildren(bars); score.append(el('p', { text: x('chart') + (deep ? (L ? '' : ' ') + x('grey') : '') }));
   }
 
   const gap = t => (/^[A-Za-z0-9]/.test(t) ? ' ' : '') + t;          // a space between a Chinese and a Latin letter
-  /** the second runs: everything at its own time */
-  function play(rate) {
-    if (who) open(null); halt(); const m = M[i], E = m.run; S.wake(); playing = { rate }; root.classList.add('runs'); say(bRun, x('stop')); bSlow.hidden = true; sum.replaceChildren(); log.replaceChildren(); m.head.classList.add('goes'); let k = 0; const t0 = performance.now(); E.forEach(e => e.el?.classList.remove('lit'));
-    const tick = now => {
-      if (!playing) return; const t = m.a + (now - t0) / 1000 * rate; stamp.textContent = `${clock(t)}.${Math.floor(t * 10 % 10)}`; m.head.style.left = X(m, t) + '%'; while (k < E.length && E[k].t <= t) put(E[k++], rate);
+  /** a finger or the arrow keys on the six lanes: the time goes where one presses, and stands or runs on as it did */
+  function hold(bars, m) {
+    const to = e => { const r = bars.getBoundingClientRect(); return m.a + Math.max(0, Math.min(.999, (e.clientX - r.left) / r.width)) * (m.b - m.a); }; let on = false;
+    bars.addEventListener('pointerdown', e => { if (e.button) return; on = true; S.wake(); try { bars.setPointerCapture(e.pointerId); } catch { } const run = playing; stand(to(e)); bars.run = run && run.rate; });
+    bars.addEventListener('pointermove', e => { if (on) stand(to(e)); }); const off = () => { if (!on) return; on = false; if (bars.run) play(bars.run, stood); bars.run = 0; }; bars.addEventListener('pointerup', off); bars.addEventListener('pointercancel', off);
+    bars.addEventListener('keydown', e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); e.stopPropagation(); stand((stood ?? m.s) + (e.key === 'ArrowLeft' ? -.5 : .5)); });
+  }
+  const place = (m, t) => { now = t; stamp.textContent = `${clock(t)}.${Math.floor(t * 10 % 10)}`; m.head.style.left = X(m, t) + '%'; m.bars.setAttribute('aria-valuenow', Math.round(t - m.a)); };
+  /** what has happened up to here, without a sound; gives back how many */
+  function fill(m, t) { let k = 0; log.replaceChildren(); for (const e of m.run) e.el?.classList.toggle('lit', e.t <= t); while (k < m.run.length && m.run[k].t <= t) k++; const n = root.clientWidth < 760 ? 2 : 5; m.run.slice(Math.max(0, k - n), k).forEach(e => put(e, 0)); return k; }
+  function film(m, t, rate) { const u = new URL(`run/${m.id}.mp4`, base).href; if (reel.src !== u) { root.classList.remove('reels'); reel.src = u; } try { if (Math.abs(reel.currentTime - (t - m.a)) > .12) reel.currentTime = Math.max(0, t - m.a); } catch { } if (rate) { reel.playbackRate = rate; reel.play().catch(() => { }); } else reel.pause(); }
+  /** the time stands: here, not at the beginning. The lines stay, and the same button goes on */
+  function stand(t) {
+    const m = M[i]; if (!m) return; if (who) open(null); cancelAnimationFrame(raf); playing = null; stood = t = Math.max(m.a, Math.min(m.b - .05, t)); root.classList.add('runs', 'stands'); root.classList.remove('done'); m.head.classList.remove('goes'); place(m, t); fill(m, t); film(m, t, 0); if (reel.readyState > 1) root.classList.add('reels'); else reel.addEventListener('loadeddata', () => { if (stood !== null) root.classList.add('reels'); }, { once: true }); say(bRun, x('go')); bSlow.hidden = true;
+  }
+  /** the second runs: everything at its own time, from the beginning or from where it stood */
+  async function play(rate, from) {
+    if (who) open(null); if (from === undefined || from === null) halt(); cancelAnimationFrame(raf); stood = null; const m = M[i], E = m.run, t1 = from ?? m.a, me = playing = { rate }; S.wake(); root.classList.add('runs'); root.classList.remove('stands', 'done'); say(bRun, x('stop')); bSlow.hidden = true; m.head.classList.add('goes'); place(m, t1); let k = fill(m, t1);
+    const r = mid.getBoundingClientRect(); if (r.top < 52 || r.bottom > innerHeight + r.height * .4) scrollBy({ top: r.top - 62, behavior: calm() ? 'auto' : 'smooth' });          // on a telephone the picture may be out of sight when the button is pressed
+    film(m, t1, rate); if (reel.readyState < 3 && !reel.error) await new Promise(ok => { const go = () => { clearTimeout(t); ok(); }, t = setTimeout(ok, 1200); reel.addEventListener('playing', go, { once: true }); reel.addEventListener('error', go, { once: true }); });
+    if (playing !== me) return; const t0 = performance.now() - (t1 - m.a) / rate * 1000;
+    const tick = q => {
+      if (playing !== me) return; const t = m.a + (q - t0) / 1000 * rate; place(m, Math.min(t, m.b)); while (k < E.length && E[k].t <= t) put(E[k++], rate);
       if (t >= m.b) return over(); raf = requestAnimationFrame(tick);
     }; raf = requestAnimationFrame(tick);
   }
+  /** one thing that happens; rate 0: it has happened already */
   function put(e, rate) {
-    e.el?.classList.add('lit'); const f = F[e.w]; if (f) { f.classList.remove('s', 't', 'p', 'c'); void f.offsetWidth; f.classList.add(e.k); clearTimeout(f.off); f.off = setTimeout(() => f.classList.remove('s', 't', 'p', 'c'), Math.max(500, (e.k === 's' ? (e.e - e.t) * 1000 : 650) / rate)); }
+    e.el?.classList.add('lit'); const f = F[e.w]; if (f && rate) { f.classList.remove('s', 't', 'p', 'c'); void f.offsetWidth; f.classList.add(e.k); clearTimeout(f.off); f.off = setTimeout(() => f.classList.remove('s', 't', 'p', 'c'), Math.max(500, (e.k === 's' ? (e.e - e.t) * 1000 : 650) / rate)); }
     const n = NAME[e.w][L], b = el('p.' + e.k + '.' + e.w); if (e.k === 's') b.append(el('b', { text: n }), `“${w2(e.x)}”`); else if (e.k === 't') b.append(el('b', { text: L ? `${n} 心想` : `${n} thinks` }), w2(e.x)); else if (e.k === 'p') { const s = Math.round(e.t - e.m); b.append(el('b', { text: L ? `${n} ${s >= 1 ? s + ' 秒前' : '早'}就想好了` : `${n} had planned${s >= 1 ? ` ${s} s before` : ''}` }), L ? `要是${gap(e.x[1] || e.x[0])}，就${gap(e.d[1] || e.d[0])}` : `If ${e.x[0]}: ${e.d[0]}`); } else b.append(el('b', { text: L ? `${n} 正在写` : `${n} writes` }), el('code', { text: e.x[0].split('\n').find(l => /\w\.\w+\(/.test(l))?.trim() || e.x[0].split('\n')[0] }));
-    log.append(b); while (log.children.length > (root.clientWidth < 760 ? 2 : 6)) log.firstChild.remove(); if (e.k === 's') S.word(e.x[0].slice(0, 14), HEADS.indexOf(e.w) + 1); else if (e.k === 'c' || e.k === 'p') S.gold(HEADS.indexOf(e.w), .16); else S.key();
+    log.append(b); while (log.children.length > (root.clientWidth < 760 ? 2 : 5)) log.firstChild.remove(); if (!rate) return; if (e.k === 's') S.word(e.x[0].slice(0, 14), HEADS.indexOf(e.w) + 1); else if (e.k === 'c' || e.k === 'p') S.gold(HEADS.indexOf(e.w), .16); else S.key();
   }
+  /** the end: the four numbers stand on the picture, nothing below moves */
   function over() {
-    const m = M[i], c = m.count; halt(true); sum.replaceChildren(el('p', { text: T.secs[L](c.secs) }), el('ul', {}, T.sum[L](c).map(q => el('li', {}, el('b', { text: q[0] }), ' ' + q[1])))); bSlow.hidden = false; if (!calm()) [...sum.querySelectorAll('li')].forEach((l, k) => l.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: k * 140, fill: 'backwards' }));
+    const m = M[i], c = m.count; playing = null; stood = null; cancelAnimationFrame(raf); reel.pause(); m.head.classList.remove('goes'); root.classList.add('done'); root.classList.remove('stands'); log.replaceChildren(); say(bRun, x('run')); bSlow.hidden = false;
+    sum.replaceChildren(el('p', { text: T.secs[L](c.secs) }), el('ul', {}, T.sum[L](c).map(q => el('li', {}, el('b', { text: q[0] }), ' ' + q[1])))); if (!calm()) [...sum.querySelectorAll('li')].forEach((l, k) => l.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: k * 140, fill: 'backwards' }));
   }
-  function halt(end) { cancelAnimationFrame(raf); if (!playing && !end) return; playing = null; root.classList.remove('runs'); const m = M[i]; if (m?.head) { m.head.classList.remove('goes'); m.head.style.left = X(m, m.s) + '%'; m.run.forEach(e => e.el?.classList.remove('lit')); stamp.textContent = clock(m.s); } say(bRun, x('run')); log.replaceChildren(); }
+  /** back to the still second of the beginning */
+  function halt() { cancelAnimationFrame(raf); playing = null; stood = null; reel.pause(); root.classList.remove('runs', 'stands', 'done', 'reels'); const m = M[i]; if (m?.head) { m.head.classList.remove('goes'); m.head.style.left = X(m, m.s) + '%'; m.run.forEach(e => e.el?.classList.remove('lit')); stamp.textContent = clock(m.s); } say(bRun, x('run')); log.replaceChildren(); sum.replaceChildren(); }
 
-  root.addEventListener('keydown', e => { if (e.key === 'Escape' && (who || playing)) { const f = F[who]; halt(); open(null); f?.focus({ preventScroll: true }); e.stopPropagation(); } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { if (e.target.closest('pre')) return; e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } });
+  root.addEventListener('keydown', e => { if (e.key === 'Escape' && (who || playing || stood !== null)) { const f = F[who]; halt(); open(null); f?.focus({ preventScroll: true }); e.stopPropagation(); } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { if (e.target.closest('pre')) return; e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } });
   let px = null; mid.addEventListener('pointerdown', e => { px = e.pointerType === 'mouse' || e.target.closest?.('pre') ? null : [e.clientX, e.clientY]; }); mid.addEventListener('pointerup', e => { if (!px) return; const dx = e.clientX - px[0], dy = e.clientY - px[1]; px = null; if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) step(dx < 0 ? 1 : -1); });
 
   return {
@@ -310,6 +334,7 @@ const { paint, serial } = M["client/card.js"];
 
 const W0 = {
   title: ["ONE SEAT. WHO IS THE CLIENT?", "一个座位。谁是客户？"],
+  friend: ["Give a friend the seat.", "把座位留给朋友。"],
   text: ["The Trauma Team flyer takes one of you. Whoever you name gets the seat. Everybody else stays on the street.", "创伤小组的飞车只带走一个人。你报谁，座位就是谁的。别的人都留在街上。"],
   kin: ["Next of kin: your own name, if you like", "紧急联系人：填你自己也行"],
   card_empty: ["Write a name here", "写个名字"],
@@ -331,28 +356,31 @@ const W0 = {
   share: ["There is one seat. I said your name.", "只有一个座位，我报了你的名字。"],
   egg_teague: ["Noor agrees: “Client’s you, idiot! You’re the leg!”", "Noor 也这么说：“客户是你，傻子！伤了腿的是你！”"],
   egg_noor: ["Sunday agrees: “Take it. It’s yours, it was, the client is you.”", "Sunday 也这么说：“拿着。是你的，本来就是，客户是你。”"],
-  egg_red: ["“It asks who the client is. Nobody has ever said a name for me.” You just did.", "“它问客户是谁。从来没有人为我报过一个名字。”你刚刚报了。"]
+  egg_red: ["“It asks who the client is. Nobody has ever said a name for me.” You just did.", "“它问客户是谁。从来没有人为我报过一个名字。”你刚刚报了。"],
+  egg_v: ["Sunday agrees, at the top of his voice: “The client is V!”", "Sunday 也这么说，扯着嗓子喊的：“客户是 V！”"],
+  egg_city: ["The card knows that name. It would like an autograph first.", "这个名字，卡认得。它想先要个签名。"]
 };
 const OWN = {
   rescue: ['RESCUE CARD', '急救卡'], one: ['ONE CLIENT', '仅限一位客户'], client: ['CLIENT', '客户'], seat: ['ONE SEAT', '一个座位'], kin: ['NEXT OF KIN', '紧急联系人'], send: ['Send it', '发给 TA'], up: ['Save it upright', '存竖版'], wide: ['Save it wide', '存横版'], hold: ['Or hold a finger on the picture, and keep it.', '也可以长按图片，存下来。'], saved: ['It is in your downloads.', '存好了，在下载里。'], copied: ['Sentence and address are copied. The picture is in your downloads.', '那句话和网址已复制，图在下载里。'], page: ['NOBODY WROTE THIS', '没人写过'], alt: ['The rescue card, lit. Client: ', '亮着的急救卡。客户：'], dark: ['A white card without a name lies on the wet street.', '湿地上躺着一张白卡，上面没有名字。'], me: ['ME', '我']
 };
-const ME = /^(me+|i|myself|it[’']?s me|it is me|i am|我|是我|就是我|我自己|本人|俺|咱)[.!。！]*$/i, EGG = [[/^teague$/i, 'egg_teague'], [/^noor$/i, 'egg_noor'], [/^(red|the red one|red one|红的那个)$/i, 'egg_red']], MANY = /[,，、;；&＆]|\s(and|or)\s/i;
+const ME = /^(me+|i|myself|it[’']?s me|it is me|i am|我|是我|就是我|我自己|本人|俺|咱)[.!。！]*$/i, EGG = [[/^teague$/i, 'egg_teague'], [/^noor$/i, 'egg_noor'], [/^(red|the red one|red one|红的那个)$/i, 'egg_red'], [/^v$/i, 'egg_v'], [/^(johnny|johnny silverhand|silverhand|jackie|jackie welles|adam smasher|smasher|panam|panam palmer|judy|judy alvarez|kerry|kerry eurodyne|rogue|dexter deshawn|强尼|强尼.?银手|银手|杰克|杰克.?威尔斯|亚当.?重锤|帕南|朱迪)$/i, 'egg_city']], MANY = /[,，、;；&＆]|\s(and|or)\s/i;
 const signs = s => { const c = s.replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/gu, m => m === '\u200d' ? m : ' '); return typeof Intl !== 'undefined' && Intl.Segmenter ? [...new Intl.Segmenter().segment(c)].map(x => x.segment) : Array.from(c); };
 const cutTo = (s, n) => { const a = signs(s); return a.length > n ? a.slice(0, n).join('') : a.join(''); };
 
 function mount(element, opt = {}) {
   const D = opt.data || {}; let L = zh(opt.lang) ? 1 : 0, dead = false, done = null, late = 0, busy = false;
   const w = k => { const c = D.words?.[k]; return (c && (L ? c.zh : c.en)) || (W0[k] || OWN[k])[L]; }, foot = () => (D.site || (location.protocol === 'file:' ? '' : location.host + location.pathname.replace(/[^/]*$/, ''))).replace(/^https?:\/\//, '').replace(/\/$/, ''), link = () => D.url || location.origin + location.pathname;
-  const root = el('div.cl', { 'data-pl': 'client' }), free = follow(root), title = el('h3.cl-title'), text = el('p.cl-text'), night = el('canvas.cl-pic', { role: 'img' }), day = el('img.cl-pic.lit', { alt: '', draggable: 'true' }), pulse = el('i.cl-pulse', { 'aria-hidden': 'true' });
+  const root = el('div.cl', { 'data-pl': 'client' }), free = follow(root), title = el('h3.cl-title'), friend = el('p.cl-friend'), text = el('p.cl-text'), night = el('canvas.cl-pic', { role: 'img' }), day = el('img.cl-pic.lit', { alt: '', draggable: 'true' }), pulse = el('i.cl-pulse', { 'aria-hidden': 'true' });
   const name = el('input.cl-name', { type: 'text', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', enterkeyhint: 'done', maxlength: '120' }), kin = el('input.cl-kin', { type: 'text', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', maxlength: '120' });
+  name.addEventListener('input', e => { if (e.isComposing) return; const v = cutTo(name.value, 24); if (v !== name.value) name.value = v; });          /* the card has room for 24 letters: one sees where it ends */
   const go = el('button.cl-go', { type: 'submit' }), hint = el('p.cl-hint'), say = el('p.cl-say', { role: 'status', 'aria-live': 'polite' }), send = el('button.cl-send', { type: 'button', on: { click: () => share() } }), save = el('button.cl-save', { type: 'button', on: { click: () => keep(false) } }), wide = el('button.cl-wide', { type: 'button', on: { click: () => keep(true) } }), again = el('button.cl-again', { type: 'button', on: { click: () => fresh() } }), quiet = el('p.cl-quiet');
-  const form = el('form.cl-form', { novalidate: true, on: { submit: e => { e.preventDefault(); light(); } } }, el('div.cl-scene', {}, pulse, night, day, name), el('div.cl-side', {}, title, text, go, hint, say, kin, el('div.cl-do', {}, send, save, wide, again), quiet));
-  root.append(form); css(new URL('client.css', new URL("play/client/client.js", document.baseURI).href)).then(() => fonts()).then(() => { if (dead) return; element.append(root); draw(); });
+  const form = el('form.cl-form', { novalidate: true, on: { submit: e => { e.preventDefault(); light(); } } }, el('div.cl-scene', {}, pulse, night, day, name), el('div.cl-side', {}, title, friend, text, go, hint, say, kin, el('div.cl-do', {}, send, save, wide, again), quiet));
+  root.append(form); css(new URL('client.css', new URL("play/client/client.js", ROOT).href)).then(() => fonts()).then(() => { if (dead) return; element.append(root); draw(); });
   async function fonts() { try { const f = getComputedStyle(document.documentElement).getPropertyValue('--play-shout').split(',')[0]; await Promise.race([Promise.all([document.fonts.load(`800 40px ${f}`), document.fonts.load(`600 40px ${f}`)]), new Promise(r => setTimeout(r, 1500))]); } catch { } }
   const words = () => { const t = done?.when || new Date(), p = n => String(n).padStart(2, '0'), M = 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' '); return { rescue: OWN.rescue[L], one: OWN.one[L], client: OWN.client[L], seat: OWN.seat[L], kin: OWN.kin[L], date: L ? `${t.getFullYear()}.${p(t.getMonth() + 1)}.${p(t.getDate())} ${p(t.getHours())}:${p(t.getMinutes())}` : `${p(t.getDate())} ${M[t.getMonth()]} ${t.getFullYear()} ${p(t.getHours())}:${p(t.getMinutes())}` }; };
   const print = lit => ({ lit, name: lit ? (done.me ? OWN.me[L] : done.name) : '', kin: lit && !done.me ? cutTo(kin.value.trim(), 24) : '', words: words(), no: lit ? done.no : '00000000', text: lit ? w(done.me ? 'me_text' : 'card_text') : '', small: lit ? w(done.me ? 'me_small' : 'card_small') : '', foot: lit ? foot() : '', title: OWN.page[L] });
   function draw() {
-    root.lang = L ? 'zh-CN' : 'en'; title.replaceChildren(...clauses(w('title'), L, true)); text.textContent = w('text'); name.placeholder = w('card_empty'); name.setAttribute('aria-label', w('title')); go.textContent = w('button'); hint.textContent = w('hint'); send.textContent = w('send'); save.textContent = w('up'); wide.textContent = w('wide'); again.textContent = w('again'); kin.placeholder = w('kin'); kin.setAttribute('aria-label', w('kin')); quiet.textContent = w('private'); night.setAttribute('aria-label', OWN.dark[L]);
+    root.lang = L ? 'zh-CN' : 'en'; title.replaceChildren(...clauses(w('title'), L, true)); text.textContent = w('text'); friend.textContent = w('friend'); name.placeholder = w('card_empty'); name.setAttribute('aria-label', w('title')); go.textContent = w('button'); hint.textContent = w('hint'); send.textContent = w('send'); save.textContent = w('up'); wide.textContent = w('wide'); again.textContent = w('again'); kin.placeholder = w('kin'); kin.setAttribute('aria-label', w('kin')); quiet.textContent = w('private'); night.setAttribute('aria-label', OWN.dark[L]);
     const z = paint(night, 1080, 1350, print(false)); root.style.setProperty('--x', z.x * 100 + '%'); root.style.setProperty('--y', z.y * 125 + 'cqw'); root.style.setProperty('--w', z.w * 100 + '%'); root.style.setProperty('--turn', z.turn + 'rad'); root.style.setProperty('--z', z.size / 1080); if (done) finish(true);
   }
   function light() {
@@ -386,7 +414,7 @@ M["lib/street.js"] = (() => {
 const { el, css, calm, tell, follow } = M["lib/base.js"];
 const N = 5, COL = ['red', 'gold', 'blue'];
 function street() {
-  css(new URL('street.css', new URL("play/lib/street.js", document.baseURI).href));
+  css(new URL('street.css', new URL("play/lib/street.js", ROOT).href));
   const light = el('div.ps-light', { 'data-pl': '', 'aria-hidden': 'true' }), posts = el('div.ps-posts', { 'data-pl': '', 'aria-hidden': 'true' }), L = [];
   for (let i = 0; i < N; i++) {
     const band = el('i.ps-band', { style: { '--i': i } }, COL.map(c => el('b.' + c))), post = el('i.ps-post' + (i % 2 ? '.r' : '.l'), { style: { '--i': i } }, el('span.arm'), COL.map(c => el('b.' + c)), el('span.white'));
@@ -621,7 +649,7 @@ const { hear, open, ways } = M["pickup/machine.js"];
 const { read, machine, Wrong } = M["lib/tongue.js"];
 
 const T = {
-  plate: ['LET IT RING', '别接'], name: ['NO NAME', '没有名字'], ring: ['RING', '叮铃——'],
+  plate: ['LET IT RING', '别接'], name: ['NO NAME', '没有名字'], ring: ['RING', '叮铃——'], no: ['NICE TRY', '想得美'],
   who: ['Out of the box. Whoever picks up belongs to it.', '盒子里跑出来的。谁接电话，谁就归它。'], cut: ['It has no words of its own. It cuts yours.', '它没有自己的话，只会剪你这页上的字。'],
   hang: ['Hang up', '挂断'], writes: ['Night Shift writes', '夜班在写'], she: ['Night Shift', '夜班'],
   a: ['A telephone rings on the wet ground. The plate on it says: let it ring. Press, and you have picked up.', '湿地上有部电话在响，牌子上写着：别接。按下去，就是接了。'], still: ['The telephone. It is quiet now. Press, and you pick up.', '那部电话，现在不响了。按下去，还是接。'],
@@ -643,15 +671,15 @@ const PERIOD = 2650;                                  // ms from one ring to the
 const PRESS = 'a[href],button,[role=button],[role=tab],[role=switch],input,select,summary,label[for]';
 
 function mount(element, opt = {}) {
-  const data = opt.data || {}, root = data.root || document.body, i18n = k => T[k][L]; let L = zh(opt.lang) ? 1 : 0, deep = opt.depth === 'deep', dead = false, run = null, timer = 0, rung = 0, light = null, spoken = [], turn = +(visit.get('pickup.turn') || 0);
+  const data = opt.data || {}, root = data.root || document.body, i18n = k => T[k][L]; let L = zh(opt.lang) ? 1 : 0, deep = opt.depth === 'deep', dead = false, run = null, timer = 0, rung = 0, light = null, spoken = [], declined = false, turn = +(visit.get('pickup.turn') || 0);
   if (data.sound === false) S.mute(true);
   /* ---- the telephone on the wet ground ---- */
   const words = el('span.pk-letters'), name = el('span.pk-name'), r1 = el('b.pk-r.pk-1', { 'aria-hidden': 'true' }), r2 = el('b.pk-r.pk-2', { 'aria-hidden': 'true' });
-  const phone = el('button.pk-phone', { type: 'button', on: { click: () => pickUp() } }, el('i.pk-wet'), el('i.pk-shine'), el('i.pk-halo.pk-1'), el('i.pk-halo.pk-2'), el('span.pk-body', { html: BODY }), name, r1, r2, el('span.pk-plate', { 'aria-hidden': 'true' }, words));
+  const phone = el('button.pk-phone', { type: 'button', on: { click: e => !declined && spot.classList.contains('rings') && e.target.closest?.('[data-no]') ? decline() : pickUp() } }, el('i.pk-wet'), el('i.pk-shine'), el('i.pk-halo.pk-1'), el('i.pk-halo.pk-2'), el('span.pk-body', { html: BODY }), name, r1, r2, el('span.pk-plate', { 'aria-hidden': 'true' }, words));
   const spot = el('div.pk-spot' + (data.corner === 'left' ? '.left' : ''), { 'data-pl': 'pickup' }, phone);
   const text = () => { words.textContent = i18n('plate'); name.textContent = i18n('name'); r1.textContent = r2.textContent = i18n('ring'); phone.setAttribute('aria-label', i18n(spot.classList.contains('rings') ? 'a' : 'still')); spot.lang = L ? 'zh-CN' : 'en'; };
   const inPage = element && element !== document.body, free1 = follow(spot); let here = false;
-  css(new URL('pickup.css', new URL("play/pickup/pickup.js", document.baseURI).href)).then(() => { if (dead) return; (inPage ? element : document.body).append(spot); if (inPage) spot.classList.add('pk-placed'); text(); here = true; if (visit.get('pickup.done')) spot.classList.add('lies'); else if (data.after !== 0) timer = setTimeout(ring, data.after ?? 12000); });
+  css(new URL('pickup.css', new URL("play/pickup/pickup.js", ROOT).href)).then(() => { if (dead) return; (inPage ? element : document.body).append(spot); if (inPage) spot.classList.add('pk-placed'); text(); here = true; if (visit.get('pickup.done')) spot.classList.add('lies'); else if (data.after !== 0) timer = setTimeout(ring, data.after ?? 12000); });
 
   function ring() {
     clearTimeout(timer); if (dead || run) return; if (stage.busy || document.hidden) { timer = setTimeout(ring, 4000); return; }
@@ -660,21 +688,27 @@ function mount(element, opt = {}) {
   }
   function quiet() { clearTimeout(timer); spot.classList.remove('rings'); spot.classList.add('lies'); text(); tell('ring', { rings: false }); const p = (data.again || [45000, 100000])[rung++]; if (p && !visit.get('pickup.done')) timer = setTimeout(ring, p); }
 
+  /** the red key: it lies dark for a moment. Then it rings again, and the plate has read what the visitor did */
+  function decline() { declined = true; clearTimeout(timer); S.wake(); S.click(true); spot.classList.remove('rings'); spot.classList.add('lies'); text(); tell('ring', { rings: false }); timer = setTimeout(() => { ring(); words.textContent = i18n('no'); }, 2600); }
+
   /* ---- somebody picks up ---- */
   async function pickUp() {
     if (run || dead || !stage.take('pickup')) return; clearTimeout(timer); const rang = spot.classList.contains('rings'); S.wake(); if (rang) S.bell(.4, .17);
-    const red = life(), gold = life(); run = { red, gold }; visit.set('pickup.done', 1); visit.set('pickup.turn', ++turn); if (!here) await css(new URL('pickup.css', new URL("play/pickup/pickup.js", document.baseURI).href));
+    const red = life(), gold = life(); run = { red, gold }; visit.set('pickup.done', 1); visit.set('pickup.turn', ++turn); if (!here) await css(new URL('pickup.css', new URL("play/pickup/pickup.js", ROOT).href));
     const back = document.activeElement, say = el('div.pk-say'), cut = el('p.pk-cut', { text: i18n('cut') }), live = el('p.pk-live', { 'aria-live': 'assertive' }), code = el('div.pk-code', { hidden: true }), she = el('p.pk-she', { hidden: true });
     const hang = el('button.pk-hang', { type: 'button', text: i18n('hang'), on: { click: () => stop() } });
     const over = el('div.pk-over', { 'data-pl': 'pickup', role: 'dialog', 'aria-modal': 'true', 'aria-label': i18n('name'), lang: L ? 'zh-CN' : 'en' }, el('header', {}, el('h2', { text: i18n('name') }), el('p', { text: i18n('who') })), say, cut, code, she, hang, live), free2 = follow(over);
-    const stop = () => { if (!red.over) red.end(); else gold.hurry(); }, keys = e => { if (e.key === 'Escape') { e.preventDefault(); stop(); } else if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Tab'].includes(e.key) && !e.target.closest?.('.pk-deep')) { if (e.key === ' ' && document.activeElement === hang) return; e.preventDefault(); if (e.key === 'Tab') hang.focus(); } }, no = e => { if (!e.target.closest?.('.pk-deep')) e.preventDefault(); };
+    const stop = () => { if (!red.over) { red.end(); if (!deep) release(); } else gold.hurry(); }, keys = e => { if (e.key === 'Escape') { e.preventDefault(); stop(); } else if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'Tab'].includes(e.key) && !e.target.closest?.('.pk-deep')) { if (e.key === ' ' && document.activeElement === hang) return; e.preventDefault(); if (e.key === 'Tab') hang.focus(); } }, no = e => { if (!e.target.closest?.('.pk-deep')) e.preventDefault(); };
     /* it listens before anything is laid over the page */
     const ear = hear(root, [words]), S3 = ear.speak(L ? 'zh' : 'en', 3, spoken.slice(-6)); spoken.push(...S3); const cuts = S3.flatMap(s => s.cuts); const put = open(cuts);
     for (const s of S3) { const line = el('p.pk-line', { 'aria-hidden': 'true' }); s.cuts.forEach(c => { c.el = strip(c); line.append(c.el); if (c.stop) c.el.append(el('i', { text: c.stop })); }); say.append(line); }          // all lines stand from the beginning, unseen: nothing shifts later
     document.body.append(over); addEventListener('keydown', keys, true); over.addEventListener('wheel', no, { passive: false }); over.addEventListener('touchmove', no, { passive: false });
     light = street(); light.show(); spot.classList.remove('rings', 'lies'); spot.classList.add('held'); document.documentElement.dataset.plLight = 'red'; hang.focus({ preventScroll: true });
+    /* hung up, or she has taken over: the page is free at once. Her program and her line play on over it and catch nothing; a turn of the wheel or a press ends them */
+    const skip = e => { if (e.type === 'keydown' && ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return; gold.hurry(); }, ends = ['wheel', 'touchmove', 'pointerdown', 'keydown'];
+    const release = () => { if (over.classList.contains('pk-free')) return; over.classList.add('pk-free'); over.removeAttribute('aria-modal'); over.removeEventListener('wheel', no); over.removeEventListener('touchmove', no); removeEventListener('keydown', keys, true); ends.forEach(n => addEventListener(n, skip, { passive: true, capture: true })); document.addEventListener('film:open', skip); if (back?.isConnected) back.focus?.({ preventScroll: true }); };
     const shiver = [], still = () => shiver.splice(0).forEach(a => a.cancel()); let hush = () => { }; tell('pickup', { on: true });
-    const clean = () => { still(); hush(); cuts.forEach(c => { const h = c.home?.host; if (h) { h.classList.remove('pk-out'); if (!h.className) h.removeAttribute('class'); } }); put(); free2(); light?.gone(); over.remove(); removeEventListener('keydown', keys, true); delete document.documentElement.dataset.plLight; spot.classList.remove('held'); spot.classList.add('lies'); text(); run = null; stage.leave('pickup'); tell('pickup', { on: false }); back?.isConnected && back.focus?.({ preventScroll: true }); }; run.clean = clean;
+    const clean = () => { still(); hush(); cuts.forEach(c => { const h = c.home?.host; if (h) { h.classList.remove('pk-out'); if (!h.className) h.removeAttribute('class'); } }); put(); free2(); light?.gone(); over.remove(); removeEventListener('keydown', keys, true); ends.forEach(n => removeEventListener(n, skip, { capture: true })); document.removeEventListener('film:open', skip); delete document.documentElement.dataset.plLight; spot.classList.remove('held'); spot.classList.add('lies'); text(); run = null; stage.leave('pickup'); tell('pickup', { on: false }); if (!over.classList.contains('pk-free')) back?.isConnected && back.focus?.({ preventScroll: true }); }; run.clean = clean;
 
     /* red: the lamps, from top to bottom; before a lamp turns it blinks twice */
     S.click(true); hush = S.hold(); await red.wait(260);
@@ -690,11 +724,11 @@ function mount(element, opt = {}) {
     if (!red.over && !S3.length) await red.wait(1500); red.end(); if (dead) return;
 
     /* gold: she writes, it runs */
-    over.classList.add('pk-gold'); document.documentElement.dataset.plLight = 'gold'; still(); S.chime(); code.hidden = false; const P = CODE[(turn - 1) % CODE.length], did = [], lines = P.map((t, i) => el('li', {}, el('code'))); code.append(el('h3', { text: i18n('writes') }), el('ol', {}, lines)); await gold.wait(420); if (dead) return;
+    if (!deep) release(); over.classList.add('pk-gold'); document.documentElement.dataset.plLight = 'gold'; still(); S.chime(); code.hidden = false; const P = CODE[(turn - 1) % CODE.length], did = [], lines = P.map((t, i) => el('li', {}, el('code'))); code.append(el('h3', { text: i18n('writes') }), el('ol', {}, lines)); await gold.wait(420); if (dead) return;
     const W = world(cuts.filter(c => c.up), { gold, still, hush: r => hush(r), did });
     await play(P.join('\n'), W, { gold, lines, did }); if (dead) return;
     for (const c of cuts) if (c.up && !c.back) W.home(c); hush(.1); await gold.wait(calm() ? 950 : 420); if (dead) return; put(); say.remove();
-    const q = SHE[(turn - 1) % SHE.length]; she.append(el('img', { src: new URL('shift.jpg', new URL("play/pickup/pickup.js", document.baseURI).href), alt: '', width: 72, height: 72 }), el('span', {}, el('b', { text: i18n('she') }), el('q', {}, clauses(q[L], L)), L ? el('small.pk-orig', { lang: 'en', text: q[0] }) : null)); she.hidden = false; live.textContent = `${i18n('she')}: ${q[L]}`; over.classList.add('pk-said'); light.lamps.forEach(l => l.set('gold')); await gold.wait(650); if (dead) return; S.fine(); light.rest(gold); document.documentElement.dataset.plLight = 'white';
+    const q = SHE[(turn - 1) % SHE.length]; she.append(el('img', { src: new URL('shift.jpg', new URL("play/pickup/pickup.js", ROOT).href), alt: '', width: 72, height: 72 }), el('span', {}, el('b', { text: i18n('she') }), el('q', {}, clauses(q[L], L)), L ? el('small.pk-orig', { lang: 'en', text: q[0] }) : null)); she.hidden = false; live.textContent = `${i18n('she')}: ${q[L]}`; over.classList.add('pk-said'); light.lamps.forEach(l => l.set('gold')); await gold.wait(650); if (dead) return; S.fine(); light.rest(gold); document.documentElement.dataset.plLight = 'white';
     if (deep && !dead) { await gold.wait(500); await explain({ over, code, lines, P, did, S3, ear, gold, hang, q, clean }); } else await gold.wait(3600);
     if (dead) return; over.classList.add('leaves'); await new Promise(r => setTimeout(r, calm() ? 0 : 420)); if (run) clean();
   }
@@ -757,14 +791,14 @@ function mount(element, opt = {}) {
 }
 const BODY = `<svg viewBox="0 0 150 104" aria-hidden="true"><defs><linearGradient id="pk-s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6D6"/><stop offset=".55" stop-color="#FFD24A"/><stop offset="1" stop-color="#E08A1C"/></linearGradient></defs>
 <path d="M16 62 L95 25 Q100 23 104 26 L139 52 Q143 56 138 59 L58 97 Q53 99 49 96 L15 70 Q11 66 16 62z" fill="#050507"/><path d="M16 57 L95 20 Q100 18 104 21 L139 47 Q143 51 138 54 L58 92 Q53 94 49 91 L15 65 Q11 61 16 57z" fill="#1d1c25" stroke="#4b4a58" stroke-width="1"/>
-<path class="scr" d="M31 58 L95 28.500 L127 51 L60 82.500z" fill="#15130f"/><path class="lit" d="M31 58 L95 28.500 L127 51 L60 82.500z" fill="url(#pk-s)"/><g class="lit"><ellipse cx="71" cy="70.500" rx="6.400" ry="3.900" transform="rotate(-8 71 70.500)" fill="#D21F2C"/><ellipse cx="111" cy="52" rx="6.400" ry="3.900" transform="rotate(-8 111 52)" fill="#1E8E4A"/></g><path d="M22 60.500 l5 -2.300" stroke="#07060A" stroke-width="2.400" stroke-linecap="round"/><path d="M128.500 46 l4 3" stroke="#07060A" stroke-width="2" stroke-linecap="round"/></svg>`;
+<path class="scr" d="M31 58 L95 28.500 L127 51 L60 82.500z" fill="#15130f"/><path class="lit" d="M31 58 L95 28.500 L127 51 L60 82.500z" fill="url(#pk-s)"/><g class="lit"><ellipse cx="71" cy="70.500" rx="6.400" ry="3.900" transform="rotate(-8 71 70.500)" fill="#D21F2C"/><ellipse cx="111" cy="52" rx="6.400" ry="3.900" transform="rotate(-8 111 52)" fill="#1E8E4A"/></g><ellipse data-no="" cx="71" cy="70.500" rx="17" ry="13" fill="transparent"/><path d="M22 60.500 l5 -2.300" stroke="#07060A" stroke-width="2.400" stroke-linecap="round"/><path d="M128.500 46 l4 3" stroke="#07060A" stroke-width="2" stroke-linecap="round"/></svg>`;
 
 return { get mount() { return mount; } };
 })();
 /* silence/silence.js */
 M["silence/silence.js"] = (() => {
 // SILENCE. A lit window with a price: thirty seconds of silence. Paid with nothing. The page stops, turns blue, the rain hangs in the air, a thin number counts down, one sentence of the nights stands alone.
-// mount(element, { lang, depth, data }) -> { setLang, setDepth, buy, unmount }
+// mount(element, { lang, depth, data }) -> { setLang, buy, unmount }
 // data (all of it may be missing): root = what shall stop (document.body), secs = 30, lines = [[en, zh, who, whoZh, night, time], …] instead of the ten below
 const { el, css, calm, clauses, follow, zh, life, rnd, visit, tell, stage } = M["lib/base.js"];
 const S = M["lib/sound.js"];
@@ -772,8 +806,7 @@ const { street } = M["lib/street.js"];
 
 const T = {
   sign: ['SILENCE', '安静'], secs: [n => `${n} SECONDS`, n => `${n} 秒`], ask: ["Thirty seconds of silence? It’s free.", "要三十秒安静吗？免费。"], buy: ['Buy thirty seconds of silence', '买三十秒安静'], text: ["That night somebody upstairs paid for thirty seconds of silence, and the whole street went quiet.", "那天夜里，楼上真有人花钱买过，整条街都静了下来。"], stop: ['Enough', '够了'],
-  bought: ['Silence has been purchased. Thirty seconds. Thank you.', '已有人买下安静。三十秒。谢谢。'], end: ['Extension declined. Enjoy your night.', '安静未续费。祝您今晚愉快。'], posts: ['The lamp posts', '路灯广播'],
-  deep: [(n, v, a) => `What stops: ${n} running animations and ${v} moving pictures. ${a} drops of rain hang in the air. When the time is up, each goes on from where it stood.`, (n, v, a) => `停下来的有：${n} 个正在跑的动画，${v} 段动着的画面。${a} 滴雨悬在半空。时间一到，各自从停下的地方接着走。`]
+  bought: ['Silence has been purchased. Thirty seconds. Thank you.', '已有人买下安静。三十秒。谢谢。'], end: ['Extension declined. Enjoy your night.', '安静未续费。祝您今晚愉快。'], posts: ['The lamp posts', '路灯广播']
 };
 /* word for word out of the nights; nothing of them tells how the film ends */
 const LINES = [
@@ -785,11 +818,11 @@ const LINES = [
 ];
 
 function mount(element, opt = {}) {
-  const D = opt.data || {}, secs = D.secs || 30, pool = D.lines || LINES; let L = zh(opt.lang) ? 1 : 0, deep = opt.depth === 'deep', dead = false, run = null;
+  const D = opt.data || {}, secs = D.secs || 30, pool = D.lines || LINES; let L = zh(opt.lang) ? 1 : 0, dead = false, run = null;
   const sign = el('b.sl-sign'), n = el('span.sl-n'), price = el('span.sl-price'), tale = el('span.sl-text');
   const win = el('button.sl-win', { type: 'button', 'data-pl': 'silence', on: { click: () => buy() } }, el('span.sl-glass', {}, el('i.sl-who', { 'aria-hidden': 'true' }), sign, n), tale, el('span.sl-tag', {}, price)), free = follow(win);
   const text = () => { sign.textContent = T.sign[L]; n.textContent = T.secs[L](secs); price.replaceChildren(...clauses(T.ask[L], L, true)); tale.replaceChildren(...clauses(T.text[L], L)); win.lang = L ? 'zh-CN' : 'en'; win.setAttribute('aria-label', `${T.text[L]} ${T.ask[L]}`); };
-  css(new URL('silence.css', new URL("play/silence/silence.js", document.baseURI).href)).then(() => { if (dead) return; text(); element.append(win); });
+  css(new URL('silence.css', new URL("play/silence/silence.js", ROOT).href)).then(() => { if (dead) return; text(); element.append(win); });
 
   /** everything on the page that moves stops where it is; back() lets it go on from there */
   function freeze(root) {
@@ -808,9 +841,9 @@ function mount(element, opt = {}) {
     if (run || dead || !stage.take('silence')) return; S.wake(); const q = life(); run = q; const back = document.activeElement, before = freeze(D.root), light = street();
     const last = +(visit.get('silence.n') || -1); let i = last < 0 ? Math.floor(Math.random() * pool.length) : (last + 1 + Math.floor(Math.random() * 3)) % pool.length; if (i === last) i = (i + 1) % pool.length; visit.set('silence.n', i); const s = pool[i];
     const cv = el('canvas.sl-rain', { 'aria-hidden': 'true' }), num = el('span.sl-count', { 'aria-hidden': 'true', text: secs }), post = el('p.sl-post', { role: 'status' }), line = el('figure.sl-line', {}, el('blockquote', {}, clauses(s[L] || s[0], L)), L ? el('p.sl-orig', { lang: 'en', text: s[0] }) : null, el('figcaption', {}, el('b', { text: L ? `${s[3]}心想` : `${s[2]} thinks` }), L ? `，${s[5]} ${s[6]}` : `, ${s[4].toLowerCase()}, ${s[6]}`)), dark = el('div.sl-dark', { 'data-pl': 'quiet', 'aria-hidden': 'true' }), stop = el('button.sl-stop', { type: 'button', text: T.stop[L], on: { click: () => q.hurry() } });
-    const over = el('div.sl-front', { 'data-pl': 'quiet', role: 'dialog', 'aria-modal': 'true', 'aria-label': T.buy[L], lang: L ? 'zh-CN' : 'en' }, cv, line, num, post, stop), note = deep && el('p.sl-deep'), f2 = follow(over); if (note) over.append(note);
+    const over = el('div.sl-front', { 'data-pl': 'quiet', role: 'dialog', 'aria-modal': 'true', 'aria-label': T.buy[L], lang: L ? 'zh-CN' : 'en' }, cv, line, num, post, stop), f2 = follow(over);
     const no = e => e.preventDefault(), keys = e => { if (e.key === 'Escape') { e.preventDefault(); q.hurry(); } else if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', 'Tab', ' '].includes(e.key)) { if (e.key === ' ' && document.activeElement === stop) return; e.preventDefault(); if (e.key === 'Tab') stop.focus(); } };
-    document.body.append(dark, over); over.addEventListener('wheel', no, { passive: false }); over.addEventListener('touchmove', no, { passive: false }); addEventListener('keydown', keys, true); light.show(); stop.focus({ preventScroll: true }); const r = rain(cv); r.draw(0); if (note) note.textContent = T.deep[L](before.a, before.v, r.N);
+    document.body.append(dark, over); over.addEventListener('wheel', no, { passive: false }); over.addEventListener('touchmove', no, { passive: false }); addEventListener('keydown', keys, true); light.show(); stop.focus({ preventScroll: true }); const r = rain(cv); r.draw(0);
     const speak = async t => { post.textContent = ''; post.append(el('b', { text: T.posts[L] }), t); post.classList.add('there'); }; tell('silence', { on: true }); S.hush(); void over.offsetWidth; dark.classList.add('there'); over.classList.add('there'); light.lamps.forEach(l => l.set('blue')); tell('light', { color: 'blue', at: 1 }); speak(T.bought[L]);
     const t0 = performance.now(); let raf = 0, quietAt = 2600, shown = secs; q.wait(quietAt).then(() => post.classList.remove('there')); q.wait(1500).then(() => line.classList.add('there'));
     const tick = now => { const t = (now - t0) / 1000, left = Math.max(0, Math.ceil(secs - t)); if (left !== shown) { shown = left; num.textContent = left; } if (run === q && !q.quick) raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick);
@@ -820,7 +853,7 @@ function mount(element, opt = {}) {
     S.wake(); S.chime(true); line.classList.remove('there'); dark.classList.remove('there'); speak(T.end[L]); over.classList.add('falls'); S.drop(0); const t1 = performance.now(), fall = now => { const t = (now - t1) / 1000; r.draw(calm() ? t * 60 : r.H * (t * .4 + t * t * 1.5), 1 + Math.min(2, t * 2)); if (t < 1.7 && !dead) requestAnimationFrame(fall); }; requestAnimationFrame(fall);
     before.back(); light.rest(q); over.classList.add('ends'); await q.wait(2900); if (dead) return; over.classList.remove('there'); await new Promise(r2 => setTimeout(r2, calm() ? 0 : 450)); if (!dead) done(); function done() { f2(); dark.remove(); over.remove(); removeEventListener('keydown', keys, true); run = null; stage.leave('silence'); tell('silence', { on: false }); back?.isConnected && back.focus?.({ preventScroll: true }); }
   }
-  return { setLang(l) { L = zh(l) ? 1 : 0; text(); }, setDepth(d) { deep = d === 'deep'; }, buy, unmount() { dead = true; const q = run; q?.clean?.(); q?.end(); free(); win.remove(); } };
+  return { setLang(l) { L = zh(l) ? 1 : 0; text(); }, buy, unmount() { dead = true; const q = run; q?.clean?.(); q?.end(); free(); win.remove(); } };
 }
 
 return { get mount() { return mount; } };
@@ -846,7 +879,7 @@ function mount(element, opt = {}) {
   const box = el('aside.db', { 'data-pl': 'debt' }, el('div.db-plate', {}, from, hello, el('p.db-sum', {}, num, due)), el('div.db-do', {}, b1, b2), small, say, more), free = follow(box);
   const n = v => v.toLocaleString('en-US'), text = () => { box.lang = L ? 'zh-CN' : 'en'; box.setAttribute('aria-label', T.from[L]); from.textContent = T.from[L]; hello.replaceChildren(...clauses(T.hello[L], L, true)); num.textContent = n(sum); due.textContent = T.due[L]; b1.textContent = T.later[L]; b2.textContent = T.excuse[L]; small.textContent = T.small[L]; say.replaceChildren(...(said ? clauses(T.a[said][L], L, true) : [])); more.textContent = deep && said ? T.deep[L] : ''; };
   const room = () => document.documentElement.style.setProperty('--play-bottom', there && innerWidth < 760 ? box.offsetHeight + 14 + 'px' : '0px');
-  css(new URL('debt.css', new URL("play/debt/debt.js", document.baseURI).href)).then(() => { if (!dead && D.after !== 0 && (D.always || !known())) t = setTimeout(show, D.after ?? 5000); });
+  css(new URL('debt.css', new URL("play/debt/debt.js", ROOT).href)).then(() => { if (!dead && D.after !== 0 && (D.always || !known())) t = setTimeout(show, D.after ?? 5000); });
 
   function show() { clearTimeout(t); if (dead || there) return; if (stage.busy || document.hidden) { t = setTimeout(show, 3000); return; } there = true; note(); text(); document.body.append(box); void box.offsetWidth; box.classList.add('there'); room(); if (S.ok()) S.chime(); tell('debt', { on: true }); t = setTimeout(() => answer('gone'), D.stay ?? 30000); }
   function answer(k) {

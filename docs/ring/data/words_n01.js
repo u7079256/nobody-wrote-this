@@ -1,6 +1,6 @@
 /* n01 in Chinese, and what the page shows of it by itself. lines, thoughts: in the order of data/n01.js. plans: who|second it came true -> what for, what. auto: which thoughts it shows until somebody chooses one of the six. start: the second with which the page begins. dark: between these seconds the picture is dark, and the page shows the street close up in its place. end: how it ended, in one line. */
 window.LIVEWORDS = window.LIVEWORDS || {}; LIVEWORDS.n01 = {
-start: 34.6, end: ["The seat went up empty.", "座位空着飞走了。"],
+start: 36.9, end: ["The seat went up empty.", "座位空着飞走了。"],
 auto: [2, 8, 15, 20, 23, 29, 33, 37, 42, 45, 48, 53, 61, 66, 76, 81, 86, 91, 100, 109, 116, 124, 129, 135, 143, 152, 159, 164, 169, 174, 179, 185, 192, 197, 203, 213, 219, 224, 233, 238, 246, 252, 259, 268, 274, 281, 284, 288, 296, 298, 310, 316, 322, 327, 332, 337, 344, 348, 356, 361, 368, 373, 380, 390, 392, 399, 403, 406, 409, 420, 423, 426, 430, 435, 442, 444, 448, 452, 458, 466, 469, 471, 479, 483, 490, 496, 501, 505],
 lines: [
 "车在街那头。五份，别争。",
@@ -208,7 +208,7 @@ lines: [
 "Salma 的手臂。跑了三十一家店，她一声没吭。",
 "差四分两点半。别是这样，别让一台机器说出来。",
 "差四分两点半。他们按手指头收他的钱。",
-"差四分两点半。限家用。他哪有家。",
+"两点半一到，就只能在家里用了。他哪有家啊。",
 "黑钢。Salma 的。他早就知道。",
 "在肩上拍两下。用的就是那只手。",
 "四分钟，那只手就停了。",

@@ -31,6 +31,12 @@ Every night starts at the same moment: Sunday wanted to shoot a lock open and go
 
 After that, every night goes its own way.
 
+## Read their minds
+
+While LET IT RING runs, press **Read their minds** (or B). The film goes on, and beside it you see what goes through every head at that second, which program was just written, and how many seconds before it was needed. Some thoughts are there more than a second before the words.
+
+Or just watch the story first.
+
 ## Two of them have no hands. So they write.
 
 Night 1, 2:35. Something else has taken over a man's chrome arms, and there is a gun in them. Night Shift, who lives in V's head and cannot touch anything, has been writing for thirteen seconds. V puts her bare hand on the steel, and this goes in:
@@ -59,7 +65,7 @@ In the same second the steel fingers open and the gun lies on the road. V kicks 
 
 ## Three things nobody wrote
 
-**Say something stupid.** The red one can speak in anybody's voice. How to tell the real one, we did not say. In a dry run (we did twenty-one of them, on a model of the street, without the game) something calls Noor out of wrists and phones and says it is Sunday. She makes up a test on the spot.
+**Say something stupid.** The red one can speak in anybody's voice. How to tell the real one, we did not say. In a rehearsal (we did twenty-one of them, on a model of the street, without the game) something calls Noor out of wrists and phones and says it is Sunday. She makes up a test on the spot.
 
 > **Noor:** “Sunday, say something stupid, something only you say!”<br>
 > **Sunday:** “I aimed at a lock, girl, and I murdered an aquarium!”<br>
@@ -73,7 +79,7 @@ In the same second the steel fingers open and the gun lies on the road. V kicks 
 
 > **The red one** thinks, night 4: *She put her hand in mine. Nobody closed the lid.*
 
-There are more, each with its night and its second: [things nobody wrote](https://u7079256.github.io/nobody-wrote-this/#things).
+There are more, each with its night and its second: [things nobody wrote](https://u7079256.github.io/nobody-wrote-this/how/#things).
 
 ## How it works
 
@@ -82,9 +88,11 @@ There are more, each with its night and its second: [things nobody wrote](https:
 3. **Thinking ahead.** Thinking takes a second or two, and a car does not wait. So they decide beforehand: *if this happens, I do that.* In four nights they wrote down 6,253 such plans, and for 601 of them the moment came.
 4. **Hands.** A grammar we wrote turns plain words into steps, looks, a hand on a shoulder, in the running game.
 5. **Programs.** Night Shift's cars are gold, the red one's are red. When a car's lights change colour, one side has taken it from the other: 127 times in four nights.
-6. **The street makes trouble, too.** This part is ours: phones, lamps, a debt, a waiter, a block that is to be cleared by fire at six in the morning. And one hand that goes up to the phone by itself. In all four nights Night Shift orders it back, and four times the hand is quicker.
+6. **The street makes trouble, too.** This part is ours: phones, lamps, a debt, a waiter, a block that is to be cleared by fire at six in the morning. And one hand that goes up to the phone by itself. Night Shift could take the call or hold the hand back. In all four nights she holds it back, and four times the hand is quicker.
 
-If you do not believe it, good: [everything the six said, thought, planned, did and wrote](https://u7079256.github.io/nobody-wrote-this/evidence/), four nights, second by second. Read a whole night. Find one line that somebody wrote for them. What we told them, the six cards in full, the rules and all 2,924 questions word for word, is in a locked folder. Soon you can ask to read it.
+There is a whole page about it: [how it works](https://u7079256.github.io/nobody-wrote-this/how/).
+
+If you do not believe it, good: [everything the six said, thought, planned, did and wrote](https://u7079256.github.io/nobody-wrote-this/evidence/), four nights, second by second. Read a whole night. Find one line that somebody wrote for them. What we told them, the six cards in full, the rules and all 2,924 questions word for word, is in a locked folder. [Ask for access](https://drive.google.com/drive/folders/1BewAMKQSY0Wt6DxRA0LSG0NxM0x967jE) and write who you are and what you want to do with it. We read every request.
 
 ## Take something with you
 
