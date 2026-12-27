@@ -16,13 +16,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../icon/favicon.svg" type="image/svg+xml"><link rel="icon" href="../icon/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../icon/apple-touch-icon.png">
-<link rel="stylesheet" href="room.css?12d9ba99">
+<link rel="stylesheet" href="room.css?a85ee892">
 <script>
 (() => { const H = document.documentElement, q = new URLSearchParams(location.search); let l; try { l = localStorage.getItem('drive-lang'); localStorage.removeItem('nwt-depth'); } catch { } let b; try { b = performance.getEntriesByType('navigation')[0].type === 'back_forward'; } catch { } l = (b && l) || q.get('lang') || l || (/^zh/i.test(navigator.language) ? 'zh' : 'en'); H.lang = /^zh/i.test(l) ? 'zh-CN' : 'en'; let m; try { m = localStorage.getItem('nwt-motion'); } catch { } H.dataset.motion = m || (matchMedia('(prefers-reduced-motion:reduce)').matches ? 'calm' : 'on'); H.dataset.light = 'white'; H.classList.add('js');
   /* addresses from the time of the PLAIN / DEEP switch: the technical side is a room of its own now */
   if (q.has('depth') || q.has('deep')) { const deep = q.get('depth') === 'deep' || (!q.has('depth') && q.get('deep') !== '0'), h = location.hash.slice(1), to = { six: 'head', strange: 'head', wrote: 'given', evidence: 'records', film: 'four-nights', four: 'four-nights', how: '' }; if (deep && '../' === '' && /(\/|index\.html)$/.test(location.pathname)) { const w = h in to ? to[h] : h; location.replace('how/index.html' + (q.get('lang') ? '?lang=' + (l === 'zh' ? 'zh' : 'en') : '') + (w ? '#' + w : '')); return; } const u = new URL(location); u.searchParams.delete('depth'); u.searchParams.delete('deep'); try { history.replaceState(history.state, '', u); } catch { } } })();
 </script>
-<link rel="stylesheet" href="../street.css?12d9ba99">
+<link rel="stylesheet" href="../street.css?a85ee892">
 <script>
 /* a press on a film counts from the first moment one can see the button: it is kept here until the player is there, and the film is on its way already */
 addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'), F = {"ring":"films/let_it_ring.mp4","uncut":"films/night4_uncut.mp4","drive":"drive/media/film.mp4","takeA":"drive/media/takeA.mp4","takeB":"drive/media/takeB.mp4","update":"update/media/driver_update.mp4"}; if (!b) return; const p = b.dataset.play, k = F[p] ? p : Object.keys(F).find(x => p.endsWith(F[x])); if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = '../' + F[k]; if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
@@ -43,6 +43,7 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
     <a href="../index.html#night" data-to="night"><span class="en">Read their minds</span><span class="zh">看他们在想什么</span><small><span class="en">Next to the video, with a map of the street</span><span class="zh">边看录像边看，还有整条街的地图</span></small></a>
     
     <a href="../index.html#take" data-to="take"><span class="en">Stickers</span><span class="zh">贴纸</span><small><span class="en">Cards and wallpapers, too</span><span class="zh">还有卡片和壁纸</span></small></a>
+    <a class="tb-git" href="https://github.com/u7079256/nobody-wrote-this" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><b>GitHub</b><small><span class="en">The project, on GitHub</span><span class="zh">项目主页</span></small></a>
     <button type="button" class="motion" aria-pressed="true"><span class="en">Motion</span><span class="zh">动效</span></button>
   </div>
   <button type="button" class="tb-lang" id="lang"><span class="fx-en" lang="zh-CN" aria-label="切换到中文">中文</span><span class="fx-zh" lang="en" aria-label="Switch to English">EN</span></button>
@@ -1907,9 +1908,9 @@ for m in mine():
     m.hold()</code></pre><button type="button" class="more"><span class="en">all 17 lines</span><span class="zh">全部 17 行</span></button><p class="did no"><b><span class="en">The street did not take it</span><span class="zh">街上不收</span>:</b> Line 1 cannot be read (a program): invalid syntax.</p></li></ol>
 <p class="do last"><a class="ring open" href="../evidence/"><span class="en">The record</span><span class="zh">全部记录</span></a></p></div></section>
 </main>
-<script src="room.js?12d9ba99" defer></script><nav class="nw-out"><a class="nw-back" data-back href="../how/index.html" aria-label="Back to: How it works / 返回：怎么做到的"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2.500 10l7.500 8" fill="none" stroke="currentColor" stroke-width="3.200"/></svg><span><span class="fx-en">How it works</span><span class="fx-zh">怎么做到的</span></span></a></nav>
+<script src="room.js?a85ee892" defer></script><nav class="nw-out"><a class="nw-back" data-back href="../how/index.html" aria-label="Back to: How it works / 返回：怎么做到的"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2.500 10l7.500 8" fill="none" stroke="currentColor" stroke-width="3.200"/></svg><span><span class="fx-en">How it works</span><span class="fx-zh">怎么做到的</span></span></a></nav>
 <footer><p><span class="en">This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span><span class="zh">非官方同人作品，未经 CD PROJEKT RED 认可或背书。This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span></p></footer>
 <script type="application/json" id="words">{"en": {"title": "The 110 programs they wrote", "description": "All 110 programs that two of the six wrote while the nights ran, whole, with what each of them moved."}, "zh": {"title": "他们写的 110 段程序", "description": "六个里有两个，夜里会现写程序。110 段全文都在，每段动了什么也在。"}}</script>
-<script src="../street.js?12d9ba99"></script>
+<script src="../street.js?a85ee892"></script>
 </body>
 </html>
