@@ -528,7 +528,7 @@ html[lang^=zh] :is(.fx-films,.fx-next,.fx-pair){--fx-shout:StreetHan,"Nwt Street
    Pages of build.py: it is fixed, --bar is its height. The three rooms: it is sticky and takes its place (.tb-room).
    Colours: whatever can be pressed answers in cyan, where one is is cyan. The rooms do not know the names of 1_street.css, so the colours stand here under names of their own. */
 :root{--bar:48px;--second:0px}@media (max-width:819px){:root{--second:0px}}
-#topbar,#topbar :where(.tb-back,.tb-back span,.tb-home,.tb-home *,.tb-films,.tb-films span,.tb-menu,.tb-menu *,.tb-more,.tb-more>a,.tb-more>a *,.tb-more>button,.tb-more>button *,.tb-lang,.tb-lang *),.nw-out,.nw-out :where(a,span){all:revert;box-sizing:border-box}
+#topbar,#topbar :where(.tb-back,.tb-back span,.tb-home,.tb-home *,.tb-lab,.tb-lab *,.tb-films,.tb-films span,.tb-menu,.tb-menu *,.tb-more,.tb-more>a,.tb-more>a *,.tb-more>button,.tb-more>button *,.tb-lang,.tb-lang *),.nw-out,.nw-out :where(a,span){all:revert;box-sizing:border-box}
 #topbar,.nw-out{--tb-cy:#22E3F2;--tb-night:#04060C;--tb-deep:#0A1322;--tb-line:rgba(110,225,255,.24);--tb-bone:#EAF3F6;--tb-dim:rgba(214,232,240,.78);
   --tb-shout:Street,"Nwt Street",StreetHan,"Nwt StreetHan",Impact,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--tb-plate:Plate,"Nwt Plate","Arial Narrow","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
 html[lang^=zh] :is(#topbar,.nw-out){--tb-shout:StreetHan,"Nwt StreetHan",Street,"Nwt Street","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
@@ -562,7 +562,7 @@ html[lang^=zh] .nw-out .nw-back{font-size:28px}
 #topbar .fx-films{margin:0;background:var(--tb-deep);box-shadow:0 0 0 1px var(--tb-line)}#topbar .fx-films a{min-height:32px;color:var(--tb-dim)}
 #topbar .fx-films a:hover{color:var(--tb-cy)}#topbar .fx-films a[aria-current]{background:var(--tb-cy);color:#04060C;box-shadow:none}
 #topbar .fx-films a:focus-visible{outline:3px solid #fff;outline-offset:1px}
-#topbar .tb-more .fx-films{display:none}
+#topbar .tb-more .fx-films,#topbar .tb-lab{display:none}
 
 #topbar button{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:0;color:inherit;cursor:pointer;font:inherit;touch-action:manipulation}
 #topbar .tb-lang{position:relative;order:3;min-width:50px;height:36px;padding:0 11px;border-radius:7px;background:var(--tb-deep);box-shadow:0 0 0 1px var(--tb-line);font:800 16px/1 var(--tb-shout);text-align:center}
@@ -601,15 +601,15 @@ html:not([lang^=zh]) #topbar .tb-lang{font:600 16px/1 "PingFang SC","Hiragino Sa
 /* a small tablet and a telephone: the films go onto the sheet, in its first row; the bar holds the way back, the name, the language and the menu, whole words in one row */
 @media (max-width:860px){
   #topbar>.fx-films{display:none}
-  #topbar .tb-more .fx-films{display:flex;margin:10px 0 6px}#topbar .tb-more .fx-films a{flex:1 1 auto;min-height:44px;padding:0 6px;font-size:18px}
+  #topbar .tb-lab{display:block;margin:12px 0 0;font:600 17px/1.2 var(--tb-plate);color:var(--tb-dim)}#topbar .tb-more .fx-films{display:flex;margin:8px 0 6px}#topbar .tb-more .fx-films a{flex:1 1 auto;min-height:44px;padding:0 6px;font-size:18px}
 }
 /* a telephone: the name in two lines, like a small street sign */
 @media (max-width:760px){
   #topbar{gap:12px;padding-left:max(10px,env(safe-area-inset-left))}
-  #topbar .tb-home{font-size:14.5px;line-height:.98}#topbar .tb-home i{display:block}
+  #topbar .tb-home{min-width:44px;font-size:14.5px;line-height:.98}#topbar .tb-home i{display:block}
   #topbar .tb-lang{min-width:44px;padding:0 7px;font-size:15px!important}#topbar .tb-menu{width:42px}
 }
-@media (max-width:360px){#topbar{gap:8px;padding-left:7px;padding-right:7px}#topbar .tb-back{font-size:16px;padding:0 10px 0 7px;gap:6px}#topbar .tb-home{font-size:13px}#topbar .tb-menu{width:36px}#topbar .tb-lang{min-width:38px;padding:0 5px}}
+@media (max-width:360px){#topbar{gap:8px;padding-left:7px;padding-right:7px}#topbar .tb-back{font-size:16px;padding:0 10px 0 7px;gap:6px}#topbar .tb-home{min-width:40px;font-size:13px}#topbar .tb-menu{width:36px}#topbar .tb-lang{min-width:38px;padding:0 5px}}
 @media (prefers-reduced-motion:reduce){#topbar *{transition:none!important}}
 
 @media (min-width:821px){.slot{height:min(56.25vw,calc(100vh - 80px))}#hello{top:calc(min(56.25vw,100vh - 80px)*.45)}}@media (max-width:640px){#deck .slot{top:48px}}#film .sb-end{position:absolute;z-index:4;right:var(--side);bottom:12%;pointer-events:none}#film .fx-next{pointer-events:auto}.title{pointer-events:none}.title .btn{pointer-events:auto}#film.docked .sb-end{left:0;right:0;bottom:58px;display:grid;justify-items:center}@media (max-width:820px){#film .sb-end{inset:0;display:grid;place-items:center}}#end .fx-pair{margin:clamp(50px,8vw,110px) 0 70px}@media (min-width:821px) and (max-width:1100px){.tag{max-width:calc(56vw - 2*var(--side) - 30px);font-size:clamp(19px,2vw,25px);text-wrap:balance}}html[lang^=zh] .tag{word-break:keep-all}@media (min-width:821px){.about,html[lang^=zh] .about{min-height:150px}#nights{padding-top:clamp(56px,5.4vw,84px)}}#who{overflow-x:clip}/* the thin plate under a film that runs inside a page: src/rooms/inline.js. The line, the knob and the signs are those of the site's player */
@@ -628,10 +628,15 @@ html:not([lang^=zh]) #topbar .tb-lang{font:600 16px/1 "PingFang SC","Hiragino Sa
 .rf .rf-full:only-child{margin-left:auto}
 .rf-box:fullscreen{width:100vw;height:100vh;background:#000}.rf-box:fullscreen video{width:100%;height:100%;object-fit:contain}
 .rf-still svg{fill:currentColor}
-/* update/: the night of its film is blue, the lamps of its windows cyan. The amber stripes stay where they are a picture of the crossing (the opening, the map); what was painted amber on the page itself is lit by the window now. Night Shift keeps her gold, the Tyger Claw his red */
+/* update/: the night of its film is blue, the lamps of its windows cyan. The amber stripes stay where they are a picture of the crossing (the opening, the map); where the crossing goes on below the picture it turns into the light of the window; what was painted amber on the page itself is lit by the window now. Night Shift keeps her gold, the Tyger Claw his red */
 :root{--road:#03060E;--paint:#2ED3F2;--v:#8CCBFF;--claw:#FF6F7F;--dim:rgba(206,226,244,.74)}
 body{background:radial-gradient(90vw 1100px at 0 1500px,rgba(34,104,255,.26),transparent 72%),radial-gradient(80vw 1200px at 100% 3300px,rgba(46,211,242,.16),transparent 72%),radial-gradient(90vw 1300px at 0 5600px,rgba(34,104,255,.24),transparent 72%),radial-gradient(80vw 1200px at 100% 8000px,rgba(122,92,255,.22),transparent 72%),radial-gradient(90vw 1200px at 0 100%,rgba(34,104,255,.30),transparent 72%),var(--road)}
-.road::after{background:linear-gradient(180deg,transparent,rgba(3,6,14,.5) 40%,var(--road) 96%)}
+.road{isolation:isolate;background:var(--road)}
+.road::before{content:"";position:absolute;inset:0;z-index:1;mix-blend-mode:color;background:linear-gradient(180deg,rgba(31,140,240,0),#1F8CF0 26%,#1FB4F0 60%,#2EE0F0)}
+.road::after{z-index:2;background:linear-gradient(180deg,transparent,rgba(3,6,14,.5) 40%,var(--road) 96%)}
+@media (min-width:821px){.road{height:clamp(80px,8vw,140px)}.shade{background:radial-gradient(70% 90% at 0 0,rgba(34,104,255,.30),transparent 70%),radial-gradient(60% 80% at 100% 0,rgba(46,211,242,.20),transparent 70%),linear-gradient(180deg,rgba(3,8,22,.9),rgba(3,8,22,.62) 24%,rgba(3,8,22,.18) 45%,transparent 58%)}}
+#pill .what{font-weight:600;font-size:14.5px;letter-spacing:-.01em;line-height:1;white-space:nowrap;padding-left:10px}
+@media (max-width:820px){#pill,#toast{display:none}.steps{bottom:env(safe-area-inset-bottom,0px)}}
 #map{--paint:#f0a830;background:#07101F;box-shadow:0 0 0 1px rgba(118,178,255,.34)}
 :is(#nights,#how,#who,#end) h2:not(.win h2){color:#E9F6FF;text-shadow:0 0 .5em rgba(76,136,255,.5)}
 .lead{color:rgba(226,238,250,.92)}
@@ -655,18 +660,19 @@ body{background:radial-gradient(90vw 1100px at 0 1500px,rgba(34,104,255,.26),tra
 /* a press on a film counts from the first moment one can see the button: it is kept here until the player is there, and the film is on its way already */
 addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'), F = {"ring":"films/let_it_ring.mp4","uncut":"films/night4_uncut.mp4","drive":"drive/media/film.mp4","takeA":"drive/media/takeA.mp4","takeB":"drive/media/takeB.mp4","update":"update/media/driver_update.mp4"}; if (!b) return; const p = b.dataset.play, k = F[p] ? p : Object.keys(F).find(x => p.endsWith(F[x])); if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = '../' + F[k]; if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
 </script>
-<link rel="stylesheet" href="../player.css?0628decf"><script src="../player.js?0628decf" defer></script>
+<link rel="stylesheet" href="../player.css?773b7742"><script src="../player.js?773b7742" defer></script>
 </head>
 <body>
 <nav id="topbar" class="tb-room" aria-label="The bar / 顶栏">
-  <a class="tb-back" data-back href="../index.html" aria-label="Back to: Main page / 返回：主页"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2.500 10l7.500 8" fill="none" stroke="currentColor" stroke-width="3.200"/></svg><span><span class="fx-en">Main page</span><span class="fx-zh">回主页</span></span></a>
+  <a class="tb-back" data-back data-from='{&quot;../how/index.html&quot;:[&quot;How it works&quot;,&quot;怎么做到的&quot;],&quot;../evidence/index.html&quot;:[&quot;The record&quot;,&quot;全部记录&quot;],&quot;../programs/index.html&quot;:[&quot;The programs&quot;,&quot;全部程序&quot;]}' href="../index.html" aria-label="Back to: Main page / 返回：主页"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2.500 10l7.500 8" fill="none" stroke="currentColor" stroke-width="3.200"/></svg><span><span class="fx-en">Main page</span><span class="fx-zh">回主页</span></span></a>
   <a class="tb-home" href="../index.html" data-back><span class="fx-en"><i>NOBODY</i> <i>WROTE THIS</i></span><span class="fx-zh"><i>没人</i><i>写过</i></span></a>
   <span class="tb-films" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M1 0v22l18-11z" fill="currentColor"/></svg><span class="en">Films</span><span class="zh">短片</span></span>
   <span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="../ring/index.html" data-film="ring"><span class="fx-en">LET IT RING</span><span class="fx-zh">别接</span></a><a href="../drive/index.html" data-film="drive">DRIVE</a><a href="../update/index.html" data-film="update" aria-current="page">DRIVER UPDATE</a></span>
   <button type="button" class="tb-menu" aria-expanded="false" aria-controls="tb-more" aria-label="Menu / 菜单"><i></i><i></i><i></i></button>
   <div class="tb-more" id="tb-more">
+    <p class="tb-lab"><span class="en">Three films</span><span class="zh">三部短片</span></p>
     <span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="../ring/index.html" data-film="ring"><span class="fx-en">LET IT RING</span><span class="fx-zh">别接</span></a><a href="../drive/index.html" data-film="drive">DRIVE</a><a href="../update/index.html" data-film="update" aria-current="page">DRIVER UPDATE</a></span>
-    <a href="../index.html#night" data-to="night"><span class="en">Inside the night</span><span class="zh">走进这一夜</span><small><span class="en">The video, the street from above, and what they are thinking</span><span class="zh">录像、从上往下看的街，还有他们心里在想什么</span></small></a>
+    <a href="../index.html#night" data-to="night"><span class="en">Read their minds</span><span class="zh">看他们在想什么</span><small><span class="en">Next to the video, with a map of the street</span><span class="zh">边看录像边看，还有整条街的地图</span></small></a>
     <a href="../how/index.html" data-to="how"><span class="en">How it works</span><span class="zh">怎么做到的</span><small><span class="en">For whoever wants to look under the lid</span><span class="zh">想掀开盖子看看的，走这边</span></small></a>
     <a href="../index.html#take" data-to="take"><span class="en">Stickers</span><span class="zh">贴纸</span><small><span class="en">Cards and wallpapers, too</span><span class="zh">还有卡片和壁纸</span></small></a>
     <button type="button" class="motion" aria-pressed="true"><span class="en">Motion</span><span class="zh">动效</span></button>
@@ -676,7 +682,7 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="knee" viewBox="0 0 40 40"><path d="M11 7 25 18 15 34" fill="none" stroke="#2268ff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="18" r="8.4" fill="none" stroke="#2268ff" stroke-width="4.2"/><circle cx="25" cy="18" r="4" fill="#fff"/></symbol>
 <symbol id="legs" viewBox="0 0 98 198"><g fill="none" stroke="#cdd5e2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 18h58" stroke-width="32"/><path d="M25 24 23 94" stroke-width="33"/><path d="M73 24 71 94" stroke-width="33"/><path d="M23 94 20 178" stroke-width="22"/><path d="M71 94 68 178" stroke-width="22"/><path d="M20 187h18M68 187h18" stroke-width="22"/></g><g fill="none" stroke="#fff" stroke-width="3.6"><circle cx="23" cy="95" r="6.4"/><circle cx="71" cy="95" r="6.4"/></g></symbol></svg>
 
-<div id="pill" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="prog"><i></i></div><b>0 %</b></div>
+<div id="pill" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="what"><span class="en">Updating this page to 2.0. Please do not scroll.</span><span class="zh">正在将本页升级到 2.0，请勿滚动。</span></span><div class="prog"><i></i></div><b>0 %</b></div>
 <div id="toast" class="win" aria-hidden="true"></div>
 <button id="lang">中文</button>
 
@@ -781,7 +787,7 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
       <div id="qbody" aria-live="polite"></div>
     </div>
     <p class="after" id="after" aria-live="polite"></p>
-    <nav class="fx-pair" aria-label="Two more films"><p class="fx-also"><span class="fx-en">Two more films</span><span class="fx-zh">另外两部</span></p><div><a href="../ring/index.html" data-film="ring" aria-label="LET IT RING 别接"><span class="fx-pic"><img src="../media/cab.jpg" alt="" loading="lazy"><span class="fx-name fx-ring" aria-hidden="true"><span class="fx-en">LET IT <b>RING</b></span><span class="fx-zh">别<b>接</b></span></span><i class="fx-go"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M4 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></i></span><span class="fx-tell"><span class="fx-line"><span class="fx-en">One seat. Four people try to give it away.</span><span class="fx-zh">只有一个座，四个人抢着让。</span></span><em><span class="fx-en">5 min</span><span class="fx-zh">5 分钟</span></em></span></a><a href="../drive/index.html" data-film="drive" aria-label="DRIVE"><span class="fx-pic"><img src="../media/drive.jpg" alt="" loading="lazy"><span class="fx-name fx-drive" aria-hidden="true"><span>DRIVE</span></span><i class="fx-go"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M4 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></i></span><span class="fx-tell"><span class="fx-line"><span class="fx-en">One forgets everything, every night. The other remembers, and has never said so.</span><span class="fx-zh">一个每晚都会失忆，另一个什么都记得，就是不说。</span></span><em><span class="fx-en">6½ min</span><span class="fx-zh">6 分半</span></em></span></a></div></nav><nav class="nw-out"><a class="nw-back" data-back href="../index.html" aria-label="Back to: Main page / 返回：主页"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2.500 10l7.500 8" fill="none" stroke="currentColor" stroke-width="3.200"/></svg><span><span class="fx-en">Main page</span><span class="fx-zh">回主页</span></span></a></nav>
+    <nav class="fx-pair" aria-label="Two more films"><p class="fx-also"><span class="fx-en">Two more films</span><span class="fx-zh">另外两部</span></p><div><a href="../ring/index.html" data-film="ring" aria-label="LET IT RING 别接"><span class="fx-pic"><img src="../media/cab.jpg" alt="" loading="lazy"><span class="fx-name fx-ring" aria-hidden="true"><span class="fx-en">LET IT <b>RING</b></span><span class="fx-zh">别<b>接</b></span></span><i class="fx-go"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M4 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></i></span><span class="fx-tell"><span class="fx-line"><span class="fx-en">One seat. Four people try to give it away.</span><span class="fx-zh">只有一个座，四个人抢着让。</span></span><em><span class="fx-en">5 min</span><span class="fx-zh">5 分钟</span></em></span></a><a href="../drive/index.html" data-film="drive" aria-label="DRIVE"><span class="fx-pic"><img src="../media/drive.jpg" alt="" loading="lazy"><span class="fx-name fx-drive" aria-hidden="true"><span>DRIVE</span></span><i class="fx-go"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M4 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></i></span><span class="fx-tell"><span class="fx-line"><span class="fx-en">One forgets everything, every night. The other remembers, and has never said so.</span><span class="fx-zh">一个每晚都会失忆，另一个什么都记得，就是不说。</span></span><em><span class="fx-en">6½ min</span><span class="fx-zh">6 分半</span></em></span></a></div></nav><nav class="nw-out"><a class="nw-back" data-back data-from='{&quot;../how/index.html&quot;:[&quot;How it works&quot;,&quot;怎么做到的&quot;],&quot;../evidence/index.html&quot;:[&quot;The record&quot;,&quot;全部记录&quot;],&quot;../programs/index.html&quot;:[&quot;The programs&quot;,&quot;全部程序&quot;]}' href="../index.html" aria-label="Back to: Main page / 返回：主页"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2.500 10l7.500 8" fill="none" stroke="currentColor" stroke-width="3.200"/></svg><span><span class="fx-en">Main page</span><span class="fx-zh">回主页</span></span></a></nav>
     <footer>
       <p><span class="en">Minds in the film: large language models. In the game: Cyber Engine Tweaks and Appearance Menu Mod, with thanks to their authors. Fonts: Inter, Barlow Condensed, IBM Plex Mono.</span><span class="zh">片中的脑子：大模型。游戏里的工具：Cyber Engine Tweaks、Appearance Menu Mod，谢谢它们的作者。字体：Inter、Barlow Condensed、IBM Plex Mono。</span></p>
       <p><span class="en">This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span><span class="zh">非官方同人作品，未经 CD PROJEKT RED 认可或背书。This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span></p>
@@ -934,7 +940,7 @@ function how() {
   const many = D.orders.length > 1; $('#howmany').textContent = many ? 'Four times that night she asked for more: for something the cab would go on doing without her. These are the four sentences. The first three became programs that look at the street ten times a second. Their code stands beside them, with subtitles.' : 'When something has to go on without her, her sentence becomes a program that looks at the street ten times a second. Here is one, with subtitles.'; $('#howmanyz').textContent = many ? '那一夜有四次，她要的不止这个：她要车在她顾不上的时候，自己一直做下去。就是下面这四句。前三句变成了程序，一秒看十次街面。代码就在旁边，带字幕。' : '要是有件事她不在也得有人接着做，她的话就会变成一段程序，一秒看十次街面。下面就是一段，带字幕。';
   ordersOut();
   $('#unsaid').textContent = t2(`The third line goes nowhere. This night had ${D.unsaid} of them. Not one was ever put before another mind, and none came back to the one that had it.`, `第三行哪儿也不送。这一夜一共有 ${D.unsaid} 句。没有一句送到过别人那里，连想出它的那个脑子，后来也没再读到。`);
-  $('#lead').textContent = t2('It begins with a flicker in Night Shift\u2019s figure. Above the stripe is what was said, below it what was not. ', '夜班的身影闪了一下，事情从这儿开始。黄线上面，是说出口的；黄线下面，是没说出口的。') + (D.lead ? pick(D.lead) : '');
+  $('#lead').textContent = t2('It begins with a flicker in Night Shift\u2019s figure. Above the stripe is what was said, below it what was not. ', '夜班的身影闪了一下，事情从这儿开始。蓝线上面，是说出口的；蓝线下面，是没说出口的。') + (D.lead ? pick(D.lead) : '');
   const lift = L => { if (D.rise) L.forEach((x, j) => { const t = x.textContent, i = t.indexOf(D.rise[j]); if (i >= 0) x.replaceChildren(t.slice(0, i), el('mark', '', D.rise[j]), t.slice(i + D.rise[j].length)); }); return L; };
   $('#breath').replaceChildren(...D.breath.flatMap((L, i) => {
     const o = el('ol', 'wrap lane n' + L.length, ...L.map((b, j) => {
@@ -1014,7 +1020,7 @@ const LINES = [[17, 'Thank you for standing still.', '感谢您站着不动。']
 function bar() {
   const y = scrollY, q = $('#ask').getBoundingClientRect(), all = q.top + y - innerHeight * .42, p = answered === 'restart' ? 100 : Math.max(pct, Math.min(99, Math.floor(Math.max(0, y) / Math.max(1, all) * 99))), seen = q.top < innerHeight * .8 && q.bottom > 60;
   if (p !== pct || !bar.done) { pct = p; bar.done = true; for (const b of [tbar, pill]) { $('.prog', b).style.setProperty('--p', p); $('b', b).textContent = p + ' %'; } pill.setAttribute('aria-valuenow', p); }
-  pill.classList.toggle('on', !seen && tbar.getBoundingClientRect().bottom < 8);
+  pill.classList.toggle('on', !seen && ruler.getBoundingClientRect().bottom < 0);
   while (said < LINES.length && pct >= LINES[said][0]) { const L = LINES[said++]; if (pct < L[0] + 14) { toast.textContent = t2(L[1], L[2]); toast.classList.add('on'); clearTimeout(bar.t); bar.t = setTimeout(() => toast.classList.remove('on'), 3400); } }
 }
 function question() {
@@ -1182,6 +1188,16 @@ words(); const m0 = /[#&]t=(\d+)(?::(\d+))?/.exec(location.hash); if (m0) { S = 
     if (nav) return nav.entries().slice(0, nav.currentEntry.index).reverse().map(e => ({ k: e.key, p: page(e.url), go: () => { const r = nav.traverseTo(e.key); for (const x of ['committed', 'finished']) if (r[x]) r[x].catch(() => { }); } }));
     const W = read(), n = +stop(W); return Object.keys(W.at).map(Number).filter(k => k < n).sort((a, b) => b - a).map(k => ({ k: String(k), p: W.at[k].p, go: () => history.go(k - n) }));
   }
+  /* the button names where one really came from, when that is one of the pages it knows (data-from, ways.py): whoever opened a night from how/ goes back to how/, to the line where one was. That page then does not stand in the bar a second time */
+  function name() {
+    const from = (before().find(b => b.p !== me) || {}).p; if (!from) return;
+    for (const a of document.querySelectorAll('a[data-back][data-from]')) {
+      let F; try { F = JSON.parse(a.dataset.from); } catch { continue; } const k = Object.keys(F).find(k => page(k) === from.replace(/night-\d(\.html)?$/, '')), en = a.querySelector('.fx-en'), zh = a.querySelector('.fx-zh');
+      if (!k || !en || !zh || page(a.href) === page(k)) continue; a.href = page(k) === from ? k : from; [en.textContent, zh.textContent] = F[k]; a.setAttribute('aria-label', `Back to: ${F[k][0]} / 返回：${F[k][1]}`);
+      if (/how\/index\.html$/.test(k)) for (const h of document.querySelectorAll('#topbar [data-to=how]')) h.style.display = 'none';
+    }
+  }
+  name(); if (document.readyState === 'loading') addEventListener('DOMContentLoaded', name);
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; note(true, true);
     if (a.dataset.back === undefined || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target) return;

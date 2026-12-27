@@ -47,12 +47,17 @@ html[lang^=zh] .subs p{font-size:calc(var(--ph)*.046);line-height:1.2}
 .chips [aria-pressed=true] img,.chips button:hover img{filter:none}.chips [aria-pressed=true] img{outline:3px solid var(--cy)}
 .chips button:hover{color:#fff}.chips [aria-pressed=true]{color:var(--cy)}
 .one .chips [data-who][aria-pressed=false]{opacity:.8}.one .chips button:hover{opacity:1}
-.chips .all{position:absolute;right:0;top:calc(100% + .5em);padding:.3em 0;color:var(--cy);visibility:hidden;z-index:2}.one .chips .all{visibility:visible}
+.chips .all{position:absolute;right:0;top:calc(100% + .5em);padding:.3em 0;color:var(--cy);z-index:2}.every .chips .all{visibility:hidden}
+/* everybody at once */
+.six6{display:none;list-style:none;margin:0;padding:0;flex:1 1 0!important;min-height:0;overflow:hidden;flex-direction:column;gap:clamp(6px,1.7vh,18px)}.every .six6{display:flex}.every .mind :is(h3,.sd,.un,.bh){display:none}
+.six6 li{display:grid;grid-template-columns:clamp(74px,6.4vw,104px) 1fr;gap:0 10px;align-items:baseline;line-height:1.14;opacity:.78}.six6 .new6{opacity:1}.six6 b{color:var(--c);font-weight:800;font-size:clamp(14px,1.08vw,18px);text-transform:uppercase}.six6 p{margin:0;color:#fff;font-size:clamp(16px,1.42vw,25px);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.six6 .new6 p{color:var(--c)}html[lang^=zh] .six6 p{font-size:clamp(14.5px,1.2vw,21px);line-height:1.3}
+/* the key of the map, in the line that names it */
+.lgd{display:inline-flex;align-items:center;gap:.4em;margin-left:1em;color:#CADAE5}.lgd svg{height:.8em;fill:#fff}.lgd i{width:1em;height:.55em;border:2px solid var(--shift);margin-left:.6em}.lgd .r{border-color:var(--red)}.small .lgd{display:flex;margin:.5em 0 0}.small.codes .lgd{display:none}.prg u{text-decoration:none}
 /* the name as the film writes it: drawn tall, a torn strip across it */
 .mind h3{position:relative;margin:0;font-weight:800;color:var(--c);height:clamp(56px,11.4vh,120px);white-space:nowrap;visibility:hidden}.mind.on h3{visibility:visible}
 .mind h3 b{position:absolute;left:0;top:0;font-size:clamp(44px,8.9vh,94px);line-height:.72;text-transform:uppercase;letter-spacing:-.012em;margin:0;transform:scaleY(1.52) rotate(-1.4deg);transform-origin:0 0;padding-top:.02em}
 html[lang^=zh] .mind [data-cjk]{letter-spacing:.02em;font-size:clamp(38px,7.6vh,80px);top:.14em}
-.mind h3 sup{position:absolute;left:calc(var(--nw,0px) + 8px);top:-.05em;font-size:clamp(20px,3.6vh,36px);line-height:1;opacity:.85}
+.mind h3 sup{position:absolute;left:calc(var(--nw,0px) + 8px);top:-.05em;font-size:clamp(17px,2.5vh,25px);line-height:1;opacity:.85}
 .strip{position:absolute;left:-10px;top:76%;max-width:calc(100% + 20px);z-index:1;background:#000;color:#fff;font-size:clamp(17px,2.75vh,28px);line-height:1;letter-spacing:.045em;text-transform:uppercase;padding:.3em .8em .36em .6em;transform:rotate(-2.4deg);white-space:nowrap;clip-path:polygon(0 9%,6% 2%,14% 8%,27% 0,41% 7%,58% 1%,71% 8%,86% 2%,100% 7%,98.6% 34%,99.7% 58%,98.2% 81%,99.4% 95%,83% 100%,69% 93%,52% 99%,38% 92%,22% 100%,9% 94%,1.4% 100%,1.1% 71%,0 46%)}
 html[lang^=zh] .strip{letter-spacing:.02em}
 .mind small{display:block;font-weight:600;font-size:clamp(14px,1.08vw,18px);line-height:1;color:#9DB4C6;margin-bottom:.22em}
@@ -92,7 +97,7 @@ html:not([data-only]) .leave,.stage.whole .leave{display:flex}html[data-only] .s
 /* the bar: play, the clock of the night, its line with the named moments, and the small tools */
 .bar .go{position:absolute;left:0;bottom:14px;width:50px;height:50px;display:grid;place-items:center;color:var(--cy)}.bar .go:hover{color:#fff}
 .go svg{width:30px;fill:currentColor}.go .h,.go.on .p{display:none}.go.on .h{display:block}
-.bar time{position:absolute;left:56px;bottom:28px;font-size:clamp(20px,1.6vw,26px);line-height:1;font-variant-numeric:tabular-nums}
+.bar time{position:absolute;left:56px;bottom:20px;font-size:20px;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}.bar time small{display:block;margin-top:4px;font-size:13.5px;font-weight:600;line-height:1;color:#9DB4C6}
 .rail{position:absolute;left:158px;right:var(--tw,300px);bottom:9px;height:48px;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}.rail.held{cursor:grabbing}
 .rail input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}.rail:has(input:focus-visible){outline:2px solid var(--cy);outline-offset:-4px}
 .moms{position:absolute;left:158px;right:var(--tw,300px);top:0;display:flex;justify-content:space-between;gap:8px}
@@ -118,6 +123,10 @@ html:not([data-only]) .leave,.stage.whole .leave{display:flex}html[data-only] .s
 .start{position:absolute;z-index:5;left:50%;top:46%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:.3em;font-size:clamp(24px,2.6vw,46px);line-height:1;text-shadow:0 0 12px var(--ink),0 0 4px var(--ink);white-space:nowrap}
 .start svg{width:clamp(74px,8vw,130px);fill:var(--cy);filter:drop-shadow(0 0 14px var(--ink))}.start:hover svg{fill:#fff}.start[hidden]{display:none}
 .stage .start{display:none}.stage.ready .start{display:flex;left:var(--px);top:var(--py)}
+/* the picture stands still: a large sign on it, whatever stopped it */
+.set.still:not(.ready):not(.done):not(.moving) .start{display:grid;place-items:center;left:var(--px);top:var(--py);width:clamp(76px,6.6vw,108px);aspect-ratio:1;border-radius:50%;background:rgba(4,6,12,.66);box-shadow:0 0 0 2px var(--cy)}.set.still:not(.ready) .start svg{width:46%;margin-left:7%}.set.still:not(.ready) .start span{position:absolute;font-size:0}
+/* inside another page, the bar held at the lower edge of the window */
+.stage.lifted .key{visibility:hidden}.stage:is(:fullscreen,.whole) .bar{transform:none!important}
 /* its last second */
 .fin{position:absolute;z-index:4;display:none;flex-direction:column;align-items:flex-start;justify-content:center;gap:.5em;padding:0 5%;background:rgba(4,6,12,.82)}.done .fin{display:flex}.done .subs{visibility:hidden}
 .fin p{font-size:calc(var(--ph)*.17);line-height:.9;text-transform:uppercase;text-wrap:balance}html[lang^=zh] .fin p{font-size:calc(var(--ph)*.125);line-height:1.14}
@@ -378,9 +387,9 @@ dialog .shut:hover{background:var(--cy)}
 .flat .subs p,html[lang^=zh] .flat .subs p{font-size:max(14px,calc(var(--ph)*.052));-webkit-text-stroke-width:4px}
 /* on a telephone: names, line, tools, one row each, every one high enough for a finger */
 .small .moms{left:0;right:-12px;top:0;overflow-x:auto;justify-content:flex-start;gap:20px;padding:0 12px 0 0;scrollbar-width:none;overscroll-behavior-x:contain}.small .moms::-webkit-scrollbar{display:none}.small .moms button{font-size:15.5px;flex:none;padding:14px 0 9px}
-.small .rail{left:-4px;right:-4px;top:32px;bottom:auto;height:46px}.small .bar .go{left:-6px;bottom:4px;width:46px;height:44px}.small .go svg{width:26px}.small .bar time{left:44px;bottom:17px;font-size:18px}.small .tools{right:-9px;bottom:4px}.small .tools :is(.snd,.big){width:42px;height:44px}.small .speed>button{min-width:44px;height:44px;font-size:17px;padding:0 6px}.small .prg{height:44px;font-size:17px;padding:0 8px}.small .tip{bottom:96px}
+.small .rail{left:-4px;right:-4px;top:32px;bottom:auto;height:46px}.small .bar .go{left:-6px;bottom:4px;width:46px;height:44px}.small .go svg{width:26px}.small .bar time{left:42px;bottom:9px;font-size:17px}.small .bar time small,.flat .bar time small{font-size:12px;margin-top:3px}.small .prg u{display:none}.small .tools{right:-9px;bottom:4px}.small .tools :is(.snd,.big){width:42px;height:44px}.small .speed>button{min-width:44px;height:44px;font-size:17px;padding:0 6px}.small .prg{height:44px;font-size:17px;padding:0 8px}.small .tip{bottom:96px}
 .small .head{gap:6px}.small .sw button{min-height:37px;padding:0 10px 1px;font-size:16px}.small .sw button:first-child{padding-left:13px}.small .sw button:last-child{padding-right:13px}html[lang^=zh] .small .sw button{font-size:15px}.small .leave{padding:0;width:42px;justify-content:center}.small .leave span{display:none}.small .which4>button{padding:0 4px;font-size:16px}
-.flat .bar .go{width:44px;height:44px;bottom:3px}.flat .go svg{width:24px}.flat .bar time{left:48px;bottom:16px;font-size:18px}.flat .rail{left:128px;bottom:1px}.flat .tools{bottom:-2px}.flat .prg{display:none}.flat .tip{bottom:50px}.flat .head{gap:6px}.flat .sw button{min-height:34px;padding:0 9px 1px;font-size:14.5px}.flat .leave{padding:0;width:40px;justify-content:center}.flat .leave span{display:none}.flat .which4{display:none}
+.flat .bar .go{width:44px;height:44px;bottom:3px}.flat .go svg{width:24px}.flat .bar time{left:46px;bottom:9px;font-size:17px}.flat .rail{left:128px;bottom:1px}.flat .tools{bottom:-2px}.flat .prg{display:none}.flat .tip{bottom:50px}.flat .head{gap:6px}.flat .sw button{min-height:34px;padding:0 9px 1px;font-size:14.5px}.flat .leave{padding:0;width:40px;justify-content:center}.flat .leave span{display:none}.flat .which4{display:none}
 .flat .key{display:none}.flat .cap{font-size:12px;padding:.25em .4em .32em}
 @media (max-width:1100px) and (min-aspect-ratio:1/1){.un .orig{display:none}}
 @media (min-width:761px) and (max-height:760px){.sd{height:52px;margin-top:17px}.bh{font-size:15px}.chips{margin-bottom:6px}}

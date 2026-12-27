@@ -677,7 +677,7 @@ function mount(element, opt = {}) {
   const words = el('span.pk-letters'), name = el('span.pk-name'), r1 = el('b.pk-r.pk-1', { 'aria-hidden': 'true' }), r2 = el('b.pk-r.pk-2', { 'aria-hidden': 'true' });
   const phone = el('button.pk-phone', { type: 'button', on: { click: e => !declined && spot.classList.contains('rings') && e.target.closest?.('[data-no]') ? decline() : pickUp() } }, el('i.pk-wet'), el('i.pk-shine'), el('i.pk-halo.pk-1'), el('i.pk-halo.pk-2'), el('span.pk-body', { html: BODY }), name, r1, r2, el('span.pk-plate', { 'aria-hidden': 'true' }, words));
   const spot = el('div.pk-spot' + (data.corner === 'left' ? '.left' : ''), { 'data-pl': 'pickup' }, phone);
-  const text = () => { words.textContent = i18n('plate'); name.textContent = i18n('name'); r1.textContent = r2.textContent = i18n('ring'); phone.setAttribute('aria-label', i18n(spot.classList.contains('rings') ? 'a' : 'still')); spot.lang = L ? 'zh-CN' : 'en'; };
+  const text = () => { words.textContent = i18n('plate'); name.textContent = i18n('name'); r1.textContent = r2.textContent = i18n('ring'); phone.setAttribute('aria-label', phone.title = i18n(spot.classList.contains('rings') ? 'a' : 'still')); spot.lang = L ? 'zh-CN' : 'en'; };
   const inPage = element && element !== document.body, free1 = follow(spot); let here = false;
   css(new URL('pickup.css', new URL("play/pickup/pickup.js", ROOT).href)).then(() => { if (dead) return; (inPage ? element : document.body).append(spot); if (inPage) spot.classList.add('pk-placed'); text(); here = true; if (visit.get('pickup.done')) spot.classList.add('lies'); else if (data.after !== 0) timer = setTimeout(ring, data.after ?? 12000); });
 

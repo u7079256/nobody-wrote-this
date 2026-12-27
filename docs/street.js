@@ -186,6 +186,9 @@ document.addEventListener('click', e => { const f = e.target.closest('.hd-face')
 (() => {
   const sec = $('#night'), box = $('#stage'); if (!sec || !box) return; const knobs = $$('[data-night]', sec), wait = $('.n-wait span', box), full = $('.n-full a', sec);
   let part = null, asked = false, night = 'n01', due = null, since = 0, was = false, eye = 0;
+  /* whoever is led here stands square before the stage, so that the picture and its controls are in one window; the sign above it stays in sight where there is room for both */
+  const aim = () => { const m = parseFloat(getComputedStyle(box).scrollMarginTop) || 0, a = box.getBoundingClientRect(), up = a.top - sec.getBoundingClientRect().top; sec.style.scrollMarginTop = (innerHeight - m - a.height >= up - 12 ? m - 12 : m - up) + 'px'; };
+  aim(); if (window.ResizeObserver) { const o = new ResizeObserver(aim); o.observe(sec); o.observe(box); } addEventListener('resize', aim);
   const live = () => { try { return part.frame.contentWindow.RINGPAGE.live; } catch { return null; } }, name = id => { const n = 1 + ['n01', 'n03', 'n05', 'n07'].indexOf(id); return STREET.zh ? `第${'一二三四'[n - 1]}夜马上就来` : `Night ${n} is coming up`; };
   const mark = () => knobs.forEach(k => { const n = k.dataset.night; k.setAttribute('aria-pressed', String(n === (due || night))); k.classList.toggle('is-due', !!due && n === due); });
   /* somebody pressed: the picture says so in the same moment, the stage follows as soon as the night is there */
@@ -201,6 +204,8 @@ document.addEventListener('click', e => { const f = e.target.closest('.hd-face')
   }
   addEventListener('scroll', () => { if (!asked && box.getBoundingClientRect().top < innerHeight * 1.7) make(); }, { passive: true });
   $$('a[href="#night"]').forEach(a => ['pointerover', 'touchstart', 'focus', 'click'].forEach(n => a.addEventListener(n, make, { passive: true })));
+  /* this button promises the thoughts: whatever was chosen at the switch before, it opens with map and thoughts */
+  $$('a[href="#night"]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('nwt-stage', 'inside'); } catch { } seen('inside'); if (part) part.mode('inside'); }));
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); make(); } }, { threshold: .08 }).observe(box);
   knobs.forEach(k => { k.onclick = () => {
     const n = k.dataset.night; if (part) { call(n); part.go({ night: n, t: 0, who: k.dataset.who }); } else { night = n; if (asked) call(n); else make(); }
@@ -359,6 +364,16 @@ const COPYLINE = async t => { try { await navigator.clipboard.writeText(t); retu
     if (nav) return nav.entries().slice(0, nav.currentEntry.index).reverse().map(e => ({ k: e.key, p: page(e.url), go: () => { const r = nav.traverseTo(e.key); for (const x of ['committed', 'finished']) if (r[x]) r[x].catch(() => { }); } }));
     const W = read(), n = +stop(W); return Object.keys(W.at).map(Number).filter(k => k < n).sort((a, b) => b - a).map(k => ({ k: String(k), p: W.at[k].p, go: () => history.go(k - n) }));
   }
+  /* the button names where one really came from, when that is one of the pages it knows (data-from, ways.py): whoever opened a night from how/ goes back to how/, to the line where one was. That page then does not stand in the bar a second time */
+  function name() {
+    const from = (before().find(b => b.p !== me) || {}).p; if (!from) return;
+    for (const a of document.querySelectorAll('a[data-back][data-from]')) {
+      let F; try { F = JSON.parse(a.dataset.from); } catch { continue; } const k = Object.keys(F).find(k => page(k) === from.replace(/night-\d(\.html)?$/, '')), en = a.querySelector('.fx-en'), zh = a.querySelector('.fx-zh');
+      if (!k || !en || !zh || page(a.href) === page(k)) continue; a.href = page(k) === from ? k : from; [en.textContent, zh.textContent] = F[k]; a.setAttribute('aria-label', `Back to: ${F[k][0]} / 返回：${F[k][1]}`);
+      if (/how\/index\.html$/.test(k)) for (const h of document.querySelectorAll('#topbar [data-to=how]')) h.style.display = 'none';
+    }
+  }
+  name(); if (document.readyState === 'loading') addEventListener('DOMContentLoaded', name);
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; note(true, true);
     if (a.dataset.back === undefined || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target) return;

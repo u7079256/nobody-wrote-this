@@ -30,13 +30,18 @@
     q.set('only', part); for (const k of ['night', 't', 'who', 'n', 'lang', 'depth', 'mode', 'hold']) if (o[k] !== undefined && o[k] !== false && o[k] !== null) q.set(k, o[k] === true ? '1' : o[k]); if (o.auto === 0 || o.auto === false) q.set('hold', '1');
     let V = innerHeight, W = innerWidth; if (stage) q.set('vh', V);
     f.title = o.title || 'Let it ring'; f.allow = 'autoplay; fullscreen'; f.setAttribute('allowfullscreen', ''); f.style.cssText = 'display:block;width:100%;border:0;background:#04060C;color-scheme:dark;height:' + (o.height || (stage ? HIGH(el.clientWidth || W, V, (kept || o.mode) === 'plain') + 'px' : GROW[part] ? '600px' : '100%'));
-    addEventListener('message', e => { const m = e.data; if (!m || e.source !== f.contentWindow) return; if (m.ringready) { ready = 1; const L = late; late = []; L.forEach(say); tell('ready'); } if (m.ringheight && !o.height) { f.style.height = m.ringheight + 'px'; tell('height', m.ringheight); } if (m.ringnight) { last.night = m.ringnight; tell('night', m.ringnight); } if (m.ringmode) tell('mode', m.ringmode); });
+    addEventListener('message', e => { const m = e.data; if (!m || e.source !== f.contentWindow) return; if (m.ringready) { ready = 1; el.classList.add('is-here'); const L = late; late = []; L.forEach(say); tell('ready'); } if (m.ringheight && !o.height) { f.style.height = m.ringheight + 'px'; tell('height', m.ringheight); stick(1); } if (m.ringnight) { last.night = m.ringnight; tell('night', m.ringnight); } if (m.ringmode) tell('mode', m.ringmode); if (m.ringhand && stage) setTimeout(square, 30); });
     /* a telephone's own bars come and go while one scrolls: only another width, or a really other height, counts */
     if (stage) addEventListener('resize', () => { if (innerWidth === W && Math.abs(innerHeight - V) < 130) return; W = innerWidth; V = innerHeight; if (ready) say({ room: V }); });
+    /* the bar with play and the line of the night is always in reach: while the stage reaches below the window it stands at the window's lower edge */
+    const stick = again => { if (!stage || !ready) return; const q = f.getBoundingClientRect(), d = document.fullscreenElement || document.webkitFullscreenElement ? 0 : Math.max(0, Math.round(q.bottom - innerHeight)); if (q.top > innerHeight || d === last.over && !again) return; last.over = d; const l = live(); if (l && l.lift) l.lift(d); };
+    /* somebody pressed the switch: the stage stands square in the window, so that the picture and its bar are both there */
+    const square = () => { const top = el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0); if (Math.abs(top) > 24) scrollBy({ top, behavior: document.documentElement.dataset.motion === 'calm' || matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' }); };
+    if (stage) { addEventListener('scroll', () => stick(), { passive: true }); addEventListener('resize', () => setTimeout(stick, 200, 1)); document.addEventListener('fullscreenchange', () => setTimeout(stick, 60, 1)); setInterval(stick, 700); }
     const load = () => { if (!f.src) f.src = base + 'index.html?' + q; }; el.append(f);
     if (o.now || !window.IntersectionObserver) load(); else { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '700px 0px' }); io.observe(f); }
     const live = () => { try { return f.contentWindow.RINGPAGE.live; } catch { return null; } };
     return { frame: f, lang: lang => say({ lang }), go: go => { load(); say({ go }); }, mode: mode => say({ mode }), play: () => say({ play: 1 }), stop: () => say({ stop: 1 }), full: () => say({ full: 1 }),
-      href: () => { const l = live(); return base + 'index.html#night=' + (l ? `${l.id}&t=${l.t.toFixed(1)}${l.who ? '&who=' + l.who : ''}` : o.night || 'n01'); } };
+      href: () => { const l = live(); return base + 'index.html#night=' + (l ? `${l.id}&t=${l.t.toFixed(1)}${l.who ? '&who=' + l.who : ''}${l.code ? '&code=1' : ''}` : o.night || 'n01'); } };
   };
 })();

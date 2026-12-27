@@ -7,6 +7,9 @@
 .how .hw{position:relative;padding:clamp(56px,6.4vw,104px) var(--side) 0;scroll-margin-top:calc(var(--under) + var(--toc) - 20px)}
 .how .hook{position:absolute;top:0;scroll-margin-top:calc(var(--under) + var(--toc) - 20px)}
 .how .top{padding-top:calc(var(--under) + clamp(30px,4vw,64px))}
+/* two lamps over the head of the page, cyan and magenta: they stay up there when one reads on */
+.how .top::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:max(100%,min(100vh,860px));pointer-events:none;background:radial-gradient(58% 66% at 10% 0,rgba(34,227,242,.30),rgba(34,227,242,.10) 46%,transparent 74%),radial-gradient(48% 82% at 98% 4%,rgba(255,46,136,.40),rgba(255,46,136,.13) 48%,transparent 76%),radial-gradient(42% 46% at 58% 0,rgba(122,92,255,.26),transparent 74%)}
+.how .top h1{filter:drop-shadow(0 0 22px rgba(34,227,242,.34)) drop-shadow(0 0 60px rgba(255,46,136,.26))}
 .how h1{font:800 clamp(58px,11.4vw,176px)/.86 var(--shout);letter-spacing:-.012em;text-transform:uppercase}html[lang^=zh] .how h1{font-size:clamp(56px,10vw,150px);line-height:1.04}
 .how h2{font-size:clamp(50px,7.6vw,118px)}html[lang^=zh] .how h2{font-size:clamp(46px,6.6vw,100px)}
 .how .road>span{transform:perspective(max(640px,66vw)) rotateX(38deg) scale(1.02,1.34)}html:not([data-motion=calm]) .how .road>span{animation:none}
@@ -146,11 +149,11 @@ html[lang^=zh] .how th{font:500 14.5px/1.4 var(--han)}.how .all{color:var(--cy)}
 @media (max-width:759px){.src li{grid-template-columns:22px minmax(0,1fr);gap:0 8px;padding:5px 0}.src span{grid-column:2;color:var(--bone)}.src code{overflow-wrap:anywhere}}
 
 /* four nights */
-.strips li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:0 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.strips li:first-child{border-top:0}.strips a{text-decoration:none}.strips a b{display:block;font:800 25px/1.1 var(--shout);text-decoration:underline;text-decoration-color:var(--cy);text-decoration-thickness:2px;text-underline-offset:.16em}.strips a:hover b{color:var(--cy)}.strips a span span{font:500 15px/1.5 var(--code);color:var(--soft)}
+.strips li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:0 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.strips li:first-child{border-top:0}.how main .strips a{text-decoration-line:none}.strips a b{display:block;font:800 25px/1.1 var(--shout);text-decoration:underline;text-decoration-color:var(--cy);text-decoration-thickness:2px;text-underline-offset:.16em}.strips a:hover b{color:var(--cy)}.strips a span span{font:500 15px/1.5 var(--code);color:var(--soft)}.strips a small{display:block;margin-top:4px;font:600 15.5px/1.25 var(--plate);color:var(--soft);text-wrap:balance}html[lang^=zh] .strips a small{font:500 14px/1.45 var(--han)}
 .strips .mini{height:66px}.strips .n{--c:var(--noor)}.strips .s{--c:var(--sunday)}.strips .t{--c:var(--teague)}.strips .v{--c:var(--v)}.strips .g{--c:var(--shift)}.strips .i{--c:var(--it)}
 .strips .strip{width:100%;height:100%;overflow:visible}.strips .strip path{stroke:var(--c);stroke-width:3.4;fill:none}.strips .strip .w{stroke-width:1.3}
 p.lanes{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:18px;font:600 16px/1.2 var(--plate)}p.lanes>span{display:flex;align-items:center;gap:8px}p.lanes i{width:18px;height:7px;background:var(--p)}
-@media (max-width:759px){.strips li{grid-template-columns:minmax(0,1fr)}.strips a{display:flex;gap:12px;align-items:baseline;min-height:36px}.strips .mini{height:58px}}
+@media (max-width:759px){.strips li{grid-template-columns:minmax(0,1fr)}.strips a{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;min-height:36px}.strips a small{margin-top:0}.strips .mini{height:58px}}
 
 /* ours and theirs: ours on paper, in the light of the street; theirs in light */
 .halves{display:grid;align-items:start;gap:18px;margin-top:clamp(22px,2.6vw,42px)}@media (min-width:900px){.halves{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}}

@@ -44,13 +44,16 @@
   /* what is lit: the first press leaves only that one, further ones add or take away, nothing left means everything */
   const kind = r => { const c = r.classList; return c.contains('raw') ? 'g' : c.contains('f') ? 'e' : c[0]; };
   const mine = r => { if (!one) return true; const p = r.dataset.p; return p !== undefined ? p.includes(one) || !p : r.classList.contains(one); };
+  /* the way out of one head, at the foot: only while the row of the six is out of sight (in sight, that row says it and undoes it) */
+  let row = false; const chip = () => offs.forEach(b => { b.hidden = row || b.dataset.off !== one; });
+  if (window.IntersectionObserver) new IntersectionObserver(E => { row = E[E.length - 1].isIntersecting; chip(); }).observe($('.heads'));
   function sift() {
     for (const m of M) {
       let any = false;
       for (const d of m.children) if (d.tagName === 'DIV') for (const r of d.children) { const g = kind(r) === 'g', ok = (g ? full() : lit.includes(kind(r))) && mine(r); r.hidden = !ok; if (ok && (full() || !r.classList.contains('rw'))) any = true; }
       m.hidden = !any;
     }
-    press(kinds, b => b.dataset.k === 'g' ? full() : lit.includes(b.dataset.k)); press(heads, b => b.dataset.one === one); offs.forEach(b => b.hidden = b.dataset.off !== one); if (scrollY > innerHeight * .8) go(here, false);
+    press(kinds, b => b.dataset.k === 'g' ? full() : lit.includes(b.dataset.k)); press(heads, b => b.dataset.one === one); chip(); if (scrollY > innerHeight * .8) go(here, false);
   }
   kinds.forEach(b => b.onclick = () => {
     const k = b.dataset.k; if (k === 'g') { const t = here; body.classList.toggle('full'); if (full()) raw(); sift(); if (scrollY > innerHeight * .8) go(t, false); return; }

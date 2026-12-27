@@ -38,7 +38,7 @@ html:is([data-light=white],[data-light=cyan]) #wet :is(.white,.cyan),html[data-l
 .dying{position:relative;display:inline-block;letter-spacing:.022em;color:#1d2840;-webkit-text-stroke:.046em #0c1220;paint-order:stroke fill}
 .dying>.tube{position:absolute;left:0;top:0;animation:dying 7.2s steps(1) infinite}
 @keyframes dying{0%,58%{opacity:1}59%{opacity:.15}60%{opacity:1}63%{opacity:.1}64%{opacity:.8}65%{opacity:0}73%{opacity:.7}74%{opacity:.05}76%{opacity:1}77%{opacity:.3}78%{opacity:1}}
-html[data-motion=calm] .dying>.tube{animation:dim 10s ease-in-out infinite!important}@keyframes dim{0%,100%{opacity:1}50%{opacity:.25}}
+html[data-motion=calm] .dying>.tube{animation:none!important;opacity:1}                       /* nothing moves: then every letter burns */
 
 /* ---------- a cable over the street ---------- */
 .cable{display:block;width:100%;height:clamp(60px,9vw,130px);overflow:visible}
@@ -673,6 +673,7 @@ html .h-pairs .ours,.pairs .ours{background:linear-gradient(100deg,#D3F4F8,#E6EE
 .ring:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .h-skip{position:fixed;z-index:70;left:12px;top:58px;padding:12px 18px;background:var(--night);box-shadow:inset 0 0 0 2px var(--cy);color:var(--bone);font:800 22px/1 var(--shout);text-decoration:none;transform:translateY(-140px)}.h-skip:focus{transform:none;outline:3px solid #fff;outline-offset:3px}
 #page>main>.place{padding:clamp(52px,5.1vw,84px) 0 clamp(20px,2.1vw,38px)}
+#page>main>.place .sign>span::before{height:calc(clamp(52px,5.1vw,84px) + .3em)}                       /* the two poles a sign hangs on end where its place begins: they never run over what stands above */
 #page>main>#four{padding:0 0 8px}#four .h-client{scroll-margin-top:calc(var(--under) - 24px);padding:clamp(26px,3vw,48px) 0 clamp(30px,3.4vw,56px)}
 [data-goon]:empty{display:none}
 
@@ -696,6 +697,7 @@ html[lang] #page .toy[data-toy]:has(>*){min-height:0}                           
 @media (prefers-reduced-motion:no-preference){.hq[open] .hq-a{animation:h-down .22s ease-out}}@keyframes h-down{from{opacity:0;transform:translateY(-6px)}}
 
 /* ---------- the first screen: the faces stand free under the bar, the buttons are always in reach ---------- */
+@media (min-width:760px){#page>#top .h-which{display:none}}                     /* wide: the button itself says which film; a telephone has no room in it */
 #page>#top .tongue{margin-top:5px;font:600 17px/1.3 var(--plate);color:rgba(var(--bone-rgb),.86)}
 #page>#top .do .ring .w{display:inline-flex;align-items:baseline;gap:.5em}#page>#top .do [data-goon]{display:inline}#page>#top .do [data-goon]:empty{display:none}
 #page>#top .tell .hq{margin-top:4px}
@@ -739,9 +741,9 @@ html[lang] #page .toy[data-toy]:has(>*){min-height:0}                           
 #page #night .n-head .lead{margin-top:.6em;max-width:38em;font-size:clamp(17.5px,1.45vw,22px);line-height:1.4}html[lang^=zh] #page #night .n-head .lead{font-size:clamp(16.5px,1.3vw,20px);line-height:1.66;max-width:34em}
 .n-stage{position:relative;min-height:clamp(560px,min(62vw,calc(100svh - 62px)),1000px);background:var(--night);box-shadow:0 -1px 0 var(--line),0 1px 0 var(--line);overflow:hidden;scroll-margin-top:calc(var(--under) + 4px)}
 .n-stage[data-state=on]{min-height:0}
-.n-stage iframe{position:relative;transition:opacity .3s}.n-stage:not([data-state=on]) iframe{opacity:.25}
-.n-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;filter:saturate(.8);transition:opacity .4s}.n-stage[data-state=on] .n-poster{opacity:0}
-.n-wait{position:absolute;z-index:2;left:0;right:0;top:44%;text-align:center;font:800 clamp(26px,2.6vw,42px)/1.05 var(--shout);text-shadow:0 0 14px #000,0 0 4px #000;transition:opacity .2s}
+.n-stage iframe{position:relative;transition:opacity .3s}.n-stage:not([data-state=on]) iframe{opacity:0}.n-stage.is-here:not([data-state=on]) iframe{opacity:.7}
+.n-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;transition:opacity .4s}.n-stage:is([data-state=on],.is-here) .n-poster{opacity:0}
+.n-wait{position:absolute;z-index:2;left:clamp(14px,2.2vw,40px);top:96px;max-width:calc(100% - 28px);padding:.34em .6em .4em;background:rgba(4,6,12,.86);font:800 clamp(20px,1.7vw,28px)/1.05 var(--shout);color:var(--cy);transition:opacity .2s}
 .n-stage:not([data-state=coming]) .n-wait{opacity:0}
 /* it was heard: a cyan line runs along the head of the stage until the night is there */
 .n-stage::after{content:"";position:absolute;z-index:3;left:0;top:0;width:34%;height:3px;background:linear-gradient(90deg,transparent,var(--cy));opacity:0}.n-stage[data-state=coming]::after{opacity:1;animation:n-run 1.1s linear infinite}@keyframes n-run{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
@@ -784,7 +786,7 @@ html[data-motion=calm] .n-stage::after{animation:none!important;width:100%}
 .f-text{padding:15px 18px 0;font-size:16.5px;line-height:1.46}html[lang^=zh] .f-text{font-size:15.5px;line-height:1.72}.f-text p+p{margin-top:.55em}
 .f-to{padding:4px 18px 8px}
 /* a name where it comes for the first time: with its small round face */
-.h-who{white-space:nowrap;font-weight:600;color:var(--p)}.h-who img{display:inline-block;width:30px;height:30px;margin:-8px .34em -6px .12em;vertical-align:middle;border-radius:50%;object-fit:cover;object-position:50% 14%;box-shadow:0 0 0 2px var(--p)}
+.h-who{white-space:nowrap;font-weight:600;color:var(--p)}.h-who img{display:inline-block;width:1.3em;height:1.3em;margin:-.3em .3em -.2em .14em;vertical-align:middle;border-radius:50%;object-fit:cover;object-position:50% 14%;box-shadow:0 0 0 1.5px var(--p)}
 @media (min-width:1000px){.f-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:1600px){.f-text{font-size:18.5px}html[lang^=zh] .f-text{font-size:17.5px}}
 @media (min-width:760px) and (max-width:999px){.f-card{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);grid-template-rows:1fr auto}.f-pic{grid-row:1/3;aspect-ratio:auto;min-height:230px}}
 
@@ -858,6 +860,7 @@ html[lang^=zh] .strings .says{font-family:StreetHan,var(--han);font-weight:800;f
 .h-cards h3,.h-walls h3{text-transform:uppercase;font-size:clamp(32px,3.4vw,54px)}html[lang^=zh] :is(.h-cards,.h-walls) h3{font-size:clamp(28px,2.8vw,44px)}
 .h-cards .lead{font-size:clamp(18px,1.4vw,21px)}#page .h-cards ol{padding-top:20px;padding-bottom:22px}
 @media (min-width:1240px){#page .h-cards ol{max-width:1500px}.h-cards li{position:relative;transition:transform .35s cubic-bezier(.2,.9,.2,1)}.h-cards li:has([aria-pressed=true]){z-index:3;transform:scale(1.62)}.h-cards li:first-child{transform-origin:0 70%}.h-cards li:last-child{transform-origin:100% 70%}.h-cards li{transform-origin:50% 70%}}
+@media (min-width:1240px) and (hover:hover){.h-cards li:hover{z-index:4;transform:scale(1.62);transition-delay:.12s}}                       /* the small print is to be read: a card comes closer as soon as the mouse rests on it */
 .h-walls .row{padding-top:16px}.h-walls a{position:relative}.h-walls a small{position:absolute;left:0;bottom:0;padding:4px 8px 5px;background:rgba(4,4,6,.86);font:600 14.5px/1.1 var(--plate);color:var(--bone)}
 .h-walls a.wide,.h-walls a.poster:not(.en):not(.zh),.h-walls a.phone[href*="the_six_1290"]{display:none}
 @media (min-width:760px){#page .h-walls .row{flex-wrap:wrap;overflow:visible}#page .h-walls .row img{height:clamp(110px,8.4vw,190px);width:auto}}
@@ -894,7 +897,7 @@ html[lang^=zh] .strings .says{font-family:StreetHan,var(--han);font-weight:800;f
 #page>#top h1 .glass .tube::before{filter:blur(.05em) drop-shadow(0 0 .09em rgba(var(--glow),.8)) drop-shadow(0 0 .22em rgba(var(--glow),.5))}          /* its light falls on the first line, but not over its rim */
 @keyframes catch{0%{opacity:0}12%{opacity:.85}20%{opacity:.08}46%{opacity:.6}54%{opacity:.16}72%,100%{opacity:1}}
 html[data-motion=calm] #page>#top h1 .glass .tube{animation:none}
-html[data-motion=calm] #page>#top h1 .off b{animation:none;opacity:.5}
+html[data-motion=calm] #page>#top h1 .off b{animation:none;opacity:0}
 html[lang^=zh] #page>#top .tell p{overflow-wrap:normal}html[lang^=zh] #page>#top .tell .lead b{margin-right:-.24em}                    /* lines end only between words, and there is no gap after a Chinese full stop */
 
 /* a telephone: the faces, the thought, the sign, two sentences, two buttons side by side, all on one screen */
@@ -938,7 +941,7 @@ html.wait #page>#top :is(.over,.tell){visibility:hidden}                        
    Pages of build.py: it is fixed, --bar is its height. The three rooms: it is sticky and takes its place (.tb-room).
    Colours: whatever can be pressed answers in cyan, where one is is cyan. The rooms do not know the names of 1_street.css, so the colours stand here under names of their own. */
 :root{--bar:48px;--second:0px}@media (max-width:819px){:root{--second:0px}}
-#topbar,#topbar :where(.tb-back,.tb-back span,.tb-home,.tb-home *,.tb-films,.tb-films span,.tb-menu,.tb-menu *,.tb-more,.tb-more>a,.tb-more>a *,.tb-more>button,.tb-more>button *,.tb-lang,.tb-lang *),.nw-out,.nw-out :where(a,span){all:revert;box-sizing:border-box}
+#topbar,#topbar :where(.tb-back,.tb-back span,.tb-home,.tb-home *,.tb-lab,.tb-lab *,.tb-films,.tb-films span,.tb-menu,.tb-menu *,.tb-more,.tb-more>a,.tb-more>a *,.tb-more>button,.tb-more>button *,.tb-lang,.tb-lang *),.nw-out,.nw-out :where(a,span){all:revert;box-sizing:border-box}
 #topbar,.nw-out{--tb-cy:#22E3F2;--tb-night:#04060C;--tb-deep:#0A1322;--tb-line:rgba(110,225,255,.24);--tb-bone:#EAF3F6;--tb-dim:rgba(214,232,240,.78);
   --tb-shout:Street,"Nwt Street",StreetHan,"Nwt StreetHan",Impact,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--tb-plate:Plate,"Nwt Plate","Arial Narrow","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
 html[lang^=zh] :is(#topbar,.nw-out){--tb-shout:StreetHan,"Nwt StreetHan",Street,"Nwt Street","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
@@ -972,7 +975,7 @@ html[lang^=zh] .nw-out .nw-back{font-size:28px}
 #topbar .fx-films{margin:0;background:var(--tb-deep);box-shadow:0 0 0 1px var(--tb-line)}#topbar .fx-films a{min-height:32px;color:var(--tb-dim)}
 #topbar .fx-films a:hover{color:var(--tb-cy)}#topbar .fx-films a[aria-current]{background:var(--tb-cy);color:#04060C;box-shadow:none}
 #topbar .fx-films a:focus-visible{outline:3px solid #fff;outline-offset:1px}
-#topbar .tb-more .fx-films{display:none}
+#topbar .tb-more .fx-films,#topbar .tb-lab{display:none}
 
 #topbar button{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:0;color:inherit;cursor:pointer;font:inherit;touch-action:manipulation}
 #topbar .tb-lang{position:relative;order:3;min-width:50px;height:36px;padding:0 11px;border-radius:7px;background:var(--tb-deep);box-shadow:0 0 0 1px var(--tb-line);font:800 16px/1 var(--tb-shout);text-align:center}
@@ -1011,15 +1014,15 @@ html:not([lang^=zh]) #topbar .tb-lang{font:600 16px/1 "PingFang SC","Hiragino Sa
 /* a small tablet and a telephone: the films go onto the sheet, in its first row; the bar holds the way back, the name, the language and the menu, whole words in one row */
 @media (max-width:860px){
   #topbar>.fx-films{display:none}
-  #topbar .tb-more .fx-films{display:flex;margin:10px 0 6px}#topbar .tb-more .fx-films a{flex:1 1 auto;min-height:44px;padding:0 6px;font-size:18px}
+  #topbar .tb-lab{display:block;margin:12px 0 0;font:600 17px/1.2 var(--tb-plate);color:var(--tb-dim)}#topbar .tb-more .fx-films{display:flex;margin:8px 0 6px}#topbar .tb-more .fx-films a{flex:1 1 auto;min-height:44px;padding:0 6px;font-size:18px}
 }
 /* a telephone: the name in two lines, like a small street sign */
 @media (max-width:760px){
   #topbar{gap:12px;padding-left:max(10px,env(safe-area-inset-left))}
-  #topbar .tb-home{font-size:14.5px;line-height:.98}#topbar .tb-home i{display:block}
+  #topbar .tb-home{min-width:44px;font-size:14.5px;line-height:.98}#topbar .tb-home i{display:block}
   #topbar .tb-lang{min-width:44px;padding:0 7px;font-size:15px!important}#topbar .tb-menu{width:42px}
 }
-@media (max-width:360px){#topbar{gap:8px;padding-left:7px;padding-right:7px}#topbar .tb-back{font-size:16px;padding:0 10px 0 7px;gap:6px}#topbar .tb-home{font-size:13px}#topbar .tb-menu{width:36px}#topbar .tb-lang{min-width:38px;padding:0 5px}}
+@media (max-width:360px){#topbar{gap:8px;padding-left:7px;padding-right:7px}#topbar .tb-back{font-size:16px;padding:0 10px 0 7px;gap:6px}#topbar .tb-home{min-width:40px;font-size:13px}#topbar .tb-menu{width:36px}#topbar .tb-lang{min-width:38px;padding:0 5px}}
 @media (prefers-reduced-motion:reduce){#topbar *{transition:none!important}}
 
 /* the three films lead to one another: the switch in the bar, the film that comes next, the two others. Shared by the main page and the rooms; the markup is in films.py */

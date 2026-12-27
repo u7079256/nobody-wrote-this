@@ -111,7 +111,7 @@ html[lang^=zh] :is(.fx-films,.fx-next,.fx-pair){--fx-shout:StreetHan,"Nwt Street
    Pages of build.py: it is fixed, --bar is its height. The three rooms: it is sticky and takes its place (.tb-room).
    Colours: whatever can be pressed answers in cyan, where one is is cyan. The rooms do not know the names of 1_street.css, so the colours stand here under names of their own. */
 :root{--bar:48px;--second:0px}@media (max-width:819px){:root{--second:0px}}
-#topbar,#topbar :where(.tb-back,.tb-back span,.tb-home,.tb-home *,.tb-films,.tb-films span,.tb-menu,.tb-menu *,.tb-more,.tb-more>a,.tb-more>a *,.tb-more>button,.tb-more>button *,.tb-lang,.tb-lang *),.nw-out,.nw-out :where(a,span){all:revert;box-sizing:border-box}
+#topbar,#topbar :where(.tb-back,.tb-back span,.tb-home,.tb-home *,.tb-lab,.tb-lab *,.tb-films,.tb-films span,.tb-menu,.tb-menu *,.tb-more,.tb-more>a,.tb-more>a *,.tb-more>button,.tb-more>button *,.tb-lang,.tb-lang *),.nw-out,.nw-out :where(a,span){all:revert;box-sizing:border-box}
 #topbar,.nw-out{--tb-cy:#22E3F2;--tb-night:#04060C;--tb-deep:#0A1322;--tb-line:rgba(110,225,255,.24);--tb-bone:#EAF3F6;--tb-dim:rgba(214,232,240,.78);
   --tb-shout:Street,"Nwt Street",StreetHan,"Nwt StreetHan",Impact,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;--tb-plate:Plate,"Nwt Plate","Arial Narrow","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
 html[lang^=zh] :is(#topbar,.nw-out){--tb-shout:StreetHan,"Nwt StreetHan",Street,"Nwt Street","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
@@ -145,7 +145,7 @@ html[lang^=zh] .nw-out .nw-back{font-size:28px}
 #topbar .fx-films{margin:0;background:var(--tb-deep);box-shadow:0 0 0 1px var(--tb-line)}#topbar .fx-films a{min-height:32px;color:var(--tb-dim)}
 #topbar .fx-films a:hover{color:var(--tb-cy)}#topbar .fx-films a[aria-current]{background:var(--tb-cy);color:#04060C;box-shadow:none}
 #topbar .fx-films a:focus-visible{outline:3px solid #fff;outline-offset:1px}
-#topbar .tb-more .fx-films{display:none}
+#topbar .tb-more .fx-films,#topbar .tb-lab{display:none}
 
 #topbar button{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:0;color:inherit;cursor:pointer;font:inherit;touch-action:manipulation}
 #topbar .tb-lang{position:relative;order:3;min-width:50px;height:36px;padding:0 11px;border-radius:7px;background:var(--tb-deep);box-shadow:0 0 0 1px var(--tb-line);font:800 16px/1 var(--tb-shout);text-align:center}
@@ -184,15 +184,15 @@ html:not([lang^=zh]) #topbar .tb-lang{font:600 16px/1 "PingFang SC","Hiragino Sa
 /* a small tablet and a telephone: the films go onto the sheet, in its first row; the bar holds the way back, the name, the language and the menu, whole words in one row */
 @media (max-width:860px){
   #topbar>.fx-films{display:none}
-  #topbar .tb-more .fx-films{display:flex;margin:10px 0 6px}#topbar .tb-more .fx-films a{flex:1 1 auto;min-height:44px;padding:0 6px;font-size:18px}
+  #topbar .tb-lab{display:block;margin:12px 0 0;font:600 17px/1.2 var(--tb-plate);color:var(--tb-dim)}#topbar .tb-more .fx-films{display:flex;margin:8px 0 6px}#topbar .tb-more .fx-films a{flex:1 1 auto;min-height:44px;padding:0 6px;font-size:18px}
 }
 /* a telephone: the name in two lines, like a small street sign */
 @media (max-width:760px){
   #topbar{gap:12px;padding-left:max(10px,env(safe-area-inset-left))}
-  #topbar .tb-home{font-size:14.5px;line-height:.98}#topbar .tb-home i{display:block}
+  #topbar .tb-home{min-width:44px;font-size:14.5px;line-height:.98}#topbar .tb-home i{display:block}
   #topbar .tb-lang{min-width:44px;padding:0 7px;font-size:15px!important}#topbar .tb-menu{width:42px}
 }
-@media (max-width:360px){#topbar{gap:8px;padding-left:7px;padding-right:7px}#topbar .tb-back{font-size:16px;padding:0 10px 0 7px;gap:6px}#topbar .tb-home{font-size:13px}#topbar .tb-menu{width:36px}#topbar .tb-lang{min-width:38px;padding:0 5px}}
+@media (max-width:360px){#topbar{gap:8px;padding-left:7px;padding-right:7px}#topbar .tb-back{font-size:16px;padding:0 10px 0 7px;gap:6px}#topbar .tb-home{min-width:40px;font-size:13px}#topbar .tb-menu{width:36px}#topbar .tb-lang{min-width:38px;padding:0 5px}}
 @media (prefers-reduced-motion:reduce){#topbar *{transition:none!important}}
 
 #uncut{display:grid;padding:0 var(--side)}#uncut .reel{margin-top:10vh}html[data-only] :is(#uncut,#out){display:none}#out{padding:14vh var(--side) 4vh}#show .sb-end{position:absolute;z-index:2;left:0;right:0;bottom:max(92px,13vh);display:grid;justify-items:center;pointer-events:none}#show .fx-next{pointer-events:auto}@media (min-aspect-ratio:1/1){#show .sb-end{top:clamp(16px,9vh,96px);bottom:auto}}
@@ -201,18 +201,19 @@ html:not([lang^=zh]) #topbar .tb-lang{font:600 16px/1 "PingFang SC","Hiragino Sa
 /* a press on a film counts from the first moment one can see the button: it is kept here until the player is there, and the film is on its way already */
 addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'), F = {"ring":"films/let_it_ring.mp4","uncut":"films/night4_uncut.mp4","drive":"drive/media/film.mp4","takeA":"drive/media/takeA.mp4","takeB":"drive/media/takeB.mp4","update":"update/media/driver_update.mp4"}; if (!b) return; const p = b.dataset.play, k = F[p] ? p : Object.keys(F).find(x => p.endsWith(F[x])); if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = '../' + F[k]; if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
 </script>
-<link rel="stylesheet" href="../player.css?0628decf"><script src="../player.js?0628decf" defer></script>
+<link rel="stylesheet" href="../player.css?773b7742"><script src="../player.js?773b7742" defer></script>
 </head>
 <body>
 <nav id="topbar" class="tb-room" aria-label="The bar / 顶栏">
-  <a class="tb-back" data-back href="../index.html" aria-label="Back to: Main page / 返回：主页"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2.500 10l7.500 8" fill="none" stroke="currentColor" stroke-width="3.200"/></svg><span><span class="fx-en">Main page</span><span class="fx-zh">回主页</span></span></a>
+  <a class="tb-back" data-back data-from='{&quot;../how/index.html&quot;:[&quot;How it works&quot;,&quot;怎么做到的&quot;],&quot;../evidence/index.html&quot;:[&quot;The record&quot;,&quot;全部记录&quot;],&quot;../programs/index.html&quot;:[&quot;The programs&quot;,&quot;全部程序&quot;]}' href="../index.html" aria-label="Back to: Main page / 返回：主页"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2.500 10l7.500 8" fill="none" stroke="currentColor" stroke-width="3.200"/></svg><span><span class="fx-en">Main page</span><span class="fx-zh">回主页</span></span></a>
   <a class="tb-home" href="../index.html" data-back><span class="fx-en"><i>NOBODY</i> <i>WROTE THIS</i></span><span class="fx-zh"><i>没人</i><i>写过</i></span></a>
   <span class="tb-films" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M1 0v22l18-11z" fill="currentColor"/></svg><span class="en">Films</span><span class="zh">短片</span></span>
   <span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="../ring/index.html" data-film="ring" aria-current="page"><span class="fx-en">LET IT RING</span><span class="fx-zh">别接</span></a><a href="../drive/index.html" data-film="drive">DRIVE</a><a href="../update/index.html" data-film="update">DRIVER UPDATE</a></span>
   <button type="button" class="tb-menu" aria-expanded="false" aria-controls="tb-more" aria-label="Menu / 菜单"><i></i><i></i><i></i></button>
   <div class="tb-more" id="tb-more">
+    <p class="tb-lab"><span class="en">Three films</span><span class="zh">三部短片</span></p>
     <span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="../ring/index.html" data-film="ring" aria-current="page"><span class="fx-en">LET IT RING</span><span class="fx-zh">别接</span></a><a href="../drive/index.html" data-film="drive">DRIVE</a><a href="../update/index.html" data-film="update">DRIVER UPDATE</a></span>
-    <a href="../index.html#night" data-to="night"><span class="en">Inside the night</span><span class="zh">走进这一夜</span><small><span class="en">The video, the street from above, and what they are thinking</span><span class="zh">录像、从上往下看的街，还有他们心里在想什么</span></small></a>
+    <a href="../index.html#night" data-to="night"><span class="en">Read their minds</span><span class="zh">看他们在想什么</span><small><span class="en">Next to the video, with a map of the street</span><span class="zh">边看录像边看，还有整条街的地图</span></small></a>
     <a href="../how/index.html" data-to="how"><span class="en">How it works</span><span class="zh">怎么做到的</span><small><span class="en">For whoever wants to look under the lid</span><span class="zh">想掀开盖子看看的，走这边</span></small></a>
     <a href="../index.html#take" data-to="take"><span class="en">Stickers</span><span class="zh">贴纸</span><small><span class="en">Cards and wallpapers, too</span><span class="zh">还有卡片和壁纸</span></small></a>
     <button type="button" class="motion" aria-pressed="true"><span class="en">Motion</span><span class="zh">动效</span></button>
@@ -231,7 +232,7 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
     <canvas class="map" aria-hidden="true"></canvas>
     <div class="head"><div class="sw" role="group" aria-label="How to watch / 怎么看"><button type="button" data-v="plain" aria-pressed="false"><span class="en">Just the video</span><span class="zh">只看录像</span></button><button type="button" data-v="inside" aria-pressed="true"><span class="en">With map and thoughts</span><span class="zh">带地图和心里话</span></button></div><div class="menu which4"><button type="button" aria-haspopup="true" aria-expanded="false"></button><ul hidden></ul></div><button type="button" class="leave"><span class="en">Close</span><span class="zh">关上</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
     <p class="key"><span class="en">The colored line joins three things: a dot on the map, the same person in the picture, and what they’re thinking.</span><span class="zh">这条彩色的线，连的是同一个人：地图上的点，画面里的人，还有心里的话。</span></p>
-    <p class="cap down"><span class="en">The street, from above</span><span class="zh">这条街，从天上看</span></p>
+    <p class="cap down"><span class="en">The street, from above</span><span class="zh">这条街，从天上看</span><span class="lgd"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 2h12v10H0zM13 5l6-4v12l-6-4z"/></svg><span class="en">camera</span><span class="zh">镜头</span><i class="y"></i><span class="en">Night Shift drives</span><span class="zh">夜班在开</span><i class="r"></i><span class="en">the red one drives</span><span class="zh">红的那个在开</span></span></p>
     <aside class="mind">
       <div class="chips"></div>
       <h3><b></b><sup></sup><span class="strip"></span></h3>
@@ -241,7 +242,7 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
     </aside>
     <div class="pg"><em></em><pre></pre></div>
     <div class="bar"><button type="button" class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M5 2l17 10L5 22z"/><path class="h" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button><time></time><div class="moms"></div><div class="rail"><input type="range" min="0" max="300" step="0.1" value="0"></div><p class="tip" aria-hidden="true"></p>
-      <div class="tools"><button type="button" class="prg" aria-pressed="false"><i aria-hidden="true"></i><span class="en">Programs</span><span class="zh">程序</span></button><div class="menu speed"><button type="button" aria-haspopup="true" aria-expanded="false">1×</button><ul hidden></ul></div><button type="button" class="snd" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3 9v6h4l5 5V4L7 9z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13"/><path class="m" d="M16 9l6 6M22 9l-6 6"/></svg></button><button type="button" class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div>
+      <div class="tools"><button type="button" class="prg" aria-pressed="false"><i aria-hidden="true"></i><span class="en">Their code</span><span class="zh">看<u>他们写的</u>程序</span></button><div class="menu speed"><button type="button" aria-haspopup="true" aria-expanded="false">1×</button><ul hidden></ul></div><button type="button" class="snd" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3 9v6h4l5 5V4L7 9z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13"/><path class="m" d="M16 9l6 6M22 9l-6 6"/></svg></button><button type="button" class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div></div>
     <div class="pic"><video class="night" muted playsinline preload="none"></video><canvas class="close" aria-hidden="true"></canvas><picture class="hero"><source media="(max-aspect-ratio:1/1)" srcset="media/hero_tall.jpg"><img src="media/hero.jpg" alt="" loading="lazy"></picture><i class="glow" aria-hidden="true"></i><p class="cap up"><span class="game"><span class="en">The same second, in the game</span><span class="zh">同一秒，在游戏里</span></span><span class="near"><span class="en">The same second, closer</span><span class="zh">同一秒，凑近看</span></span></p></div>
     <canvas class="wires" aria-hidden="true"></canvas>
     <div class="subs"></div>
@@ -294,7 +295,7 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
 </div>
 
 <section id="count"><ol class="six" aria-hidden="true"></ol><p></p></section>
-<section id="out"><nav class="fx-pair" aria-label="Two more films"><p class="fx-also"><span class="fx-en">Two more films</span><span class="fx-zh">另外两部</span></p><div><a href="../drive/index.html" data-film="drive" aria-label="DRIVE"><span class="fx-pic"><img src="../media/drive.jpg" alt="" loading="lazy"><span class="fx-name fx-drive" aria-hidden="true"><span>DRIVE</span></span><i class="fx-go"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M4 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></i></span><span class="fx-tell"><span class="fx-line"><span class="fx-en">One forgets everything, every night. The other remembers, and has never said so.</span><span class="fx-zh">一个每晚都会失忆，另一个什么都记得，就是不说。</span></span><em><span class="fx-en">6½ min</span><span class="fx-zh">6 分半</span></em></span></a><a href="../update/index.html" data-film="update" aria-label="DRIVER UPDATE"><span class="fx-pic"><img src="../media/update.jpg" alt="" loading="lazy"><span class="fx-name fx-update" aria-hidden="true"><span>DRIVER UPDATE</span></span><i class="fx-go"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M4 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></i></span><span class="fx-tell"><span class="fx-line"><span class="fx-en">V’s legs run on software. In the middle of a crossing it starts an update, and a truck is coming.</span><span class="fx-zh">V 的机械腿突然开始更新，人钉在路中间，一辆刹不住的卡车冲过来。</span></span><em><span class="fx-en">4 min</span><span class="fx-zh">4 分钟</span></em></span></a></div></nav><nav class="nw-out"><a class="nw-back" data-back href="../index.html" aria-label="Back to: Main page / 返回：主页"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2.500 10l7.500 8" fill="none" stroke="currentColor" stroke-width="3.200"/></svg><span><span class="fx-en">Main page</span><span class="fx-zh">回主页</span></span></a></nav></section>
+<section id="out"><nav class="fx-pair" aria-label="Two more films"><p class="fx-also"><span class="fx-en">Two more films</span><span class="fx-zh">另外两部</span></p><div><a href="../drive/index.html" data-film="drive" aria-label="DRIVE"><span class="fx-pic"><img src="../media/drive.jpg" alt="" loading="lazy"><span class="fx-name fx-drive" aria-hidden="true"><span>DRIVE</span></span><i class="fx-go"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M4 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></i></span><span class="fx-tell"><span class="fx-line"><span class="fx-en">One forgets everything, every night. The other remembers, and has never said so.</span><span class="fx-zh">一个每晚都会失忆，另一个什么都记得，就是不说。</span></span><em><span class="fx-en">6½ min</span><span class="fx-zh">6 分半</span></em></span></a><a href="../update/index.html" data-film="update" aria-label="DRIVER UPDATE"><span class="fx-pic"><img src="../media/update.jpg" alt="" loading="lazy"><span class="fx-name fx-update" aria-hidden="true"><span>DRIVER UPDATE</span></span><i class="fx-go"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M4 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></i></span><span class="fx-tell"><span class="fx-line"><span class="fx-en">V’s legs run on software. In the middle of a crossing it starts an update, and a truck is coming.</span><span class="fx-zh">V 的机械腿突然开始更新，人钉在路中间，一辆刹不住的卡车冲过来。</span></span><em><span class="fx-en">4 min</span><span class="fx-zh">4 分钟</span></em></span></a></div></nav><nav class="nw-out"><a class="nw-back" data-back data-from='{&quot;../how/index.html&quot;:[&quot;How it works&quot;,&quot;怎么做到的&quot;],&quot;../evidence/index.html&quot;:[&quot;The record&quot;,&quot;全部记录&quot;],&quot;../programs/index.html&quot;:[&quot;The programs&quot;,&quot;全部程序&quot;]}' href="../index.html" aria-label="Back to: Main page / 返回：主页"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2.500 10l7.500 8" fill="none" stroke="currentColor" stroke-width="3.200"/></svg><span><span class="fx-en">Main page</span><span class="fx-zh">回主页</span></span></a></nav></section>
 </main>
 <footer><p><span class="en">This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span><span class="zh">非官方同人作品，未经 CD PROJEKT RED 认可或背书。This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span></p></footer>
 
@@ -391,6 +392,16 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
     if (nav) return nav.entries().slice(0, nav.currentEntry.index).reverse().map(e => ({ k: e.key, p: page(e.url), go: () => { const r = nav.traverseTo(e.key); for (const x of ['committed', 'finished']) if (r[x]) r[x].catch(() => { }); } }));
     const W = read(), n = +stop(W); return Object.keys(W.at).map(Number).filter(k => k < n).sort((a, b) => b - a).map(k => ({ k: String(k), p: W.at[k].p, go: () => history.go(k - n) }));
   }
+  /* the button names where one really came from, when that is one of the pages it knows (data-from, ways.py): whoever opened a night from how/ goes back to how/, to the line where one was. That page then does not stand in the bar a second time */
+  function name() {
+    const from = (before().find(b => b.p !== me) || {}).p; if (!from) return;
+    for (const a of document.querySelectorAll('a[data-back][data-from]')) {
+      let F; try { F = JSON.parse(a.dataset.from); } catch { continue; } const k = Object.keys(F).find(k => page(k) === from.replace(/night-\d(\.html)?$/, '')), en = a.querySelector('.fx-en'), zh = a.querySelector('.fx-zh');
+      if (!k || !en || !zh || page(a.href) === page(k)) continue; a.href = page(k) === from ? k : from; [en.textContent, zh.textContent] = F[k]; a.setAttribute('aria-label', `Back to: ${F[k][0]} / 返回：${F[k][1]}`);
+      if (/how\/index\.html$/.test(k)) for (const h of document.querySelectorAll('#topbar [data-to=how]')) h.style.display = 'none';
+    }
+  }
+  name(); if (document.readyState === 'loading') addEventListener('DOMContentLoaded', name);
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; note(true, true);
     if (a.dataset.back === undefined || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target) return;
