@@ -8,7 +8,7 @@
 
 <p align="center"><a href="https://u7079256.github.io/nobody-wrote-this/ring/?lang=zh"><img src=".github/art/watch_zh.jpg" width="80%" alt="《别接》。六个人并排从白汽里朝我们走来。看短片，五分多钟，开声音。"></a></p>
 
-<p align="center"><a href="https://u7079256.github.io/nobody-wrote-this/ring/?lang=zh"><img src=".github/art/btn_film_zh.svg" alt="看短片"></a> <a href="https://u7079256.github.io/nobody-wrote-this/?lang=zh"><img src=".github/art/btn_street_zh.svg" alt="进街"></a> <a href="README.md"><img src=".github/art/btn_lang_zh.svg" alt="English"></a></p>
+<p align="center"><a href="https://u7079256.github.io/nobody-wrote-this/ring/?lang=zh"><img src=".github/art/btn_film_zh.svg" alt="看短片" height="52"></a> <a href="https://u7079256.github.io/nobody-wrote-this/?lang=zh"><img src=".github/art/btn_street_zh.svg" alt="进街" height="52"></a> <a href="https://u7079256.github.io/nobody-wrote-this/paper.pdf"><img src=".github/art/btn_paper_zh.svg" alt="阅读论文 (PDF)" height="52"></a> <a href="README.md"><img src=".github/art/btn_lang_zh.svg" alt="English" height="52"></a></p>
 
 <p align="center"><img src=".github/art/divider_strip.svg" width="100%" alt="今晚路灯在说：已有人买下安静。三十秒。谢谢。请勿损坏下一位还款人。安静未续费。祝您今晚愉快。请勿接听电话。"></p>
 

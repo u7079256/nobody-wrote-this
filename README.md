@@ -6,7 +6,7 @@
 
 <p align="center"><a href="https://u7079256.github.io/nobody-wrote-this/ring/"><img src=".github/art/watch_en.jpg" width="80%" alt="LET IT RING. The six walk side by side towards us out of the steam. Watch, 5 minutes, sound on."></a></p>
 
-<p align="center"><a href="https://u7079256.github.io/nobody-wrote-this/ring/"><img src=".github/art/btn_film_en.svg" alt="Watch the film"></a> <a href="https://u7079256.github.io/nobody-wrote-this/"><img src=".github/art/btn_street_en.svg" alt="Open the street"></a> <a href="README.zh-CN.md"><img src=".github/art/btn_lang_en.svg" alt="中文"></a></p>
+<p align="center"><a href="https://u7079256.github.io/nobody-wrote-this/ring/"><img src=".github/art/btn_film_en.svg" alt="Watch the film" height="52"></a> <a href="https://u7079256.github.io/nobody-wrote-this/"><img src=".github/art/btn_street_en.svg" alt="Open the street" height="52"></a> <a href="https://u7079256.github.io/nobody-wrote-this/paper.pdf"><img src=".github/art/btn_paper_en.svg" alt="Read the paper (PDF)" height="52"></a> <a href="README.zh-CN.md"><img src=".github/art/btn_lang_en.svg" alt="中文" height="52"></a></p>
 
 <p align="center"><img src=".github/art/divider_strip.svg" width="100%" alt="What the lamp posts say tonight: Silence has been purchased. Thirty seconds. Thank you. Please do not damage the next payer. Extension declined. Enjoy your night. Please do not answer your phone."></p>
 
