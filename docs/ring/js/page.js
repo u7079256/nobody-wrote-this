@@ -2,13 +2,13 @@
 (() => {
 'use strict';
 const { Live, Player, COL, BODIES, where, now, place, clamp, mix, zh, name, calm, el } = RING, $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)], H = document.documentElement;
-const step = (x, a, b) => clamp((x - a) / (b - a), 0, 1), G = { street: NIGHTS[NIGHT].street }; let vh = innerHeight;
+const step = (x, a, b) => clamp((x - a) / (b - a), 0, 1), G = { street: window.DRYSTREET || NIGHTS[NIGHT].street }; let vh = innerHeight;
 const script = (src, then) => { const s = document.createElement('script'); s.src = src; s.onload = s.onerror = then; document.body.append(s); };
 
 /* ---------- 1: the stage ---------- */
 const sec = $('#live'), stage = $('#live .stage'), open = $('.open'), filmB = $('#film'), WAY = .95; $('#into').onclick = () => down();
 /* the fourth night follows by itself only for him who has made the one click */
-const FILMSEEN = () => { try { return localStorage.getItem('nwt-seen') === '1'; } catch { return false; } }, open4 = () => FILMSEEN() || !$('#after').hidden, shown = () => open4() ? LIVE : LIVE.filter(k => k !== 'n07'), after = id => { const L = shown(); return L[(L.indexOf(id) + 1) % L.length]; }, label = id => zh() ? `第${'一二三四'[LIVE.indexOf(id)]}夜` : `Night ${LIVE.indexOf(id) + 1}`;
+const FILMSEEN = () => { try { return localStorage.getItem('nwt-seen') === '1'; } catch { return false; } }, open4 = () => FILMSEEN() || !$('#after').hidden, shown = () => open4() ? STAGE : STAGE.filter(k => k !== 'n07'), after = id => { const L = shown(); return L[(L.indexOf(id) + 1) % L.length]; }, label = id => id === FIRST ? zh() ? '这一夜' : 'One night' : zh() ? `第${'一二三四'[LIVE.indexOf(id)]}夜` : `Night ${LIVE.indexOf(id) + 1}`;
 /* one part alone, inside another page: ?only=stage | program | four | six | numbers (embed.js) */
 const QS = new URLSearchParams(location.search), ONLY = QS.get('only'), SOLO = ONLY === 'stage' || ONLY === 'program'; if (ONLY) H.dataset.only = ONLY; let room = +QS.get('vh') || 0, inview = !ONLY || !window.IntersectionObserver, soloed = 0, round = null;
 /* told to the page around: { ring: 1, ... } */
@@ -22,7 +22,7 @@ const here = () => `night=${live.id}&t=${live.t.toFixed(1)}${live.who ? '&who=' 
 function big1() { if (full()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; } const f = stage.requestFullscreen || stage.webkitRequestFullscreen, on = document.fullscreenEnabled || document.webkitFullscreenEnabled; if (f && on) { const q = f.call(stage); if (q && q.catch) q.catch(() => { }); } else if (ONLY) { try { top.location.href = new URL('index.html#' + here(), location.href).href; } catch { } } }
 /* out of the night: back to the page from which one came straight into it (it stands where it was left), else up to the first screen of this room */
 let straight = 0; function leave() { if (full()) { big1(); return; } if (straight && history.length > 1) { history.back(); return; } live.stop(); live.held = 0; if (location.hash) try { history.replaceState(null, '', location.pathname + location.search); } catch { } scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); setTimeout(() => $('#into').focus({ preventScroll: true }), 700); }
-const live = new Live(stage, { view: QS.get('mode'), high: l => ONLY === 'stage' && room && !full() ? HIGH(innerWidth, room, l.plain) : 0, label, nights: () => shown().map(id => [id, label(id)]), pick: id => on(id, 1), first: () => { live.jump(good()); live.choose(HEAD); }, big: big1, leave, sound: id => SOUND[id], viewed: (v, hand) => { say({ ringmode: v, ringhand: hand ? 1 : 0 }); if (v === 'inside') tell(); }, moved: () => tell(), next: () => LIVE.length > 1 ? on(after(live.id), 1) : live.play(), nextname: () => LIVE.length > 1 ? label(after(live.id)) : zh() ? '再看一遍' : 'Watch it again' });
+const live = new Live(stage, { view: QS.get('mode'), high: l => ONLY === 'stage' && room && !full() ? HIGH(innerWidth, room, l.plain) : 0, label, nights: () => shown().map(id => [id, label(id)]), pick: id => on(id, 1), first: () => { live.jump(good()); live.choose(HEAD); }, big: big1, leave, sound: id => SOUND[id], viewed: (v, hand) => { say({ ringmode: v, ringhand: hand ? 1 : 0 }); if (v === 'inside') tell(); }, moved: () => tell(), next: () => STAGE.length > 1 ? on(after(live.id), 1) : live.play(), nextname: () => STAGE.length > 1 ? label(after(live.id)) : zh() ? '再看一遍' : 'Watch it again' });
 if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled) && !ONLY) $('.big').hidden = true;
 for (const k of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(k, () => { stage.classList.toggle('whole', !!full()); $('.big').classList.toggle('on', !!full()); all(); });
 if (ONLY && window.IntersectionObserver) new IntersectionObserver(e => { const q = e[e.length - 1]; inview = q.isIntersecting && (q.intersectionRatio > .4 || q.intersectionRect.height > (q.rootBounds ? q.rootBounds.height : 800) * .5); }, { threshold: [0, .1, .2, .3, .41, .5, .6, .8, 1] }).observe(stage);
@@ -32,7 +32,7 @@ function stand() { if (ONLY !== 'stage') return; live.came = 1; live.jump(QS.get
 /* a night by its number, 1 to 4, or by its name, n01 to n07 */
 const nightOf = n => LIVE[+n - 1] || n;
 function goto2(w, hold) {
-  const n = nightOf(w.night); if (n && LIVE.includes(n) && n !== live.id) { on(n); const id = setInterval(() => { if (live.id === n) { clearInterval(id); goto2(Object.assign({}, w, { night: null, fresh: 1 }), hold); } }, 80); return; }
+  const n = nightOf(w.night); if (n && STAGE.includes(n) && n !== live.id) { on(n); const id = setInterval(() => { if (live.id === n) { clearInterval(id); goto2(Object.assign({}, w, { night: null, fresh: 1 }), hold); } }, 80); return; }
   live.came = 1; live.held = 0;
   if (ONLY === 'program') { const L = live.N.programs.filter(p => !p.call), p = L[Math.min(L.length - 1, +w.n || 0)]; live.mode = 'program'; live.lay(); const a = Math.max(0, p.asked || p.t - 4), b = Math.min(live.N.dur, Math.max(p.t + 7, Math.min(p.t + 15, ...[Math.max(p.t, ...(p.obey || []).map(o => o[2])) + 1.5]))); round = [a, b]; live.choose(p.side === 'gold' ? 'shift' : 'red'); live.jump(a); }
   else { if (w.t !== null && w.t !== undefined && w.t !== '') live.jump(+w.t); else if (w.fresh) live.jump(good()); if (w.who !== undefined && w.who !== null) live.choose(COL[w.who] ? w.who : null); }
@@ -122,7 +122,7 @@ $('#lang').onclick = () => { H.lang = zh() ? 'en' : 'zh-CN'; try { localStorage.
 /* #t=195&who=girl&hold leads to one second, one head, standing still; night=n03 to another night */
 function link() {
   const g = k => (new RegExp('(?:^|[#&])' + k + '=([\\w.]+)').exec(location.hash) || [])[1], t = g('t'), w = g('who'), n = nightOf(g('night')), m = g('mode'), night = /(^#|&)night\b/.test(location.hash); if (t === undefined && !night) return; if (m) live.view(m); if (g('code')) live.codes(true);
-  if (n && LIVE.includes(n) && n !== live.id) { if (!fetched(n)) { on(n); const id = setInterval(() => { if (live.id === n) { clearInterval(id); link(); } }, 80); return; } on(n); }
+  if (n && STAGE.includes(n) && n !== live.id) { if (!fetched(n)) { on(n); const id = setInterval(() => { if (live.id === n) { clearInterval(id); link(); } }, 80); return; } on(n); }
   live.came = 1; down('instant'); live.jump(t === undefined ? good() : +t); live.choose(w ? COL[w] || w === 'all' ? w : null : t === undefined ? HEAD : null); live.held = !/hold/.test(location.hash) && !calm; if (!live.held) { live.stop(); if (calm && !/hold/.test(location.hash)) stage.classList.add('ready'); }
 }
 addEventListener('hashchange', link);
@@ -136,5 +136,5 @@ function all() { if (ONLY === 'stage') tell(); vh = ONLY && !SOLO ? innerHeight 
 let last = 0, heavy = 0; function tick(ts) { requestAnimationFrame(tick); if (document.hidden) { last = ts; return; } const raw = (ts - last) / 1000, dt = Math.min(raw, .1); last = ts; if (raw < .5) { heavy = raw > .024 ? heavy + 1 : Math.max(0, heavy - .4); if (heavy > 26 && live.st.dpr > 1) { heavy = 0; live.st.dpr = Math.max(1, live.st.dpr - .5); live.st.size(); } }
   if (big) { big.frame(dt); const w = $('.which', one); w.classList.toggle('on', big.t >= (big.N.shut || 260.4)); return; } if (window.FILM && window.FILM.on) return; theatre(dt); four.frame(dt, vh); six(); if (ONLY) tell(); again(dt); }
 window.RINGPAGE = { live, four, unfold, reel, on, down, A, get big() { return big; } };
-live.load(NIGHT); words(); all(); others(); $('#into').classList.remove('due'); if (window.DUE) down(); try { const u = document.referrer && new URL(document.referrer); straight = u && u.origin === location.origin && u.pathname !== location.pathname && /(^#|&)(night|t)\b/.test(location.hash) ? 1 : 0; } catch { } stand(); say({ ringready: 1 }); (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { all(); link(); }); requestAnimationFrame(ts => { last = ts; tick(ts); });
+live.load(NIGHT); words(); all(); if (!SOLO) others(); $('#into').classList.remove('due'); if (window.DUE) down(); try { const u = document.referrer && new URL(document.referrer); straight = u && u.origin === location.origin && u.pathname !== location.pathname && /(^#|&)(night|t)\b/.test(location.hash) ? 1 : 0; } catch { } stand(); say({ ringready: 1 }); (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { all(); link(); }); requestAnimationFrame(ts => { last = ts; tick(ts); });
 })();

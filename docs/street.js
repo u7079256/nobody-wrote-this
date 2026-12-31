@@ -185,11 +185,11 @@ document.addEventListener('click', e => { const f = e.target.closest('.hd-face')
 /* ---------- THE STAGE: ring/ itself inside this page (ring/embed.js, RingPart: it brings its own switch, its bar and its height along). It comes when somebody walks towards it, never with the first screen. Here: the four nights under it ---------- */
 (() => {
   const sec = $('#night'), box = $('#stage'); if (!sec || !box) return; const knobs = $$('[data-night]', sec), wait = $('.n-wait span', box), full = $('.n-full a', sec);
-  let part = null, asked = false, night = 'n01', due = null, since = 0, was = false, eye = 0;
+  let part = null, asked = false, night = 'n08', due = null, since = 0, was = false, eye = 0;
   /* whoever is led here stands square before the stage, so that the picture and its controls are in one window; the sign above it stays in sight where there is room for both */
   const aim = () => { const m = parseFloat(getComputedStyle(box).scrollMarginTop) || 0, a = box.getBoundingClientRect(), up = a.top - sec.getBoundingClientRect().top; sec.style.scrollMarginTop = (innerHeight - m - a.height >= up - 12 ? m - 12 : m - up) + 'px'; };
   aim(); if (window.ResizeObserver) { const o = new ResizeObserver(aim); o.observe(sec); o.observe(box); } addEventListener('resize', aim);
-  const live = () => { try { return part.frame.contentWindow.RINGPAGE.live; } catch { return null; } }, name = id => { const n = 1 + ['n01', 'n03', 'n05', 'n07'].indexOf(id); return STREET.zh ? `第${'一二三四'[n - 1]}夜马上就来` : `Night ${n} is coming up`; };
+  const live = () => { try { return part.frame.contentWindow.RINGPAGE.live; } catch { return null; } }, name = id => { const n = 1 + ['n01', 'n03', 'n05', 'n07'].indexOf(id); return !n ? STREET.zh ? '这一夜马上就来' : 'The night is coming up' : STREET.zh ? `第${'一二三四'[n - 1]}夜马上就来` : `Night ${n} is coming up`; };
   const mark = () => knobs.forEach(k => { const n = k.dataset.night; k.setAttribute('aria-pressed', String(n === (due || night))); k.classList.toggle('is-due', !!due && n === due); });
   /* somebody pressed: the picture says so in the same moment, the stage follows as soon as the night is there */
   function call(n) { due = n; since = performance.now(); wait.textContent = name(n); box.dataset.state = 'coming'; mark(); clearTimeout(eye); look(); }

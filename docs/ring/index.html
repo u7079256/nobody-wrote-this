@@ -20,15 +20,17 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307060A'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23FFD94A' stroke-width='3.4'/%3E%3Crect x='14' y='14' width='4' height='4' fill='%23FF0A2A'/%3E%3C/svg%3E">
 <script>
 /* the night of the film: this one word chooses what the page opens with */
-const NIGHT = 'n01';
+const NIGHT = 'n08';
 /* every night that was played in the game, in the order in which the page shows them */
 const LIVE = ['n01', 'n03', 'n05', 'n07'];
+/* the stage has one more, before these four: the first minutes of the night that stands uncut. Its data and its clip end before the ending (tools/one_first.py) */
+const FIRST = 'n08', STAGE = [FIRST, ...LIVE];
 /* the films: write their paths here, e.g. 'media/film.mp4' and 'media/fourth.mp4'. A place without its file does not show. SUBS: subtitles, only if they are not in the picture. */
 const FILM = '../films/let_it_ring.mp4', FOURTH = '../films/one_night_uncut.mp4', LONG = { FILM: 311.80, FOURTH: 344.67 }, SUBS = { en: '', zh: '' };
 /* the nights whose film has a sound of its own in it: { n01: 1 }. pages.py puts media/n01.m4a (second 0 = second 0) into the film and writes it in here */
-const SOUND = { n01: 1, n07: 1 };
+const SOUND = { n01: 1, n07: 1, n08: 1 };
 /* the nights that have a larger picture for wide windows: { n01: 1 } = media/n01_720.mp4 and .jpg, same length, same second 0. pages.py looks for them */
-const SHARP = { n01: 1, n03: 1, n05: 1, n07: 1 };
+const SHARP = { n03: 1, n05: 1, n07: 1, n08: 1 };
 { const o = /[?&]only=(\w+)/.exec(location.search); if (o) document.documentElement.dataset.only = o[1]; }
 (() => { let l; try { l = localStorage.getItem('drive-lang'); } catch { } if (/lang=en/.test(location.search)) l = 'en'; if (/lang=zh/.test(location.search)) l = 'zh'; document.documentElement.lang = (l || (/^zh/i.test(navigator.language) ? 'zh' : 'en')) === 'en' ? 'en' : 'zh-CN'; })();
 </script>
