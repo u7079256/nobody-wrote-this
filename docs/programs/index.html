@@ -16,18 +16,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../icon/favicon.svg" type="image/svg+xml"><link rel="icon" href="../icon/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../icon/apple-touch-icon.png">
-<link rel="stylesheet" href="room.css?a85ee892">
+<link rel="stylesheet" href="room.css?58c116f4">
 <script>
 (() => { const H = document.documentElement, q = new URLSearchParams(location.search); let l; try { l = localStorage.getItem('drive-lang'); localStorage.removeItem('nwt-depth'); } catch { } let b; try { b = performance.getEntriesByType('navigation')[0].type === 'back_forward'; } catch { } l = (b && l) || q.get('lang') || l || (/^zh/i.test(navigator.language) ? 'zh' : 'en'); H.lang = /^zh/i.test(l) ? 'zh-CN' : 'en'; let m; try { m = localStorage.getItem('nwt-motion'); } catch { } H.dataset.motion = m || (matchMedia('(prefers-reduced-motion:reduce)').matches ? 'calm' : 'on'); H.dataset.light = 'white'; H.classList.add('js');
   /* addresses from the time of the PLAIN / DEEP switch: the technical side is a room of its own now */
   if (q.has('depth') || q.has('deep')) { const deep = q.get('depth') === 'deep' || (!q.has('depth') && q.get('deep') !== '0'), h = location.hash.slice(1), to = { six: 'head', strange: 'head', wrote: 'given', evidence: 'records', film: 'four-nights', four: 'four-nights', how: '' }; if (deep && '../' === '' && /(\/|index\.html)$/.test(location.pathname)) { const w = h in to ? to[h] : h; location.replace('how/index.html' + (q.get('lang') ? '?lang=' + (l === 'zh' ? 'zh' : 'en') : '') + (w ? '#' + w : '')); return; } const u = new URL(location); u.searchParams.delete('depth'); u.searchParams.delete('deep'); try { history.replaceState(history.state, '', u); } catch { } } })();
 </script>
-<link rel="stylesheet" href="../street.css?a85ee892">
+<link rel="stylesheet" href="../street.css?58c116f4">
 <script>
 /* a press on a film counts from the first moment one can see the button: it is kept here until the player is there, and the film is on its way already */
-addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'), F = {"ring":"films/let_it_ring.mp4","uncut":"films/night4_uncut.mp4","drive":"drive/media/film.mp4","takeA":"drive/media/takeA.mp4","takeB":"drive/media/takeB.mp4","update":"update/media/driver_update.mp4"}; if (!b) return; const p = b.dataset.play, k = F[p] ? p : Object.keys(F).find(x => p.endsWith(F[x])); if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = '../' + F[k]; if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
+addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'), F = {"ring":"films/let_it_ring.mp4","uncut":"films/one_night_uncut.mp4","drive":"drive/media/film.mp4","takeA":"drive/media/takeA.mp4","takeB":"drive/media/takeB.mp4","update":"update/media/driver_update.mp4"}; if (!b) return; const p = b.dataset.play, k = F[p] ? p : Object.keys(F).find(x => p.endsWith(F[x])); if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = '../' + F[k]; if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
 </script>
-<link rel="stylesheet" href="../player.css?773b7742"><script src="../player.js?773b7742" defer></script>
+<link rel="stylesheet" href="../player.css?bd96e337"><script src="../player.js?bd96e337" defer></script>
 </head>
 <body class="room programs">
 <div id="city" class="dim" aria-hidden="true"><i class="white"></i><i class="red"></i><i class="gold"></i><i class="blue"></i></div>
@@ -1906,11 +1906,448 @@ while vest and not vest.down:
     wait(0.1)
 for m in mine():
     m.hold()</code></pre><button type="button" class="more"><span class="en">all 17 lines</span><span class="zh">全部 17 行</span></button><p class="did no"><b><span class="en">The street did not take it</span><span class="zh">街上不收</span>:</b> Line 1 cannot be read (a program): invalid syntax.</p></li></ol>
+<h3 class="refused" id="one"><span class="en">34 more, from the night that stands uncut</span><span class="zh">另外 34 段，来自一刀不剪的那一夜</span></h3><p class="lead"><span class="en">Another evening. The same six, the same first second, and nothing is cut.</span><span class="zh">这是另一个晚上：还是这六个人，还是从同一秒开始，从头到尾一刀没剪。</span></p><ol class="progs"><li class="pgm g" data-s="g" data-n="5" id="pone-5.3"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t5.3"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 0:05.3</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 4.6 s</span><span class="zh">写了 4.6 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">1 line</span><span class="zh">1 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 25 s</span><span class="zh">跑了 25 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 0:00.8, first line after 4.3 s</span><span class="zh">0:00.8 提问，第一行等了 4.3 秒</span></span></p><pre class="code"><code>mine('cab')[0].to(P(-30.5, -7.6), 2, 180)</code></pre><p class="did"><span class="en">While it ran, the taxi was on the move for 10 s.</span><span class="zh">它跑着的时候，出租车动了 10 秒。</span></p></li><li class="pgm g" data-s="g" data-n="5" id="pone-30.2"><h3>beside</h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t30.2"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 0:30.2</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 7.0 s</span><span class="zh">写了 7.0 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">10 lines</span><span class="zh">10 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 12 s</span><span class="zh">跑了 12 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 0:23.3, first line after 6.3 s</span><span class="zh">0:23.3 提问，第一行等了 6.3 秒</span></span></p><pre class="code"><code>c = thing('cab')
+def beside():
+    while True:
+        p = P(v.pos.x, -7.1)
+        if dist(c, p) &gt; 2.5:
+            c.to(p, 6, 0)
+        else:
+            c.hold()
+        wait(0.1)
+beside()</code></pre><p class="did"><span class="en">While it ran, the taxi was on the move for 0.6 s.</span><span class="zh">它跑着的时候，出租车动了 0.6 秒。</span></p></li><li class="pgm g" data-s="g" data-n="5" id="pone-41.8"><h3>soft</h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t41.8"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 0:41.8</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 6.6 s</span><span class="zh">写了 6.6 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">3 lines</span><span class="zh">3 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 17 s</span><span class="zh">跑了 17 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 0:35.3, first line after 6.3 s</span><span class="zh">0:35.3 提问，第一行等了 6.3 秒</span></span></p><pre class="code"><code>def soft():
+    me.open_hand()
+hand_over('soft', person('Sunday'))</code></pre><p class="did"><span class="en">It ran in Sunday’s steel arms for 15 s.</span><span class="zh">它在 Sunday 的钢手臂里跑了 15 秒。</span></p></li><li class="pgm g long" data-s="g" data-n="5" id="pone-59.0"><h3>guard</h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t59.0"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 0:59.0</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 12.1 s</span><span class="zh">写了 12.1 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">24 lines</span><span class="zh">24 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 17 s</span><span class="zh">跑了 17 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 0:46.9, first line after 9.4 s</span><span class="zh">0:46.9 提问，第一行等了 9.4 秒</span></span></p><pre class="code"><code>def guard():
+    c = thing('cab')
+    c.ram(thing('car4'))
+    s = t()
+    while thing('car4').owner is None and t() - s &lt; 2.5:
+        wait()
+    while True:
+        reds = near(v, 45, [r for r in theirs() if not r.broken])
+        mates = [m for m in mine() if m.id != c.id and not m.broken]
+        ripe = [r for r in reds if not r.fresh and not r.braced and dist(r, v) &gt; 9]
+        if ripe and mates:
+            c.ram(nearest(c, ripe))
+        else:
+            mates = mates + [c]
+        spots = [toward(v, r.after(0.5), 5) for r in reds[:len(mates)]]
+        for m, p in pairs(mates, spots):
+            if dist(m, p) &lt; 1.5:
+                m.hold()
+            else:
+                m.to(p, facing=(p - v.pos).angle + 90)
+        if not reds:
+            c.to(v.pos + P(5, 4), facing=0)
+        wait(0.1)
+guard()</code></pre><button type="button" class="more"><span class="en">all 24 lines</span><span class="zh">全部 24 行</span></button><p class="did"><span class="en">While it ran, the taxi was on the move for 16 s.</span><span class="zh">它跑着的时候，出租车动了 16 秒。</span></p></li><li class="pgm i long" data-s="i" data-n="5" id="pone-71.9"><h3>smash</h3><p class="meta"><b><span class="en">the red one</span><span class="zh">红的那个</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t71.9"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 1:11.9</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 10.8 s</span><span class="zh">写了 10.8 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">24 lines</span><span class="zh">24 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 26 s</span><span class="zh">跑了 26 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 1:01.2, first line after 8.1 s</span><span class="zh">1:01.2 提问，第一行等了 8.1 秒</span></span></p><pre class="code"><code>def pen(who, r=7):
+    spots = [('car3', P(-r, 2)), ('car4', P(0, r)), ('car6', P(r, 2))]
+    while True:
+        c = person(who).after(0.5)
+        for name, off in spots:
+            m = thing(name)
+            if m.owner == 'mine' and not m.broken:
+                m.to(c + off, 6, 0 if off.x == 0 else 90)
+        wait(0.3)
+def smash(names, goal):
+    g = thing(goal)
+    for name in names:
+        m = thing(name)
+        end = t() + 5
+        while t() &lt; end and not g.broken and m.owner == 'mine' and not m.broken:
+            m.ram(g)
+            wait(0.1)
+        if m.owner == 'mine' and not m.broken:
+            m.hold()
+start(pen, 'Noor')
+start(smash, ['car15', 'car7'], 'cab')
+start(smash, ['car5', 'car8'], 'cab')
+while True:
+    wait(0.5)</code></pre><button type="button" class="more"><span class="en">all 24 lines</span><span class="zh">全部 24 行</span></button><p class="did"><span class="en">While it ran, 8 of the red one’s machines were on the move: two black pickups 24 s, the blue coupe 19 s, the black limousine 17 s, the old hatchback 15 s, the delivery car 14 s, the white compact 11 s, the truck 5 s. 2 crashes.</span><span class="zh">它跑着的时候，红的那个手下有 8 台车在动：两台黑皮卡 24 秒，蓝色跑车 19 秒，黑色加长车 17 秒，旧两厢车 15 秒，送货车 14 秒，白色小车 11 秒，卡车 5 秒。撞了 2 次。</span></p></li><li class="pgm g long" data-s="g" data-n="5" id="pone-76.3"><h3>wall</h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t76.3"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 1:16.3</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 12.3 s</span><span class="zh">写了 12.3 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">16 lines</span><span class="zh">16 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 17 s</span><span class="zh">跑了 17 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 1:04.0, first line after 11.0 s</span><span class="zh">1:04.0 提问，第一行等了 11.0 秒</span></span></p><pre class="code"><code>def wall():
+    while True:
+        reds = near(v, 60, theirs())
+        for m, r in pairs(mine(), reds):
+            if r.speed &gt; 5 and not r.braced and dist(r, v) &gt; 9:
+                m.ram(r)
+            else:
+                m.to(toward(v, r, 4.5), facing=(r.pos - v.pos).angle + 90)
+        wait()
+c = mine('cab')[0]
+r = thing('car6')
+s = t()
+while t() - s &lt; 3.5 and r.owner != 'mine' and not r.braced and not c.broken:
+    c.ram(r)
+    wait()
+wall()</code></pre><button type="button" class="more"><span class="en">all 16 lines</span><span class="zh">全部 16 行</span></button><p class="did"><span class="en">While it ran, the taxi was on the move for 15 s. One crash.</span><span class="zh">它跑着的时候，出租车动了 15 秒。撞了一次。</span></p></li><li class="pgm g long" data-s="g" data-n="5" id="pone-93.5"><h3>shield</h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t93.5"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 1:33.5</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 12.2 s</span><span class="zh">写了 12.2 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">27 lines</span><span class="zh">27 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 19 s</span><span class="zh">跑了 19 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 1:21.3, first line after 9.3 s</span><span class="zh">1:21.3 提问，第一行等了 9.3 秒</span></span></p><pre class="code"><code>def clear(a, b):
+    return min([dist(p, q) for p in crew() + strangers() for q in line(a, b, 9)]) &gt; 2.8
+def shield():
+    while True:
+        reds = [r for r in near(v, 50, theirs()) if not r.broken]
+        used = set()
+        rest = []
+        for m in near(v, 70, mine()):
+            if m.broken or m.dazed:
+                continue
+            hit = None
+            for r in reds:
+                if r.id not in used and not r.braced and not r.fresh and r.kind != 'truck' and 6 &lt; dist(m, r) &lt; 32 and clear(m.pos, r.after(0.5)):
+                    hit = r
+                    break
+            if hit:
+                used.add(hit.id)
+                m.ram(hit)
+            else:
+                rest.append(m)
+        c = v.after(0.6)
+        spots = [toward(c, r.after(0.5), 5) for r in reds[:4]]
+        spots += [c + P(-5, 3), c + P(5, 3), c + P(0, 5), c + P(-8, 0)]
+        for m, p in pairs(rest, spots[:max(1, len(rest))]):
+            m.to(p, facing=(p - c).angle + 90)
+        wait(0.15)
+shield()</code></pre><button type="button" class="more"><span class="en">all 27 lines</span><span class="zh">全部 27 行</span></button><p class="did"><span class="en">While it ran, the taxi was on the move for 8 s. One crash.</span><span class="zh">它跑着的时候，出租车动了 8 秒。撞了一次。</span></p></li><li class="pgm i" data-s="i" data-n="5" id="pone-98.3"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">the red one</span><span class="zh">红的那个</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t98.3"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 1:38.3</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 9.5 s</span><span class="zh">写了 9.5 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">12 lines</span><span class="zh">12 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 25 s</span><span class="zh">跑了 25 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 1:28.8, first line after 8.9 s</span><span class="zh">1:28.8 提问，第一行等了 8.9 秒</span></span></p><pre class="code"><code>start(smash, ['car5', 'car8'], 'cab')
+k = thing('truck')
+k.take()
+b = person('the one in the brown suit')
+sent = False
+while True:
+    d = b.pos - v.pos
+    thing('car7').to(between(v, b), facing=d.angle + 90)
+    if not sent and k.owner == 'mine':
+        start(smash, ['truck'], 'cab')
+        sent = True
+    wait(0.1)</code></pre><p class="did"><span class="en">While it ran, 2 of the red one’s machines were on the move: the black pickup 14 s, the truck 5 s.</span><span class="zh">它跑着的时候，红的那个手下有 2 台车在动：黑皮卡 14 秒，卡车 5 秒。</span></p></li><li class="pgm g long" data-s="g" data-n="5" id="pone-112.4"><h3>block</h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t112.4"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 1:52.4</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 13.8 s</span><span class="zh">写了 13.8 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">21 lines</span><span class="zh">21 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 16 s</span><span class="zh">跑了 16 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 1:38.6, first line after 12.2 s</span><span class="zh">1:38.6 提问，第一行等了 12.2 秒</span></span></p><pre class="code"><code>def block():
+    while True:
+        c = thing('cab')
+        k = thing('truck')
+        m = middle(crew())
+        bad = [x for x in theirs() if not x.broken]
+        if k and k in bad:
+            foe = k
+        else:
+            foe = nearest(m, bad)
+        if foe and c and not c.broken:
+            p = toward(m, foe, 6)
+            if dist(c, p) &gt; 1.5:
+                c.to(p, facing=(foe.pos - m).angle + 90)
+            else:
+                c.hold()
+        for x in mine():
+            if x.id != 'cab' and foe:
+                x.ram(foe)
+        wait()
+block()</code></pre><button type="button" class="more"><span class="en">all 21 lines</span><span class="zh">全部 21 行</span></button><p class="did"><span class="en">While it ran, the taxi was on the move for 9 s.</span><span class="zh">它跑着的时候，出租车动了 9 秒。</span></p></li><li class="pgm i" data-s="i" data-n="5" id="pone-123.7"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">the red one</span><span class="zh">红的那个</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t123.7"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 2:03.7</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 10.8 s</span><span class="zh">写了 10.8 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">11 lines</span><span class="zh">11 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 16 s</span><span class="zh">跑了 16 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 1:52.9, first line after 9.4 s</span><span class="zh">1:52.9 提问，第一行等了 9.4 秒</span></span></p><pre class="code"><code>n = person('Noor')
+thing('car3').hold()
+thing('car6').hold()
+thing('truck').to(P(-53, -12.5), facing=90)
+thing('car4').to(P(-57, -9), facing=90)
+thing('car5').to(P(-42, -9), facing=0)
+thing('car7').to(P(-35, -9), facing=0)
+thing('car15').to(P(-28, -13), facing=90)
+while n.pos.x &gt; -51 and n.pos.x &lt; -30:
+    wait(0.2)
+pen(n)</code></pre><p class="did"><span class="en">While it ran, 6 of the red one’s machines were on the move: two black pickups 18 s, the truck 10 s, the white compact 8 s, the old hatchback 3 s, the delivery car 3 s. 3 crashes.</span><span class="zh">它跑着的时候，红的那个手下有 6 台车在动：两台黑皮卡 18 秒，卡车 10 秒，白色小车 8 秒，旧两厢车 3 秒，送货车 3 秒。撞了 3 次。</span></p></li><li class="pgm g long" data-s="g" data-n="5" id="pone-128.6"><h3>rescue</h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t128.6"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 2:08.6</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 11.2 s</span><span class="zh">写了 11.2 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">29 lines</span><span class="zh">29 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 13 s</span><span class="zh">跑了 13 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 1:57.4, first line after 8.8 s</span><span class="zh">1:57.4 提问，第一行等了 8.8 秒</span></span></p><pre class="code"><code>def rescue():
+    while True:
+        folk = crew() + strangers()
+        reds = sorted([r for r in theirs() if not r.broken and dist(r, v) &lt; 45], key=lambda r: dist(r, v))
+        used = set()
+        for m in sorted(mine(), key=lambda m: dist(m, v)):
+            if m.broken:
+                continue
+            goal = None
+            for r in reds:
+                if r.id in used or r.braced or r.kind == 'truck':
+                    continue
+                if all(dist(p, q) &gt; 2.5 for p in folk for q in line(m, r, 8)):
+                    goal = r
+                    break
+            if goal:
+                used.add(goal.id)
+                m.ram(goal)
+                continue
+            left = [r for r in reds if r.id not in used and dist(r, v) &gt; 7]
+            if left:
+                r = left[0]
+                used.add(r.id)
+                p = nearest(r, crew())
+                m.to(toward(p, r, 4), facing=(r.pos - p.pos).angle + 90)
+            else:
+                m.hold()
+        wait()
+rescue()</code></pre><button type="button" class="more"><span class="en">all 29 lines</span><span class="zh">全部 29 行</span></button><p class="did"><span class="en">While it ran, 4 of Night Shift’s machines were on the move: the taxi 12 s, the black pickup 9 s, the truck 5 s, the black limousine 4 s. 3 crashes. Hit, and Night Shift’s from then on: the black pickup, the truck, the old hatchback.</span><span class="zh">它跑着的时候，夜班手下有 4 台车在动：出租车 12 秒，黑皮卡 9 秒，卡车 5 秒，黑色加长车 4 秒。撞了 3 次。挨了一撞，从此归夜班：黑皮卡、卡车、旧两厢车。</span></p></li><li class="pgm i long" data-s="i" data-n="5" id="pone-139.8"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">the red one</span><span class="zh">红的那个</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t139.8"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 2:19.8</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 11.0 s</span><span class="zh">写了 11.0 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">18 lines</span><span class="zh">18 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 14 s</span><span class="zh">跑了 14 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 2:08.8, first line after 9.2 s</span><span class="zh">2:08.8 提问，第一行等了 9.2 秒</span></span></p><pre class="code"><code>s = person('Sunday')
+c = thing('cab')
+k = thing('truck')
+cars = [thing(n) for n in ['car15', 'car5', 'car7', 'car4']]
+thing('car6').hold()
+thing('car3').hold()
+spots = [P(7, 2), P(3, 7), P(-3, 7), P(-8, 3)]
+turns = [90, 0, 0, 90]
+while True:
+    if not c.broken and not k.broken:
+        k.ram(c)
+    else:
+        k.to(s.pos + P(0, 11), facing=0)
+    for i in range(4):
+        m = cars[i]
+        if m.owner == 'mine' and not m.broken:
+            m.to(s.pos + spots[i], facing=turns[i])
+    wait(0.3)</code></pre><button type="button" class="more"><span class="en">all 18 lines</span><span class="zh">全部 18 行</span></button><p class="did"><span class="en">While it ran, the old hatchback was on the move for 1 s.</span><span class="zh">它跑着的时候，旧两厢车动了 1 秒。</span></p></li><li class="pgm g long" data-s="g" data-n="5" id="pone-141.8"><h3>strike</h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t141.8"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 2:21.8</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 8.2 s</span><span class="zh">写了 8.2 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">16 lines</span><span class="zh">16 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 16 s</span><span class="zh">跑了 16 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 2:13.6, first line after 6.8 s</span><span class="zh">2:13.6 提问，第一行等了 6.8 秒</span></span></p><pre class="code"><code>def strike():
+    while True:
+        c = middle(crew())
+        foes = [m for m in near(c, 60, theirs()) if not m.broken and not m.braced]
+        foes.sort(key=lambda m: dist(m, c) - (15 if m.kind == 'truck' else 0))
+        ours = [m for m in mine() if not m.broken and not m.dazed and not m.flying]
+        used = set()
+        for m, f in pairs(ours, foes[:3]):
+            m.ram(f)
+            used.add(m.id)
+        rest = [m for m in ours if m.id not in used]
+        for i, m in enumerate(rest):
+            a = 150 - 50 * i
+            m.to(polar(c, 7, a), facing=a + 90)
+        wait(0.15)
+strike()</code></pre><button type="button" class="more"><span class="en">all 16 lines</span><span class="zh">全部 16 行</span></button><p class="did"><span class="en">While it ran, 3 of Night Shift’s machines were on the move: the truck 17 s, the taxi 8 s, the black pickup 7 s. One crash.</span><span class="zh">它跑着的时候，夜班手下有 3 台车在动：卡车 17 秒，出租车 8 秒，黑皮卡 7 秒。撞了一次。</span></p></li><li class="pgm i" data-s="i" data-n="5" id="pone-154.1"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">the red one</span><span class="zh">红的那个</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t154.1"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 2:34.1</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 9.3 s</span><span class="zh">写了 9.3 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">13 lines</span><span class="zh">13 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 22 s</span><span class="zh">跑了 22 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 2:24.8, first line after 7.6 s</span><span class="zh">2:24.8 提问，第一行等了 7.6 秒</span></span></p><pre class="code"><code>while True:
+    noor = person('Noor')
+    foes = [m for m in theirs() if m.kind != 'truck' and not m.fresh]
+    foes = near(noor, 60, foes)[:2]
+    busy = []
+    for m, f in pairs(mine(), foes):
+        m.ram(f)
+        busy.append(m.id)
+    rest = [m for m in mine() if m.id not in busy]
+    spots = [noor.pos + P(5, 5), noor.pos + P(-5, 6)]
+    for m, p in pairs(rest, spots):
+        m.to(p, facing=0)
+    wait(0.2)</code></pre><p class="did"><span class="en">While it ran, 4 of the red one’s machines were on the move: the delivery car 7 s, the gray sedan 4 s, the pickup 4 s, the blue coupe 3 s.</span><span class="zh">它跑着的时候，红的那个手下有 4 台车在动：送货车 7 秒，灰轿车 4 秒，皮卡 4 秒，蓝色跑车 3 秒。</span></p></li><li class="pgm g long" data-s="g" data-n="5" id="pone-158.1"><h3>off</h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t158.1"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 2:38.1</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 11.3 s</span><span class="zh">写了 11.3 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">17 lines</span><span class="zh">17 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 12 s</span><span class="zh">跑了 12 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 2:26.8, first line after 9.9 s</span><span class="zh">2:26.8 提问，第一行等了 9.9 秒</span></span></p><pre class="code"><code>def off():
+    me.hold_fire()
+    me.aim(me.pos + P(0, 0, 20))
+    me.open_hand()
+hand_over('off', person('Sunday'))
+c = mine('cab')[0]
+s = person('the one with the silver face')
+k = person('Teague')
+for m in mine('truck'):
+    m.hold()
+a, b = thing('car7'), thing('car5')
+if a and b and a.owner == 'mine' and b.owner == 'theirs':
+    a.ram(b)
+while not s.down:
+    c.to(between(k, s, 0.2), facing=90)
+    wait()
+c.hold()</code></pre><button type="button" class="more"><span class="en">all 17 lines</span><span class="zh">全部 17 行</span></button><p class="did"><span class="en">While it ran, 2 of Night Shift’s machines were on the move: the black pickup 11 s, the taxi 1 s. It ran in Sunday’s steel arms for 12 s.</span><span class="zh">它跑着的时候，夜班手下有 2 台车在动：黑皮卡 11 秒，出租车 1 秒。它在 Sunday 的钢手臂里跑了 12 秒。</span></p></li><li class="pgm g" data-s="g" data-n="5" id="pone-170.3"><h3>still</h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t170.3"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 2:50.3</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 7.1 s</span><span class="zh">写了 7.1 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">5 lines</span><span class="zh">5 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 14 s</span><span class="zh">跑了 14 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 2:43.1, first line after 6.6 s</span><span class="zh">2:43.1 提问，第一行等了 6.6 秒</span></span></p><pre class="code"><code>def still(me):
+    me.hold_fire()
+    me.open_hand()
+    me.aim(me.pos + P(2, 4, 6))
+hand_over('still', person('Sunday'))</code></pre><p class="did"><span class="en">It ran in Sunday’s steel arms for 14 s.</span><span class="zh">它在 Sunday 的钢手臂里跑了 14 秒。</span></p></li><li class="pgm i" data-s="i" data-n="5" id="pone-176.5"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">the red one</span><span class="zh">红的那个</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t176.5"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 2:56.5</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 7.0 s</span><span class="zh">写了 7.0 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">10 lines</span><span class="zh">10 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 13 s</span><span class="zh">跑了 13 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 2:49.5, first line after 5.8 s</span><span class="zh">2:49.5 提问，第一行等了 5.8 秒</span></span></p><pre class="code"><code>c = thing('car4')
+if c.owner is None:
+    c.take()
+n = person('Noor')
+jobs = pairs(mine(), near(n, 40, theirs()))
+while True:
+    for m, g in jobs:
+        if m.owner == 'mine' and not m.broken:
+            m.to(toward(n, g, max(3, min(5, dist(n, g) / 2))), 2)
+    wait(0.2)</code></pre><p class="did"><span class="en">While it ran, 4 of the red one’s machines were on the move: the blue coupe 10 s, the gray sedan 7 s, the pickup 6 s, the delivery car 2 s.</span><span class="zh">它跑着的时候，红的那个手下有 4 台车在动：蓝色跑车 10 秒，灰轿车 7 秒，皮卡 6 秒，送货车 2 秒。</span></p></li><li class="pgm g" data-s="g" data-n="5" id="pone-184.0"><h3>loose</h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t184.0"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 3:04.0</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 8.7 s</span><span class="zh">写了 8.7 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">11 lines</span><span class="zh">11 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 15 s</span><span class="zh">跑了 15 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 2:55.3, first line after 7.8 s</span><span class="zh">2:55.3 提问，第一行等了 7.8 秒</span></span></p><pre class="code"><code>def loose(me):
+    me.open_hand()
+    me.hold_fire()
+    me.aim(me.pos + P(0, 1, 0))
+s = person('Sunday')
+cab = mine('cab')[0]
+cab.hold()
+end = t() + 14
+while t() &lt; end:
+    hand_over('loose', s)
+    wait(0.3)</code></pre><p class="did"><span class="en">While it ran, the taxi was on the move for 12 s. One crash. It ran in Sunday’s steel arms for 5 s.</span><span class="zh">它跑着的时候，出租车动了 12 秒。撞了一次。它在 Sunday 的钢手臂里跑了 5 秒。</span></p></li><li class="pgm i long" data-s="i" data-n="5" id="pone-189.5"><h3>strike_back</h3><p class="meta"><b><span class="en">the red one</span><span class="zh">红的那个</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t189.5"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 3:09.5</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 7.2 s</span><span class="zh">写了 7.2 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">17 lines</span><span class="zh">17 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 19 s</span><span class="zh">跑了 19 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 3:02.2, first line after 5.2 s</span><span class="zh">3:02.2 提问，第一行等了 5.2 秒</span></span></p><pre class="code"><code>def strike_back():
+    while True:
+        gold = [g for g in theirs() if g.kind != 'cab' and g.kind != 'truck' and not g.fresh and not g.braced and not g.broken and not g.flying]
+        for m in mine():
+            if m.dazed or m.broken or m.flying:
+                continue
+            g = nearest(m, gold)
+            if g and dist(m, g) &lt; 40:
+                gold = [x for x in gold if x.id != g.id]
+                m.ram(g)
+            elif m.id == 'car8':
+                m.to(P(-52, -5), 9)
+        c = thing('car1')
+        if c and c.owner is None and near(c, 24, mine()):
+            c.take()
+        wait(0.3)
+strike_back()</code></pre><button type="button" class="more"><span class="en">all 17 lines</span><span class="zh">全部 17 行</span></button><p class="did"><span class="en">While it ran, 3 of the red one’s machines were on the move: the gray sedan 17 s, the pickup 7 s, the blue coupe 6 s.</span><span class="zh">它跑着的时候，红的那个手下有 3 台车在动：灰轿车 17 秒，皮卡 7 秒，蓝色跑车 6 秒。</span></p></li><li class="pgm g" data-s="g" data-n="5" id="pone-198.8"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t198.8"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 3:18.8</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 9.8 s</span><span class="zh">写了 9.8 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">12 lines</span><span class="zh">12 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 15 s</span><span class="zh">跑了 15 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 3:09.0, first line after 8.9 s</span><span class="zh">3:09.0 提问，第一行等了 8.9 秒</span></span></p><pre class="code"><code>s = person('the one with the silver face')
+te = person('Teague')
+c9 = thing('car9')
+thing('car5').ram(c9)
+thing('truck').ram(s)
+while not s.down:
+    cab.to(toward(te, s, 4.5), facing=(s.pos - te.pos).angle + 90)
+    if c9.owner == 'mine':
+        c9.hold()
+    wait(0.1)
+cab.hold()
+thing('truck').hold()</code></pre><p class="did"><span class="en">While it ran, 2 of Night Shift’s machines were on the move: the truck 14 s, the delivery car 14 s.</span><span class="zh">它跑着的时候，夜班手下有 2 台车在动：卡车 14 秒，送货车 14 秒。</span></p></li><li class="pgm i" data-s="i" data-n="5" id="pone-208.2"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">the red one</span><span class="zh">红的那个</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t208.2"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 3:28.2</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 5.7 s</span><span class="zh">写了 5.7 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">9 lines</span><span class="zh">9 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 19 s</span><span class="zh">跑了 19 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 3:22.5, first line after 5.1 s</span><span class="zh">3:22.5 提问，第一行等了 5.1 秒</span></span></p><pre class="code"><code>start(strike_back)
+while True:
+    n = 0
+    for m in near(v, 72, free()):
+        if n &lt; 2 and len(mine()) &lt; 7 and not m.broken:
+            if near(m, 24, mine() + lamps()):
+                m.take()
+                n += 1
+    wait(2.6)</code></pre><p class="did"><span class="en">While it ran, 3 of the red one’s machines were on the move: the gray sedan 14 s, the pickup 11 s, the old hatchback 11 s.</span><span class="zh">它跑着的时候，红的那个手下有 3 台车在动：灰轿车 14 秒，皮卡 11 秒，旧两厢车 11 秒。</span></p></li><li class="pgm g long" data-s="g" data-n="5" id="pone-213.9"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t213.9"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 3:33.9</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 10.0 s</span><span class="zh">写了 10.0 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">17 lines</span><span class="zh">17 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 15 s</span><span class="zh">跑了 15 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 3:23.9, first line after 8.8 s</span><span class="zh">3:23.9 提问，第一行等了 8.8 秒</span></span></p><pre class="code"><code>s = person('the one with the silver face')
+te = person('Teague')
+tr = thing('truck')
+c5 = thing('car5')
+cb = thing('cab')
+while True:
+    a = (s.pos - te.pos).angle + 90
+    if tr and tr.owner == 'mine':
+        tr.to(toward(te, s, 8), facing=a)
+    if c5 and c5.owner == 'mine':
+        c5.to(toward(te, s, 4), facing=a)
+    r = thing('car10')
+    if r and r.owner == 'theirs' and not r.broken and dist(r, v) &lt; 38:
+        cb.ram(r)
+    else:
+        cb.hold()
+    wait(0.1)</code></pre><button type="button" class="more"><span class="en">all 17 lines</span><span class="zh">全部 17 行</span></button><p class="did"><span class="en">While it ran, 5 of Night Shift’s machines were on the move: the delivery car 13 s, the blue coupe 11 s, the truck 8 s, the black pickup 8 s, the taxi 8 s. One crash.</span><span class="zh">它跑着的时候，夜班手下有 5 台车在动：送货车 13 秒，蓝色跑车 11 秒，卡车 8 秒，黑皮卡 8 秒，出租车 8 秒。撞了一次。</span></p></li><li class="pgm i long" data-s="i" data-n="5" id="pone-227.6"><h3>clear_card</h3><p class="meta"><b><span class="en">the red one</span><span class="zh">红的那个</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t227.6"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 3:47.6</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 11.0 s</span><span class="zh">写了 11.0 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">20 lines</span><span class="zh">20 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 22 s</span><span class="zh">跑了 22 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 3:36.7, first line after 8.8 s</span><span class="zh">3:36.7 提问，第一行等了 8.8 秒</span></span></p><pre class="code"><code>card = P(-39.4, -14.9)
+def clear_card():
+    c = thing('car9')
+    if c and c.owner == 'mine' and not c.broken:
+        c.throw(person('Teague').after(1), 2.8)
+    while True:
+        up = [p for p in crew() if not p.down and dist(p, card) &lt; 9]
+        gold = [g for g in theirs() if not g.broken and not g.braced]
+        cars = [m for m in mine() if not m.broken and not m.flying and not m.dazed]
+        for i, m in enumerate(cars):
+            if i % 2 and gold:
+                m.ram(nearest(m, gold))
+            elif up:
+                m.ram(up[(i // 2) % len(up)])
+            elif gold:
+                m.ram(nearest(m, gold))
+            else:
+                m.to(card + P(4 + 5 * i, 6), facing=0)
+        wait(0.3)
+clear_card()</code></pre><button type="button" class="more"><span class="en">all 20 lines</span><span class="zh">全部 20 行</span></button><p class="did"><span class="en">While it ran, 2 of the red one’s machines were on the move: the pickup 12 s, the old hatchback 10 s.</span><span class="zh">它跑着的时候，红的那个手下有 2 台车在动：皮卡 12 秒，旧两厢车 10 秒。</span></p></li><li class="pgm g" data-s="g" data-n="5" id="pone-229.1"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t229.1"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 3:49.1</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 10.2 s</span><span class="zh">写了 10.2 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">10 lines</span><span class="zh">10 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 14 s</span><span class="zh">跑了 14 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 3:38.9, first line after 9.8 s</span><span class="zh">3:38.9 提问，第一行等了 9.8 秒</span></span></p><pre class="code"><code>s = person('the one with the silver face')
+q = person('Teague')
+a = thing('car5')
+b = thing('car8')
+while not s.down:
+    a.ram(s)
+    b.to(toward(q, s, 6.5), facing=(s.pos - q.pos).angle + 90)
+    wait(0.1)
+a.hold()
+b.hold()</code></pre><p class="did"><span class="en">While it ran, the blue coupe was on the move for 6 s.</span><span class="zh">它跑着的时候，蓝色跑车动了 6 秒。</span></p></li><li class="pgm g" data-s="g" data-n="5" id="pone-242.8"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t242.8"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 4:02.8</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 8.7 s</span><span class="zh">写了 8.7 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">9 lines</span><span class="zh">9 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 18 s</span><span class="zh">跑了 18 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 3:54.1, first line after 7.7 s</span><span class="zh">3:54.1 提问，第一行等了 7.7 秒</span></span></p><pre class="code"><code>c = thing('cab')
+c.to(P(-39.5, -8.6), 5, 0)
+thing('car5').hold()
+thing('car3').hold()
+thing('truck').to(P(-31.5, -9.5), 5, 90)
+thing('car8').to(P(-45.5, -11), 5, 90)
+while not c.there:
+    wait()
+c.hold()</code></pre><p class="did"><span class="en">While it ran, 4 of Night Shift’s machines were on the move: the taxi 15 s, the delivery car 12 s, the truck 8 s, the blue coupe 8 s. 2 crashes.</span><span class="zh">它跑着的时候，夜班手下有 4 台车在动：出租车 15 秒，送货车 12 秒，卡车 8 秒，蓝色跑车 8 秒。撞了 2 次。</span></p></li><li class="pgm i long" data-s="i" data-n="5" id="pone-249.5"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">the red one</span><span class="zh">红的那个</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t249.5"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 4:09.5</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 10.8 s</span><span class="zh">写了 10.8 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">21 lines</span><span class="zh">21 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 23 s</span><span class="zh">跑了 23 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 3:58.6, first line after 8.3 s</span><span class="zh">3:58.6 提问，第一行等了 8.3 秒</span></span></p><pre class="code"><code>c = thing('car4')
+if c and not c.owner:
+    c.take()
+n = person('the nurse')
+q = person('Teague')
+while True:
+    gold = [g for g in theirs() if g.kind != 'truck']
+    busy = []
+    for g in gold:
+        m = nearest(g, [k for k in mine('car') if k.id not in busy and not k.dazed])
+        if m and dist(m, g) &lt; 30 and not g.braced and len(busy) &lt; 2:
+            m.ram(g)
+            busy.append(m.id)
+    rest = [k for k in mine('car') if k.id not in busy]
+    truck = nearest(n, theirs())
+    spots = [q.pos + P(-7, 1), q.pos + P(-2, 7), q.pos + P(-22, 13), q.pos + P(20, 13)]
+    if truck:
+        spots = [toward(n, truck, 4)] + spots
+    for m, p in pairs(rest, spots):
+        m.to(p)
+    wait(0.5)</code></pre><button type="button" class="more"><span class="en">all 21 lines</span><span class="zh">全部 21 行</span></button><p class="did"><span class="en">While it ran, 3 of the red one’s machines were on the move: the pickup 17 s, the gray sedan 17 s, the old hatchback 17 s. 4 crashes. Hit, and the red one’s from then on: the delivery car.</span><span class="zh">它跑着的时候，红的那个手下有 3 台车在动：皮卡 17 秒，灰轿车 17 秒，旧两厢车 17 秒。撞了 4 次。挨了一撞，从此归红的那个：送货车。</span></p></li><li class="pgm g" data-s="g" data-n="5" id="pone-261.0"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t261.0"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 4:21.0</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 13.2 s</span><span class="zh">写了 13.2 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">10 lines</span><span class="zh">10 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 21 s</span><span class="zh">跑了 21 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 4:07.8, first line after 12.7 s</span><span class="zh">4:07.8 提问，第一行等了 12.7 秒</span></span></p><pre class="code"><code>s = person('the one with the silver face')
+big = person('Sunday')
+a = thing('car5')
+b = thing('car8')
+while not s.down:
+    a.to(between(s, v, 0.3), facing=90)
+    b.to(toward(big, s, 4), facing=90)
+    wait(0.1)
+a.hold()
+b.hold()</code></pre><p class="did"><span class="en">While it ran, the blue coupe was on the move for 13 s. One crash.</span><span class="zh">它跑着的时候，蓝色跑车动了 13 秒。撞了一次。</span></p></li><li class="pgm i long" data-s="i" data-n="5" id="pone-272.6"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">the red one</span><span class="zh">红的那个</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t272.6"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 4:32.6</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 6.1 s</span><span class="zh">写了 6.1 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">21 lines</span><span class="zh">21 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 25 s</span><span class="zh">跑了 25 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 4:26.5, first line after 4.3 s</span><span class="zh">4:26.5 提问，第一行等了 4.3 秒</span></span></p><pre class="code"><code>s = person('Sunday')
+k = person('Teague')
+f = thing('av')
+a = thing('car9')
+b = thing('car11')
+c = thing('car10')
+g = thing('car8')
+n = thing('car4')
+if n.owner is None:
+    n.take()
+while True:
+    way = (f.pos - s.pos).angle
+    a.to(toward(s, f, 6), facing=way + 90)
+    b.to(between(v, k), facing=(k.pos - v.pos).angle + 90)
+    if g.owner == 'theirs' and not g.broken:
+        c.ram(g)
+    else:
+        c.to(toward(f, s, 5), facing=way + 90)
+    if n.owner == 'mine':
+        n.to(toward(f, s, 3), facing=way + 90)
+    wait(0.1)</code></pre><button type="button" class="more"><span class="en">all 21 lines</span><span class="zh">全部 21 行</span></button><p class="did"><span class="en">While it ran, 3 of the red one’s machines were on the move: the old hatchback 23 s, the gray sedan 4 s, the pickup 3 s. 2 crashes. Hit, and the red one’s from then on: the blue coupe.</span><span class="zh">它跑着的时候，红的那个手下有 3 台车在动：旧两厢车 23 秒，灰轿车 4 秒，皮卡 3 秒。撞了 2 次。挨了一撞，从此归红的那个：蓝色跑车。</span></p></li><li class="pgm g long" data-s="g" data-n="5" id="pone-281.8"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t281.8"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 4:41.8</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 15.8 s</span><span class="zh">写了 15.8 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">15 lines</span><span class="zh">15 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 14 s</span><span class="zh">跑了 14 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 4:26.0, first line after 14.6 s</span><span class="zh">4:26.0 提问，第一行等了 14.6 秒</span></span></p><pre class="code"><code>r, q = thing('car11'), thing('car9')
+a, c = thing('car8'), mine('cab')[0]
+k = thing('truck')
+s = person('Sunday')
+if r.owner == 'theirs':
+    a.ram(r)
+c.to(between(s, q, 0.4), facing=90)
+while True:
+    if q.owner == 'theirs' and not q.broken:
+        k.to(between(v, q, 0.6), facing=90)
+    else:
+        k.hold()
+    if r.owner != 'theirs' or r.broken:
+        a.hold()
+    wait(0.1)</code></pre><button type="button" class="more"><span class="en">all 15 lines</span><span class="zh">全部 15 行</span></button><p class="did"><span class="en">While it ran, 3 of Night Shift’s machines were on the move: the old hatchback 11 s, the truck 8 s, the taxi 3 s.</span><span class="zh">它跑着的时候，夜班手下有 3 台车在动：旧两厢车 11 秒，卡车 8 秒，出租车 3 秒。</span></p></li><li class="pgm g" data-s="g" data-n="5" id="pone-296.0"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t296.0"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 4:56.0</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 9.2 s</span><span class="zh">写了 9.2 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">11 lines</span><span class="zh">11 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 12 s</span><span class="zh">跑了 12 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 4:46.8, first line after 8.5 s</span><span class="zh">4:46.8 提问，第一行等了 8.5 秒</span></span></p><pre class="code"><code>a = thing('av')
+k = thing('truck')
+h = thing('car3')
+h.to(P(-30, -3.5), facing=0)
+while True:
+    r = nearest(a, theirs())
+    if r:
+        k.to(toward(a, r, 7), facing=90)
+    else:
+        k.hold()
+    wait(0.1)</code></pre><p class="did"><span class="en">While it ran, 2 of Night Shift’s machines were on the move: the truck 13 s, the taxi 10 s.</span><span class="zh">它跑着的时候，夜班手下有 2 台车在动：卡车 13 秒，出租车 10 秒。</span></p></li><li class="pgm i long" data-s="i" data-n="5" id="pone-297.7"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">the red one</span><span class="zh">红的那个</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t297.7"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 4:57.7</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 8.1 s</span><span class="zh">写了 8.1 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">15 lines</span><span class="zh">15 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 9 s</span><span class="zh">跑了 9 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 4:49.6, first line after 6.6 s</span><span class="zh">4:49.6 提问，第一行等了 6.6 秒</span></span></p><pre class="code"><code>s = person('Sunday')
+f = thing('av')
+for m in free():
+    if m.id != 'av' and not m.broken and near(m, 25, lamps() + mine()):
+        m.take()
+while not s.down:
+    d = toward(f, s, 3.5)
+    q = [d, d + P(5, 0), d - P(5, 0)]
+    c = [m for m in mine() if not m.broken]
+    for m, p in pairs(c, q):
+        if dist(m, p) &gt; 1.5:
+            m.to(p, facing=0)
+        else:
+            m.hold()
+    wait(0.1)</code></pre><button type="button" class="more"><span class="en">all 15 lines</span><span class="zh">全部 15 行</span></button><p class="did"><span class="en">While it ran, none of the red one’s machines moved.</span><span class="zh">它跑着的时候，红的那个手下的车一台也没动。</span></p></li><li class="pgm i" data-s="i" data-n="5" id="pone-306.7"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">the red one</span><span class="zh">红的那个</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t306.7"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 5:06.7</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 4.0 s</span><span class="zh">写了 4.0 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">2 lines</span><span class="zh">2 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 24 s</span><span class="zh">跑了 24 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 5:02.7, first line after 3.8 s</span><span class="zh">5:02.7 提问，第一行等了 3.8 秒</span></span></p><pre class="code"><code>for m in mine():
+    m.hold()</code></pre><p class="did"><span class="en">While it ran, none of the red one’s machines moved.</span><span class="zh">它跑着的时候，红的那个手下的车一台也没动。</span></p></li><li class="pgm g" data-s="g" data-n="5" id="pone-308.3"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t308.3"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 5:08.3</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 7.4 s</span><span class="zh">写了 7.4 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">6 lines</span><span class="zh">6 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 12 s</span><span class="zh">跑了 12 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 5:01.0, first line after 7.0 s</span><span class="zh">5:01.0 提问，第一行等了 7.0 秒</span></span></p><pre class="code"><code>thing('car3').hold()
+thing('truck').to(P(-24, -1.5), facing=0)
+c = thing('cab')
+while True:
+    c.to(middle(crew()) + P(-1, 3.5), facing=0)
+    wait(0.2)</code></pre><p class="did"><span class="en">While it ran, 2 of Night Shift’s machines were on the move: the truck 13 s, the taxi 8 s.</span><span class="zh">它跑着的时候，夜班手下有 2 台车在动：卡车 13 秒，出租车 8 秒。</span></p></li><li class="pgm g" data-s="g" data-n="5" id="pone-320.6"><h3 class="anon"><span class="en">A program without a name</span><span class="zh">没起名字</span></h3><p class="meta"><b><span class="en">Night Shift</span><span class="zh">夜班</span></b><span class="en">, </span><span class="zh">，</span><a href="../evidence/one-night.html#t320.6"><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span>, 5:20.6</a><span class="en">, </span><span class="zh">，</span><span class="en">written in 7.3 s</span><span class="zh">写了 7.3 秒</span><span class="en">, </span><span class="zh">，</span><span class="en">7 lines</span><span class="zh">7 行</span><span class="en">, </span><span class="zh">，</span><span class="en">ran for 10 s</span><span class="zh">跑了 10 秒</span><span><span class="en">, </span><span class="zh">，</span><span class="en">asked at 5:13.3, first line after 6.5 s</span><span class="zh">5:13.3 提问，第一行等了 6.5 秒</span></span></p><pre class="code"><code>thing('truck').to(P(-24, -3.5), facing=0)
+thing('car3').hold()
+c = thing('cab')
+g = person('Teague')
+while True:
+    c.to(g.pos + P(1, 3.2), 5, facing=0)
+    wait(0.1)</code></pre><p class="did"><span class="en">While it ran, 2 of Night Shift’s machines were on the move: the taxi 3 s, the truck 0.8 s.</span><span class="zh">它跑着的时候，夜班手下有 2 台车在动：出租车 3 秒，卡车 0.8 秒。</span></p></li></ol>
 <p class="do last"><a class="ring open" href="../evidence/"><span class="en">The record</span><span class="zh">全部记录</span></a></p></div></section>
 </main>
-<script src="room.js?a85ee892" defer></script><nav class="nw-out"><a class="nw-back" data-back href="../how/index.html" aria-label="Back to: How it works / 返回：怎么做到的"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2.500 10l7.500 8" fill="none" stroke="currentColor" stroke-width="3.200"/></svg><span><span class="fx-en">How it works</span><span class="fx-zh">怎么做到的</span></span></a></nav>
+<script src="room.js?58c116f4" defer></script><nav class="nw-out"><a class="nw-back" data-back href="../how/index.html" aria-label="Back to: How it works / 返回：怎么做到的"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2.500 10l7.500 8" fill="none" stroke="currentColor" stroke-width="3.200"/></svg><span><span class="fx-en">How it works</span><span class="fx-zh">怎么做到的</span></span></a></nav>
 <footer><p><span class="en">This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span><span class="zh">非官方同人作品，未经 CD PROJEKT RED 认可或背书。This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.</span></p></footer>
 <script type="application/json" id="words">{"en": {"title": "The 110 programs they wrote", "description": "All 110 programs that two of the six wrote while the nights ran, whole, with what each of them moved."}, "zh": {"title": "他们写的 110 段程序", "description": "六个里有两个，夜里会现写程序。110 段全文都在，每段动了什么也在。"}}</script>
-<script src="../street.js?a85ee892"></script>
+<script src="../street.js?58c116f4"></script>
 </body>
 </html>

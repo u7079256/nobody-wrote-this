@@ -348,7 +348,7 @@ const W0 = {
   card_small: ["Not transferable. Everybody tries.", "不得转让，虽然人人都想让。"],
   card_name: ["Client: {name}.", "已登记：{name}。"],
   me_name: ["Client: “me”.", "已登记：“是我”。"],
-  me_text: ["Nobody with a heartbeat has said that in four nights. Do sit down.", "四个晚上了，活人里，您是头一个说“是我”的。请坐。"],
+  me_text: ["In the four nights of the film, nobody with a heartbeat said that. Do sit down.", "片子里的四个晚上，活人没有一个说过“是我”。请坐。"],
   me_small: ["Everybody else five metres back, please.", "其余各位，请退后五米。"],
   me_after: ["Now you have a seat, and nobody to send this to. Another name?", "座位有了，就是没人可发。换个名字？"],
   save: ["Save the card", "存下这张卡"],

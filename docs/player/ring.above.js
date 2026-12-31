@@ -10,7 +10,7 @@ if (!window.ABOVE) {
 (() => {
   'use strict';
   const TAU = Math.PI * 2, RAD = Math.PI / 180, clamp = (x, a, b) => x < a ? a : x > b ? b : x, mix = (a, b, q) => a + (b - a) * q, ease = q => { q = clamp(q, 0, 1); return q * q * (3 - 2 * q); };
-  const CREW = ['big', 'girl', 'medic', 'v', 'shift'], NAME = { girl: ['Noor', 'Noor'], big: ['Sunday', 'Sunday'], medic: ['Teague', 'Teague'], v: ['V', 'V'], shift: ['Night Shift', '夜班'], red: ['The red one', '红的那个'] }, NIGHT = [['Night 1', '第一夜'], ['Night 2', '第二夜'], ['Night 3', '第三夜'], ['Night 4', '第四夜']], SKY = [', from above', '，从天上看'];
+  const CREW = ['big', 'girl', 'medic', 'v', 'shift'], NAME = { girl: ['Noor', 'Noor'], big: ['Sunday', 'Sunday'], medic: ['Teague', 'Teague'], v: ['V', 'V'], shift: ['Night Shift', '夜班'], red: ['The red one', '红的那个'] }, NIGHT = [['Night 1', '第一夜'], ['Night 2', '第二夜'], ['Night 3', '第三夜'], ['Night 4', '第四夜'], ['This night', '这一夜']], SKY = [', from above', '，从天上看'];
   const VARS = { girl: ['--noor', '#FF9A7A'], big: ['--sunday', '#FF8F33'], medic: ['--teague', '#9DF5C8'], v: ['--v', '#4DB2FF'], shift: ['--shift', '#FFCC32'], red: ['--it', '#FF1E38'], ground: ['--night', '#04060C'], deep: ['--deep', '#0A1322'], bone: ['--bone', '#EAF3F6'], cy: ['--cy', '#22E3F2'] };
   let cv, x, D, W, H, dpr, C = {}, FONT = 'system-ui,sans-serif', lang = null, CAM = [], last = -9, lastT = 0, slots = {}, seen = true, watch = null, resize = null, glow = {}, HOUSES = [], widths = {}, born = 0;
   /* what this is, in the corner: on a low map the words 'from above' go after six seconds, the names need the room */

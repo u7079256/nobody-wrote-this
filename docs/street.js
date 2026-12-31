@@ -119,7 +119,7 @@ $$('video[data-once]').forEach(v => {
 });
 
 /* ---------- the films: the player is a thing of its own (src/player/); while it is open the street stands still, and after LET IT RING the way goes on ---------- */
-STREET.film = (k, o) => window.FILM && FILM.open(/night4/.test(k) ? 'uncut' : /let_it/.test(k) ? 'ring' : k, o);
+STREET.film = (k, o) => window.FILM && FILM.open(/uncut/.test(k) ? 'uncut' : /let_it/.test(k) ? 'ring' : k, o);
 document.addEventListener('film:open', () => { loops.forEach(x => x.pause()); held = true; if (RAIN) RAIN.go(false); STREET.say('film', true); });
 document.addEventListener('film:close', e => { held = STREET.frozen; STREET.say('film', false); if (!held) loops.forEach(run); if (RAIN) RAIN.go(true); if (e.detail.ended && e.detail.id === 'ring' && $('#after')) { if (STREET.openAfter) STREET.openAfter(); STREET.goTo($('#client') ? 'client' : 'four'); } });
 /* a jump lands on its place also when something above it is still growing: everything above is set up first, then it is corrected until it stands or the visitor moves himself */

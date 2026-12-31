@@ -25,7 +25,7 @@ const NIGHT = 'n01';
 /* every night that was played in the game, in the order in which the page shows them */
 const LIVE = ['n01', 'n03', 'n05', 'n07'];
 /* the films: write their paths here, e.g. 'media/film.mp4' and 'media/fourth.mp4'. A place without its file does not show. SUBS: subtitles, only if they are not in the picture. */
-const FILM = '../films/let_it_ring.mp4', FOURTH = '../films/night4_uncut.mp4', LONG = { FILM: 311.80, FOURTH: 349.60 }, SUBS = { en: '', zh: '' };
+const FILM = '../films/let_it_ring.mp4', FOURTH = '../films/one_night_uncut.mp4', LONG = { FILM: 311.80, FOURTH: 344.67 }, SUBS = { en: '', zh: '' };
 /* the nights whose film has a sound of its own in it: { n01: 1 }. pages.py puts media/n01.m4a (second 0 = second 0) into the film and writes it in here */
 const SOUND = { n01: 1, n07: 1 };
 /* the nights that have a larger picture for wide windows: { n01: 1 } = media/n01_720.mp4 and .jpg, same length, same second 0. pages.py looks for them */
@@ -205,9 +205,9 @@ html:not([lang^=zh]) #topbar .tb-lang{font:600 16px/1 "PingFang SC","Hiragino Sa
 </style>
 <script>
 /* a press on a film counts from the first moment one can see the button: it is kept here until the player is there, and the film is on its way already */
-addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'), F = {"ring":"films/let_it_ring.mp4","uncut":"films/night4_uncut.mp4","drive":"drive/media/film.mp4","takeA":"drive/media/takeA.mp4","takeB":"drive/media/takeB.mp4","update":"update/media/driver_update.mp4"}; if (!b) return; const p = b.dataset.play, k = F[p] ? p : Object.keys(F).find(x => p.endsWith(F[x])); if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = '../' + F[k]; if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
+addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'), F = {"ring":"films/let_it_ring.mp4","uncut":"films/one_night_uncut.mp4","drive":"drive/media/film.mp4","takeA":"drive/media/takeA.mp4","takeB":"drive/media/takeB.mp4","update":"update/media/driver_update.mp4"}; if (!b) return; const p = b.dataset.play, k = F[p] ? p : Object.keys(F).find(x => p.endsWith(F[x])); if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = '../' + F[k]; if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
 </script>
-<link rel="stylesheet" href="../player.css?773b7742"><script src="../player.js?773b7742" defer></script>
+<link rel="stylesheet" href="../player.css?bd96e337"><script src="../player.js?bd96e337" defer></script>
 </head>
 <body>
 <nav id="topbar" class="tb-room" aria-label="The bar / 顶栏">
@@ -280,7 +280,7 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
   <div class="askpic"><video class="ask" muted playsinline loop preload="none" src="media/q/ask.mp4" data-poster="media/q/ask.jpg"></video><h2><span class="en">The same night,<br>four times.</span><span class="zh">同一个晚上，<br>过了四遍。</span></h2><p><b><span class="en">They remember nothing.</span><span class="zh">他们什么都不记得。</span></b></p></div>
   <div class="cols"></div>
   <p class="hint"><span class="en">Touch a sentence, and hear it.</span><span class="zh">点一句话，听听怎么说的。</span><a class="send en" href="media/same_en.jpg" target="_blank" download="four-nights.jpg">Save it as a card for a friend</a><a class="send zh" href="media/same_zh.jpg" target="_blank" download="four-nights.jpg">存成卡片，发给朋友</a></p>
-  <p class="only"><small><span class="en">Night 4</span><span class="zh">第四夜</span></small><span class="en">The only night he told her&nbsp;himself. The&nbsp;only night he&nbsp;flew.</span><span class="zh">只有这一夜，他自己告诉了她。<wbr>也只有这一夜，他飞走了。</span></p>
+  <p class="only"><small><span class="en">Night 4</span><span class="zh">第四夜</span></small><span class="en">The only one of the four in which he told her&nbsp;himself. The&nbsp;only one in which he&nbsp;flew.</span><span class="zh">四夜里只有这一夜，他自己告诉了她。<wbr>也只有这一夜，他飞走了。</span></p>
   <ol class="last">
     <li data-snd="c2"><button type="button"><video muted playsinline preload="none" src="media/q/l2.mp4" data-poster="media/q/l2.jpg"></video><time>02:31:19</time></button><p style="--c:#FF8570"><b>Noor</b><q><span class="en">“Sunday? Sunday, you there? You breathing?”</span><span class="zh">“Sunday？Sunday，你在吗？你还喘气吗？”</span></q></p></li>
     <li data-snd="c3"><button type="button"><video muted playsinline preload="none" src="media/q/l3.mp4" data-poster="media/q/l3.jpg"></video><time>02:31:22</time></button><p style="--c:#FF9A3C"><b>Sunday</b><q><span class="en">“Noor? It’s me. She was alive, girl. She was alive and I said me. I’m sorry.”</span><span class="zh">“Noor？是我。她当时还活着，丫头。她还活着，我却说，是我。对不起。”</span></q></p></li>
@@ -289,7 +289,7 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
 </section>
 
 <section id="uncut">
-  <button type="button" class="reel second" data-film="FOURTH" data-play="uncut" hidden><img src="media/fourth.jpg" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span class="t"><b><span class="en">The fourth night, uncut</span><span class="zh">第四夜，一刀不剪</span></b><time></time></span></button>
+  <button type="button" class="reel second" data-film="FOURTH" data-play="uncut" hidden><img src="media/uncut.jpg" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span class="t"><b><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span></b><time></time></span></button>
 </section>
 
 <section id="nights"><ol></ol></section>
