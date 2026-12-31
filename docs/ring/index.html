@@ -7,7 +7,6 @@
   window.matchMedia = s => ask.test(s) ? { matches: /no-preference/.test(s) ? !calm : calm, media: s, onchange: null, addEventListener() { }, removeEventListener() { }, addListener() { }, removeListener() { } } : real(s);
   const rules = L => { for (const r of L) if (r.media && ask.test(r.media.mediaText)) r.media.mediaText = /no-preference/.test(r.media.mediaText) === calm ? 'not all' : 'all'; }, all = () => { for (const s of document.styleSheets) try { rules(s.cssRules); } catch { } }; document.addEventListener('DOMContentLoaded', all); addEventListener('load', all); })();
 </script>
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LET IT RING</title>
 <meta name="description" content="Cyberpunk 2077 is running, and nobody is playing. Six AIs play six people, each with something to hide. Nobody wrote what they say, and nobody knew the ending.">
