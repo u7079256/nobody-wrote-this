@@ -141,7 +141,7 @@ const { el, css, calm, clauses, follow, zh } = M["lib/base.js"];
 const S = M["lib/sound.js"];
 
 const HEADS = ['noor', 'sunday', 'teague', 'v', 'shift', 'red'], NAME = { noor: ['Noor', 'Noor'], sunday: ['Sunday', 'Sunday'], teague: ['Teague', 'Teague'], v: ['V', 'V'], shift: ['Night Shift', '夜班'], red: ['The red one', '红的那个'], street: ['The street', '街上'] };
-const IS = { noor: ['19. Looks for her dead mother’s steel arms', '19 岁，在找去世的妈妈留下的钢手臂'], sunday: ['51. Is wearing Noor’s mother’s steel arms', '51 岁，身上装着 Noor 妈妈的钢手臂'], teague: ['44. The doctor who put the steel arms on Sunday', '44 岁，医生，Sunday 的钢手臂是他装的'], v: ['Has to get all of them home', '得把大家都带回家'], shift: ['An AI. Lives in V’s head', '一个 AI，住在 V 的脑子里'], red: ['Has no body. Borrows whoever answers the phone', '没有身体，谁接电话就借谁的'] };
+const IS = { noor: ['19. Looks for her dead mother’s steel arms', '19 岁，在找去世的妈妈留下的钢手臂'], sunday: ['51. Is wearing Noor’s mother’s steel arms', '51 岁，身上装着 Noor 妈妈的钢手臂'], teague: ['44. The doctor who put the steel arms on Sunday', '44 岁，医生，Sunday 的钢手臂是他装的'], v: ['The boss', '领头的'], shift: ['An AI. Lives in V’s head', '一个 AI，住在 V 的脑子里'], red: ['It takes whoever answers', '谁接电话，它就占住谁'] };
 const T = {
   night: [n => `Night ${n}`, n => `第${'一二三四'[n - 1]}夜`], touch: ['Time stands still. Touch a face.', '时间停住了。点一张脸看看。'], run: ["Let time run", "让时间走起来"], go: ['Go on', '接着走'], slow: ["Again, slowly", "慢放，再看一遍"], stop: ['Stop the time', '停住'], bars: ['The seconds of this moment. Press anywhere to go there.', '这几秒的时间线，点哪儿就到哪儿。'], next: ['Next second', '下一秒'], prev: ['The one before', '上一个'], back: ['Back to the street', '回到街上'],
   said: ['Said', '说了'], thought: ["Thought", "心想"], planned: ["Had planned", "早就想好了"], wrote: ['Was writing', '正在写'], nothing: ["Says nothing.", "没出声。"], onlyv: ['only V hears it', '只有 V 听得见'], quiet: ['keeps quiet', '没出声'], aloud: ['said', '开口了'], box: ['in the box', '在盒子里'], iff: ['If', '要是'], then: ['Then', '就'], came: ["And then the moment came.", "真用上了。"], hit: [t => `It came true at ${t}.`, t => `${t} 真用上了。`], ago: [n => `${n} seconds before`, n => `${n} 秒前`], from: [w => w, w => w],
@@ -649,8 +649,8 @@ const { hear, open, ways } = M["pickup/machine.js"];
 const { read, machine, Wrong } = M["lib/tongue.js"];
 
 const T = {
-  plate: ['LET IT RING', '别接'], name: ['NO NAME', '没有名字'], ring: ['RING', '叮铃——'], no: ['NICE TRY', '想得美'],
-  who: ['Out of the box. Whoever picks up belongs to it.', '盒子里跑出来的。谁接电话，谁就归它。'], cut: ['It has no words of its own. It cuts yours.', '它没有自己的话，只会剪你这页上的字。'],
+  plate: ['LET IT RING', '别接'], name: ['THE RED ONE', '红的那个'], ring: ['RING', '叮铃——'], no: ['NICE TRY', '想得美'],
+  who: ['Out of the box. It takes whoever answers.', '盒子里跑出来的。谁接电话，它就占住谁。'], cut: ['It has no words of its own. It cuts yours.', '它没有自己的话，只会剪你这页上的字。'],
   hang: ['Hang up', '挂断'], writes: ['Night Shift writes', '夜班在写'], she: ['Night Shift', '夜班'],
   a: ['A telephone rings on the wet ground. The plate on it says: let it ring. Press, and you have picked up.', '湿地上有部电话在响，牌子上写着：别接。按下去，就是接了。'], still: ['The telephone. It is quiet now. Press, and you pick up.', '那部电话，现在不响了。按下去，还是接。'],
   shut: ['Close', '关上'], ran: ['What just ran on this page', '刚才在这一页上跑的，就是这几行'], mouth: ['How it spoke', '它是怎么开口的'],
