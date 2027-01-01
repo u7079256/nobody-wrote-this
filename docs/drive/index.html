@@ -586,7 +586,7 @@ html:not([lang^=zh]) #topbar .tb-lang{font:600 16px/1 "PingFang SC","Hiragino Sa
 /* a press on a film counts from the first moment one can see the button: it is kept here until the player is there, and the film is on its way already */
 addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'), F = {"ring":"films/let_it_ring.mp4","uncut":"films/one_night_uncut.mp4","drive":"drive/media/film.mp4","takeA":"drive/media/takeA.mp4","takeB":"drive/media/takeB.mp4","update":"update/media/driver_update.mp4"}; if (!b) return; const p = b.dataset.play, k = F[p] ? p : Object.keys(F).find(x => p.endsWith(F[x])); if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = '../' + F[k]; if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
 </script>
-<link rel="stylesheet" href="../player.css?83807450"><script src="../player.js?83807450" defer></script>
+<link rel="stylesheet" href="../player.css?2a1a0719"><script src="../player.js?2a1a0719" defer></script>
 </head>
 <body>
 <nav id="topbar" class="tb-room" aria-label="The bar / 顶栏">
@@ -1024,8 +1024,8 @@ const SUBS = [], TAKES = ['A', 'B'].map(k => $('#take' + k)).filter(Boolean), FO
 for (const [v, k] of [[vid, 'main'], [vid2, 'main'], ...TAKES.map(v => [v, v.id.slice(4)])]) {
   const T = v.addTextTrack('subtitles', '中文', 'zh-CN'), C = (D.subs[k] || []).map(([a, b, z]) => {
     const c = new VTTCue(a, b, z.split('\n').length > 3 || /(纸条|记得的)】/.test(z) ? z : '<c.few>' + z + '</c>'); c.snapToLines = false; if ('lineAlign' in c) c.lineAlign = 'end';
-    if (z.includes('【V 记得的】')) { c.align = 'start'; c.position = 5; }                      // the film has the English of this one on the right
-    c.foot = z.includes('纸条】') ? 90 : z.includes('（心里）') ? 78 : /非官方|一次录完/.test(z) ? 81.3 : z.split('\n').length > 2 && !/[【（]/.test(z) ? 74.8 : FOOT; T.addCue(c); return c;      // the note stands alone on a black picture, five lines deep: its Chinese goes below it; a thought down there has a small heading of its own; the end card has its figures close above
+    if (z.includes('【V 记得的】')) { c.align = k === 'B' ? 'end' : 'start'; c.position = k === 'B' ? 95 : 5; }                      // the film has the English of this one on the right
+    c.foot = k === 'B' && a > 318 && a < 318.2 ? 86 : z.includes('纸条】') ? 90 : z.includes('（心里）') ? 78 : /非官方|一次录完/.test(z) ? 81.3 : z.split('\n').length > 2 && !/[【（]/.test(z) ? 74.8 : FOOT; T.addCue(c); return c;      // the note stands alone on a black picture, five lines deep: its Chinese goes below it; a thought down there has a small heading of its own; the end card has its figures close above
   });
   const first = C.find(c => c.text.includes('【目标】')); if (first) first.foot = 90;                      // PRESS W TO WALK stands where the others go, and nobody speaks yet
   let part = 0; const fit = () => {
