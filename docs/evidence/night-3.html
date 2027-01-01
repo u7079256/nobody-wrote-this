@@ -26,7 +26,7 @@
 /* a press on a film counts from the first moment one can see the button: it is kept here until the player is there, and the film is on its way already */
 addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'), F = {"ring":"films/let_it_ring.mp4","uncut":"films/one_night_uncut.mp4","drive":"drive/media/film.mp4","takeA":"drive/media/takeA.mp4","takeB":"drive/media/takeB.mp4","update":"update/media/driver_update.mp4"}; if (!b) return; const p = b.dataset.play, k = F[p] ? p : Object.keys(F).find(x => p.endsWith(F[x])); if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = '../' + F[k]; if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
 </script>
-<link rel="stylesheet" href="../player.css?abe78585"><script src="../player.js?abe78585" defer></script>
+<link rel="stylesheet" href="../player.css?c2c24702"><script src="../player.js?c2c24702" defer></script>
 </head>
 <body class="room night">
 <div id="city" class="dim" aria-hidden="true"><i class="white"></i><i class="red"></i><i class="gold"></i><i class="blue"></i></div>
@@ -39,7 +39,7 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
   <div class="tb-more" id="tb-more">
     <p class="tb-lab"><span class="en">Three films</span><span class="zh">三部短片</span></p>
     <span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="../ring/index.html" data-film="ring"><span class="fx-en">LET IT RING</span><span class="fx-zh">别接</span></a><a href="../drive/index.html" data-film="drive">DRIVE</a><a href="../update/index.html" data-film="update">DRIVER UPDATE</a></span>
-    <a href="../index.html#night" data-to="night"><span class="en">Read their minds</span><span class="zh">看他们在想什么</span><small><span class="en">Next to the video, with a map of the street</span><span class="zh">边看录像边看，还有整条街的地图</span></small></a>
+    <a href="../index.html#night" data-to="night"><span class="en">Read their minds</span><span class="zh">看他们在想什么</span><small><span class="en">Next to the video, with a map of the street</span><span class="zh">边看片子边看，还有整条街的地图</span></small></a>
     <a href="../how/index.html" data-to="how"><span class="en">How it works</span><span class="zh">怎么做到的</span><small><span class="en">For whoever wants to look under the lid</span><span class="zh">想掀开盖子看看的，走这边</span></small></a>
     <a href="../index.html#take" data-to="take"><span class="en">Stickers</span><span class="zh">贴纸</span><small><span class="en">Cards and wallpapers, too</span><span class="zh">还有卡片和壁纸</span></small></a>
     <a class="tb-git" href="https://github.com/u7079256/nobody-wrote-this" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><b>GitHub</b><small><span class="en">The project, on GitHub</span><span class="zh">项目主页</span></small></a>

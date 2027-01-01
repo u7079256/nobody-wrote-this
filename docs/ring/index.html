@@ -208,7 +208,7 @@ html:not([lang^=zh]) #topbar .tb-lang{font:600 16px/1 "PingFang SC","Hiragino Sa
 /* a press on a film counts from the first moment one can see the button: it is kept here until the player is there, and the film is on its way already */
 addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'), F = {"ring":"films/let_it_ring.mp4","uncut":"films/one_night_uncut.mp4","drive":"drive/media/film.mp4","takeA":"drive/media/takeA.mp4","takeB":"drive/media/takeB.mp4","update":"update/media/driver_update.mp4"}; if (!b) return; const p = b.dataset.play, k = F[p] ? p : Object.keys(F).find(x => p.endsWith(F[x])); if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = '../' + F[k]; if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
 </script>
-<link rel="stylesheet" href="../player.css?abe78585"><script src="../player.js?abe78585" defer></script>
+<link rel="stylesheet" href="../player.css?c2c24702"><script src="../player.js?c2c24702" defer></script>
 </head>
 <body>
 <nav id="topbar" class="tb-room" aria-label="The bar / 顶栏">
@@ -220,7 +220,7 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
   <div class="tb-more" id="tb-more">
     <p class="tb-lab"><span class="en">Three films</span><span class="zh">三部短片</span></p>
     <span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="../ring/index.html" data-film="ring" aria-current="page"><span class="fx-en">LET IT RING</span><span class="fx-zh">别接</span></a><a href="../drive/index.html" data-film="drive">DRIVE</a><a href="../update/index.html" data-film="update">DRIVER UPDATE</a></span>
-    <a href="../index.html#night" data-to="night"><span class="en">Read their minds</span><span class="zh">看他们在想什么</span><small><span class="en">Next to the video, with a map of the street</span><span class="zh">边看录像边看，还有整条街的地图</span></small></a>
+    <a href="../index.html#night" data-to="night"><span class="en">Read their minds</span><span class="zh">看他们在想什么</span><small><span class="en">Next to the video, with a map of the street</span><span class="zh">边看片子边看，还有整条街的地图</span></small></a>
     <a href="../how/index.html" data-to="how"><span class="en">How it works</span><span class="zh">怎么做到的</span><small><span class="en">For whoever wants to look under the lid</span><span class="zh">想掀开盖子看看的，走这边</span></small></a>
     <a href="../index.html#take" data-to="take"><span class="en">Stickers</span><span class="zh">贴纸</span><small><span class="en">Cards and wallpapers, too</span><span class="zh">还有卡片和壁纸</span></small></a>
     <a class="tb-git" href="https://github.com/u7079256/nobody-wrote-this" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><b>GitHub</b><small><span class="en">The project, on GitHub</span><span class="zh">项目主页</span></small></a>
@@ -238,7 +238,7 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
 <section id="live" aria-label="LET IT RING">
   <div class="stage">
     <canvas class="map" aria-hidden="true"></canvas>
-    <div class="head"><div class="sw" role="group" aria-label="How to watch / 怎么看"><button type="button" data-v="plain" aria-pressed="false"><span class="en">Just the video</span><span class="zh">只看录像</span></button><button type="button" data-v="inside" aria-pressed="true"><span class="en">With map and thoughts</span><span class="zh">带地图和心里话</span></button></div><div class="menu which4"><button type="button" aria-haspopup="true" aria-expanded="false"></button><ul hidden></ul></div><button type="button" class="leave"><span class="en">Close</span><span class="zh">关上</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
+    <div class="head"><div class="sw" role="group" aria-label="How to watch / 怎么看"><button type="button" data-v="plain" aria-pressed="false"><span class="en">Just the video</span><span class="zh">只看画面</span></button><button type="button" data-v="inside" aria-pressed="true"><span class="en">With map and thoughts</span><span class="zh">带地图和心里话</span></button></div><div class="menu which4"><button type="button" aria-haspopup="true" aria-expanded="false"></button><ul hidden></ul></div><button type="button" class="leave"><span class="en">Close</span><span class="zh">关上</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button></div>
     <p class="key"><span class="en">The colored line joins three things: a dot on the map, the same person in the picture, and what they’re thinking.</span><span class="zh">这条彩色的线，连的是同一个人：地图上的点，画面里的人，还有心里的话。</span></p>
     <p class="cap down"><span class="en">The street, from above</span><span class="zh">这条街，从天上看</span><span class="lgd"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M0 2h12v10H0zM13 5l6-4v12l-6-4z"/></svg><span class="en">camera</span><span class="zh">镜头</span><i class="y"></i><span class="en">Night Shift drives</span><span class="zh">夜班在开</span><i class="r"></i><span class="en">the red one drives</span><span class="zh">红的那个在开</span></span></p>
     <aside class="mind">
@@ -290,7 +290,7 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
 </section>
 
 <section id="uncut">
-  <button type="button" class="reel second" data-film="FOURTH" data-play="uncut" hidden><img src="media/uncut.jpg" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span class="t"><b><span class="en">One night, uncut</span><span class="zh">一整夜，一刀不剪</span></b><time></time></span></button>
+  <button type="button" class="reel second" data-film="FOURTH" data-play="uncut" hidden><img src="media/uncut.jpg" alt="" loading="lazy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2l17 10L5 22z"/></svg><span class="t"><b><span class="en">One night, every second</span><span class="zh">一整夜，一秒不少</span></b><time></time></span></button>
 </section>
 
 <section id="nights"><ol></ol></section>
