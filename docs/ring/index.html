@@ -28,7 +28,7 @@ const FIRST = 'n08', STAGE = [FIRST, ...LIVE];
 /* the films: write their paths here, e.g. 'media/film.mp4' and 'media/fourth.mp4'. A place without its file does not show. SUBS: subtitles, only if they are not in the picture. */
 const FILM = '/nobody-wrote-this-films/v0102/let_it_ring_720.mp4', FOURTH = '/nobody-wrote-this-films/v0102/one_night_720.mp4', LONG = { FILM: 311.80, FOURTH: 344.67 }, SUBS = { en: '', zh: '' };
 /* the nights whose film has a sound of its own in it: { n01: 1 }. pages.py puts media/n01.m4a (second 0 = second 0) into the film and writes it in here */
-const SOUND = { n01: 1, n07: 1, n08: 1 };
+const SOUND = { n01: 1, n03: 1, n05: 1, n07: 1, n08: 1 };
 /* the nights that have a larger picture for wide windows: { n01: 1 } = media/n01_720.mp4 and .jpg, same length, same second 0. pages.py looks for them */
 const SHARP = { n03: 1, n05: 1, n07: 1, n08: 1 };
 { const o = /[?&]only=(\w+)/.exec(location.search); if (o) document.documentElement.dataset.only = o[1]; }
