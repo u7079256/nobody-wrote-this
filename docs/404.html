@@ -36,7 +36,7 @@ window.FILMFILE = (() => {
 /* a press on a film counts from the first moment one can see the button: it is kept here until the player is there, and the film is on its way already */
 addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'); if (!b) return; const k = b.dataset.play; if (!FILMFILE.all[k]) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = FILMFILE(k); if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
 </script>
-<link rel="stylesheet" href="./player.css?443e7b7a"><script src="./player.js?443e7b7a" defer></script>
+<link rel="stylesheet" href="./player.css?271f7fc4"><script src="./player.js?271f7fc4" defer></script>
 </head>
 <body class="">
 <div id="city" class="dim" aria-hidden="true"><i class="white"></i><i class="red"></i><i class="gold"></i><i class="blue"></i></div>
