@@ -598,7 +598,7 @@ window.FILMFILE = (() => {
 /* a press on a film counts from the first moment one can see the button: it is kept here until the player is there, and the film is on its way already */
 addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'); if (!b) return; const k = b.dataset.play; if (!FILMFILE.all[k]) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = FILMFILE(k); if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
 </script>
-<link rel="stylesheet" href="../player.css?271f7fc4"><script src="../player.js?271f7fc4" defer></script>
+<link rel="stylesheet" href="../player.css?53c022db"><script src="../player.js?53c022db" defer></script>
 </head>
 <body>
 <nav id="topbar" class="tb-room" aria-label="The bar / 顶栏">
@@ -789,7 +789,7 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
     <h2 data-s="盾"><span class="zh">出租车会挡子弹，靠的是夜班当场要来的一段程序</span><span class="en">She had the code written on the spot, and the cab took the bullets</span></h2>
     <p><span class="zh">四个枪手掏枪的时候，夜班的“手”发出了一道命令。手不写代码，只用大白话说要什么、什么时候停：</span><span class="en">When four gunmen drew, Night Shift's hands gave one order. The hands do not write code. They say in plain words what they want and when it should stop:</span></p>
     <blockquote><span lang="en">Accelerate Delamain No. 21 and place its broadside directly between the boss and the four Tyger Claws with guns drawn behind her to cut off their line of sight and fire. Stop once the cab is stationary as a barrier between her and the Tyger Claws, or if she gets inside.</span><span class="tr">让 21 号车加速，把车身横在老大和她身后那四个掏了枪的虎爪帮中间，挡住他们的视线和子弹。车停稳、成了一道屏障就收工；老大上了车也收工。</span></blockquote>
-    <p><span class="zh">没有人教过她把车横在枪口前。她的设定里写着：她自己挡不了子弹，她能动的是车；车有一吨半钢铁，要挡住、照亮、引开什么，那是车的活儿。具体怎么做，是她自己想的。</span><span class="en">Nobody told her to park a cab in the line of fire. Her card does say that she cannot stop a bullet herself, that what she can move is a cab, and that a cab is a tonne and a half of steel: if something must be stopped, lit up or drawn away, that is the cab's job. How to do it was her own idea.</span></p>
+    <p><span class="zh">她的设定里写着：她自己挡不了子弹，她能动的是车；车有一吨半钢铁，要挡住、照亮、引开什么，那是车的活儿。什么时候动、停在哪儿，没有人告诉过她。</span><span class="en">Her card says that she cannot stop a bullet herself, that what she can move is a cab, and that a cab is a tonne and a half of steel: if something must be stopped, lit up or drawn away, that is the cab's job. Nobody told her when, or where to put it.</span></p>
     <p><span class="zh">这场枪战打了九遍。枪手出来以后，夜班四次拿车当墙，三次开车撞过去，两次没有动车。</span><span class="en">We ran this gunfight nine times. Four times Night Shift made the cab a wall, three times she drove it at them, and twice she left it where it was.</span></p>
     <p><span class="zh">画面、俯视图和两边的决定同步播放：</span><span class="en">The film, the map and both sets of decisions run in sync:</span></p>
   </div>
