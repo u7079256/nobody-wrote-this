@@ -121,14 +121,14 @@ $$('video[data-once]').forEach(v => {
 /* ---------- the films: the player is a thing of its own (src/player/); while it is open the street stands still, and after LET IT RING the way goes on ---------- */
 STREET.film = (k, o) => window.FILM && FILM.open(/uncut/.test(k) ? 'uncut' : /let_it/.test(k) ? 'ring' : k, o);
 document.addEventListener('film:open', () => { loops.forEach(x => x.pause()); held = true; if (RAIN) RAIN.go(false); STREET.say('film', true); });
-document.addEventListener('film:close', e => { held = STREET.frozen; STREET.say('film', false); if (!held) loops.forEach(run); if (RAIN) RAIN.go(true); if (e.detail.ended && e.detail.id === 'ring' && $('#after')) { if (STREET.openAfter) STREET.openAfter(); STREET.goTo($('#client') ? 'client' : 'four'); } });
+document.addEventListener('film:close', e => { held = STREET.frozen; STREET.say('film', false); if (!held) loops.forEach(run); if (RAIN) RAIN.go(true); if (e.detail.ended && e.detail.id === 'ring' && $('#after')) { if (STREET.openAfter) STREET.openAfter(); STREET.goTo(e.detail.way ? 'client' : 'ending'); } });
 /* a jump lands on its place also when something above it is still growing: everything above is set up first, then it is corrected until it stands or the visitor moves himself */
 STREET.goTo = id => { const t = document.getElementById(id); if (!t) return false; if (t.tagName === 'DETAILS') t.open = true; if (STREET.setUp) STREET.setUp(); const top = () => t.getBoundingClientRect().top - (id.startsWith('t-') ? Math.max(84, parseFloat(getComputedStyle(t).scrollMarginTop) || 0) : id === 'film' ? 48 : parseFloat(getComputedStyle(t).scrollMarginTop) || 0); scrollBy({ top: top(), behavior: 'instant' }); let mine = true; const free = STREET.free = () => { mine = false; }; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(n => addEventListener(n, free, { once: true, passive: true })); [60, 200, 500, 1000, 1800, 2800].forEach(ms => setTimeout(() => { if (mine && Math.abs(top()) > 2) scrollBy({ top: top(), behavior: 'instant' }); }, ms)); return true; };
 /* a way inside this page: the browser goes there and remembers it (Back is its own again), then the place is set right while things above it still grow */
 document.addEventListener('click', e => { const a = e.target.closest('a[href*="#"]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || a.host !== location.host || a.pathname !== location.pathname || a.hash.length < 2) return; const id = decodeURIComponent(a.hash.slice(1)); if (document.getElementById(id)) setTimeout(() => STREET.goTo(id), 0); });
 addEventListener('popstate', () => { if (STREET.free) STREET.free(); });
 if (location.hash.length > 1) addEventListener('load', () => STREET.goTo(location.hash.slice(1)));
-(() => { const g = $('.gate button'), a = $('#after'); if (!g) return; const open = () => { g.setAttribute('aria-expanded', 'true'); a.hidden = false; $$('[data-after]').forEach(e => { e.hidden = false; }); STREET.watch(a); STREET.wet && STREET.wet(); STREET.say('watched', true); try { localStorage.setItem('nwt-seen', '1'); } catch { } }; STREET.openAfter = () => { if (a.hidden) open(); g.parentElement.hidden = true; }; g.onclick = () => { if (a.hidden) { open(); a.scrollIntoView({ behavior: STREET.calm ? 'auto' : 'smooth', block: 'start' }); } else { a.hidden = true; g.setAttribute('aria-expanded', 'false'); } }; })();
+(() => { const g = $('.gate button'), a = $('#after'); if (!g) return; const open = () => { g.setAttribute('aria-expanded', 'true'); a.hidden = false; $$('[data-after]').forEach(e => { e.hidden = false; }); STREET.watch(a); STREET.wet && STREET.wet(); STREET.say('watched', true); try { localStorage.setItem('nwt-seen', '1'); } catch { } }; STREET.openAfter = () => { if (a.hidden) open(); g.parentElement.hidden = true; }; g.onclick = () => { if (a.hidden) { open(); $('#ending').scrollIntoView({ behavior: STREET.calm ? 'auto' : 'smooth', block: 'start' }); } else { a.hidden = true; g.setAttribute('aria-expanded', 'false'); } }; })();
 
 /* ---------- the same second, four nights: one clock for all four pictures ---------- */
 (() => {
@@ -185,7 +185,7 @@ document.addEventListener('click', e => { const f = e.target.closest('.hd-face')
 /* ---------- THE STAGE: ring/ itself inside this page (ring/embed.js, RingPart: it brings its own switch, its bar and its height along). It comes when somebody walks towards it, never with the first screen. Here: the four nights under it ---------- */
 (() => {
   const sec = $('#night'), box = $('#stage'); if (!sec || !box) return; const knobs = $$('[data-night]', sec), wait = $('.n-wait span', box), full = $('.n-full a', sec);
-  let part = null, asked = false, night = 'n08', due = null, since = 0, was = false, eye = 0;
+  let part = null, loud = false, asked = false, night = 'n08', due = null, since = 0, was = false, eye = 0;
   /* whoever is led here stands square before the stage, so that the picture and its controls are in one window; the sign above it stays in sight where there is room for both */
   const aim = () => { const m = parseFloat(getComputedStyle(box).scrollMarginTop) || 0, a = box.getBoundingClientRect(), up = a.top - sec.getBoundingClientRect().top; sec.style.scrollMarginTop = (innerHeight - m - a.height >= up - 12 ? m - 12 : m - up) + 'px'; };
   aim(); if (window.ResizeObserver) { const o = new ResizeObserver(aim); o.observe(sec); o.observe(box); } addEventListener('resize', aim);
@@ -197,7 +197,7 @@ document.addEventListener('click', e => { const f = e.target.closest('.hd-face')
   /* the heading goes with the switch: what they hid is dark while only the video is shown */
   const seen = v => { v = v === 'plain' ? 'plain' : 'inside'; if (sec.dataset.view === v) return; sec.dataset.view = v; clearTimeout(seen.t); sec.classList.toggle('catches', v === 'inside' && !STREET.calm); seen.t = setTimeout(() => sec.classList.remove('catches'), 900); };
   try { if (localStorage.getItem('nwt-stage') === 'plain') sec.dataset.view = 'plain'; } catch { }
-  const news = (what, v) => { if (what === 'mode') seen(v); if (what === 'night' && !due) { night = v; mark(); } };
+  const news = (what, v) => { if (what === 'ready' && loud && part) part.sound(); if (what === 'mode') seen(v); if (what === 'night' && !due) { night = v; mark(); } };
   function make() {
     if (asked) return; asked = true; call(due || night); const s = document.createElement('script'); s.src = 'ring/embed.js'; s.onerror = () => { asked = false; due = null; box.dataset.state = 'far'; mark(); };
     s.onload = () => { const n = due || night; part = STREET.stage = RingPart(box, { part: 'stage', night: n, mode: 'inside', auto: STREET.calm ? 0 : 1, lang: STREET.zh ? 'zh' : 'en', now: 1, on: news }); if (window.FILM && FILM.on) { was = true; part.stop(); } }; document.head.append(s);
@@ -205,7 +205,7 @@ document.addEventListener('click', e => { const f = e.target.closest('.hd-face')
   addEventListener('scroll', () => { if (!asked && box.getBoundingClientRect().top < innerHeight * 1.7) make(); }, { passive: true });
   $$('a[href="#night"]').forEach(a => ['pointerover', 'touchstart', 'focus', 'click'].forEach(n => a.addEventListener(n, make, { passive: true })));
   /* this button promises the thoughts: whatever was chosen at the switch before, it opens with map and thoughts */
-  $$('a[href="#night"]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('nwt-stage', 'inside'); } catch { } seen('inside'); if (part) part.mode('inside'); }));
+  $$('a[href="#night"]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('nwt-stage', 'inside'); } catch { } seen('inside'); if (part) part.mode('inside'); /* whoever presses wants to hear them, too */ loud = true; if (part) part.sound(); }));
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); make(); } }, { threshold: .08 }).observe(box);
   knobs.forEach(k => { k.onclick = () => {
     const n = k.dataset.night; if (part) { call(n); part.go({ night: n, t: 0, who: k.dataset.who }); } else { night = n; if (asked) call(n); else make(); }
@@ -284,6 +284,10 @@ const COPYLINE = async t => { try { await navigator.clipboard.writeText(t); retu
   };
   /* six cards: the button has the name of whoever is on it */
   function cards() { CARDS.forEach(c => c.destroy && c.destroy()); const l = STREET.zh ? 'zh' : 'en'; CARDS = $$('.turncard').map(d => { d.textContent = ''; const w = d.dataset.card, u = n => `stickers/card_${w}_${n}.webp`, name = d.dataset[l]; return Foil.card(d, { front: u('front_' + l), back: u('back_' + l), shine: u(STREET.zh ? 'zh_shine' : 'shine'), backShine: u(STREET.zh ? 'zh_back_shine' : 'back_shine'), alt: name, backAlt: name, big: innerWidth >= 1240 ? 1.65 : 1 }); }); }
+  /* the backs are there before somebody turns a card, and a card that has come closer does not take the press meant for its neighbour */
+  { const ol = $('.h-cards ol'), got = new Set(), fetch1 = () => { const l = STREET.zh ? 'zh' : 'en'; $$('.turncard').forEach(d => { const u = `stickers/card_${d.dataset.card}_back_${l}.webp`; if (!got.has(u)) { got.add(u); new Image().src = u; } }); }; let close = false;
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); close = true; fetch1(); } }, { rootMargin: '900px 0px' }).observe(ol); STREET.on('lang', () => { if (close) fetch1(); });
+    ol.addEventListener('click', e => { const from = e.target.closest('li'); if (!e.detail || !from || !from.querySelector('[aria-pressed=true]')) return; const r = ol.getBoundingClientRect(), x = e.clientX - r.left + ol.scrollLeft, y = e.clientY - r.top, to = $$('li', ol).find(l => { const a = l.offsetLeft - (ol === l.offsetParent ? 0 : ol.offsetLeft), b = l.offsetTop - (ol === l.offsetParent ? 0 : ol.offsetTop); return x >= a && x < a + l.offsetWidth && y >= b && y < b + l.offsetHeight; }); if (!to || to === from) return; e.stopPropagation(); e.preventDefault(); from.querySelector('button').click(); to.querySelector('button').click(); }, true); }
   STREET.on('lang', () => { if (!window.Foil) return; if (W) { W.destroy(); strip.textContent = ''; } build(); });
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '1400px 0px' }).observe(shop);
   STREET.on('motion', m => { if (window.Foil) Foil.motion = m === 'calm' ? 'calm' : 'full'; });

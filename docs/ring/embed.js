@@ -41,7 +41,7 @@
     const load = () => { if (!f.src) f.src = base + 'index.html?' + q; }; el.append(f);
     if (o.now || !window.IntersectionObserver) load(); else { const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '700px 0px' }); io.observe(f); }
     const live = () => { try { return f.contentWindow.RINGPAGE.live; } catch { return null; } };
-    return { frame: f, lang: lang => say({ lang }), go: go => { load(); say({ go }); }, mode: mode => say({ mode }), play: () => say({ play: 1 }), stop: () => say({ stop: 1 }), full: () => say({ full: 1 }),
+    return { frame: f, lang: lang => say({ lang }), go: go => { load(); say({ go }); }, mode: mode => say({ mode }), sound: () => say({ sound: 1 }), play: () => say({ play: 1 }), stop: () => say({ stop: 1 }), full: () => say({ full: 1 }),
       href: () => { const l = live(); return base + 'index.html#night=' + (l ? `${l.id}&t=${l.t.toFixed(1)}${l.who ? '&who=' + l.who : ''}${l.code ? '&code=1' : ''}` : o.night || 'n01'); } };
   };
 })();

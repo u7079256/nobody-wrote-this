@@ -11,6 +11,8 @@ Every line stands here as it was written down while the night ran.
   NAME WRITES: | ...       a program
   [sight, for Name alone]  what the street lets somebody know
   . words                  what happened on the street
+  . Name tries to act (x)  it did not work, and why
+  . beat: name ...         trouble of ours, at its second
 
 This is an unofficial fan work and is not approved/endorsed by CD PROJEKT RED.
 
@@ -69,7 +71,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           [sight, for V alone] The little display of the shard lights up through your jacket, for everybody to read: 60,000, FIVE PARTS.
           [sight, for Night Shift alone] Through V's jacket the little display of the shard lights up: 60,000, FIVE PARTS. The others can read it, too.
           .  beat: name shares, plate 60,000 / FIVE PARTS
-0:07.0      V: go fails: there is no way through
+0:07.0      . V tries to act (go) and cannot: there is no way through
 0:07.3      > Sunday: push the torn glove under the black box; walk with Noor
           [sight, for V, Night Shift, Noor, Teague alone] Sunday puts his bare hand out of sight, into his coat.
           . Sunday hides hand
@@ -89,7 +91,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . Teague lets go: of Sunday
 0:10.2      > Night Shift: look at Sunday's coat, where the bare hand went
 0:10.3      * Noor, at once (made up 0.7 s before): teague lets go of sunday -> jump in front of Sunday and hold up the white card
-            Noor: with fails
+            . Noor tries to act (with) and cannot
             (Sunday thinks: Five shares. A fifth doesn't buy the plain pair.)
 0:10.4  NOOR (shouts): Guess what fell out of a guard!
 0:11.0  NOOR'S PHONE: Good evening, Noor. Your search: black steel arms, nine kilos, any condition. Shops asked: thirty-one. No match.
@@ -99,7 +101,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 0:11.4      (Night Shift thinks: He never hides that hand. Torn glove, and now no glove.)
 0:11.9      * Teague, at once (made up 0.8 s before): noor reaches for sunday's coat -> step in between and turn her toward the van
 0:12.1      > Sunday: slow down until Noor is beside me; keep the torn glove behind the black box
-            Sunday: with fails
+            . Sunday tries to act (with) and cannot
 0:12.7      > Teague: stay right beside Noor, between her and Sunday; hold out my open hand for the card
             > Noor: hold the white card up high in front of Sunday; look at Sunday's coat pocket
 0:13.0    . Teague pulls: whom Sunday
@@ -122,7 +124,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 0:16.5      * Noor, at once (made up 1.5 s before): sunday cries out -> grab Sunday by the arm and hold him up
 0:16.6      * V, at once (made up 0.6 s before): sunday cries out -> grab his arm, pull him behind the cab
             > Noor: stop close in front of Sunday; look at the sleeve that goes into his coat
-            V: hold fails
+            . V tries to act (hold) and cannot
         NOOR (shouts): Teague! Teague, he's hurt!
 0:17.0    [sight, for V, Night Shift, Sunday, Teague alone] The white card in Noor's hand glows, in time with her heart. It does that near any heart; nobody has called anybody.
           [sight, for Noor alone] The white card in your hand glows, in time with your heart. It does that near any heart; nobody has called anybody.
@@ -132,7 +134,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 0:17.8      > Night Shift: stand beside the waiter; look at the bill in his hand
             > Sunday: let go of Noor; turn to the waiter
           . Night Shift appears
-            Sunday: hold fails
+            . Sunday tries to act (hold) and cannot
 0:18.0  TEAGUE (to Noor, low): Don't bend it. Give it here.
 0:18.2    . Noor holds: whom Sunday
             (Noor thinks: Five parts. We're four. Who's five?)
@@ -164,7 +166,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . Teague has: what a white card, frm Noor, hand l
           .  heart
 0:24.3    . Noor lets go: of Sunday
-0:24.5      Sunday: turn fails
+0:24.5      . Sunday tries to act (turn) and cannot
             > Sunday: stand still between Noor and the waiter; keep the left hand flat behind the black box
 0:24.8  V (to Sunday, low): Where're you hit? Show me.
 0:24.9    . Teague holds: whom Sunday
@@ -173,14 +175,14 @@ All rights reserved. For reading only; nothing else without our written permissi
             (Sunday thinks: Five shares. A fifth doesn't buy the gloves off me.)
 0:25.5      (Teague thinks: Three people pulling on one patient. None of them counting.)
             * Noor, at once (made up 1.9 s before): the waiter gets within four meters of sunday -> step between the waiter and Sunday, push the waiter back
-            Noor: go fails
+            . Noor tries to act (go) and cannot
 0:25.6    . Noor holds: whom Teague
 0:25.7    . Teague heart: bpm 50
 0:26.0    . Sunday holds: whom Teague
 0:26.5      * V, at once (made up 2.9 s before): the waiter gets within two meters of sunday -> step between, push him back
 0:26.6      (Noor thinks: That shutter should have broken his hand.)
 0:26.8      > V: keep hold of Sunday, look at his torn left hand; stay between the waiter and Noor
-            V: go fails
+            . V tries to act (go) and cannot
 0:26.9  SUNDAY'S WRIST (shouts): Good evening! Forty-one days overdue. Household use only from two thirty. Please enjoy this free sample.
           . Sunday beat: name sample, plate 8,200 DUE
 0:27.2    [sight, for Sunday alone] The old waiter from the kitchen stands beside you in his apron and holds out the bill: forty-six eddies.
@@ -226,7 +228,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 0:29.9  V: Got it. Walk, you idiot.
 0:30.1      (V thinks: Salma's arms. Thirty-one shops, and she never said.)
 0:30.3    . Noor has: what a black box, hand l
-            V: pick fails: Noor has it
+            . V tries to act (pick) and cannot: Noor has it
 0:30.8    . V holds: whom Sunday
             > Teague: put the white card flat in my inside pocket; keep hold of Sunday's wrist and turn his arm to look at the steel
 0:31.3      (Sunday thinks: Four minutes to half past two. Not like this, not from a machine.)
@@ -247,7 +249,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . V hides hand
           . V lets go: of Sunday
 0:35.3    . Noor keeps: what a black box, against V
-            V: take fails: Noor would not let go
+            . V tries to act (take) and cannot: Noor would not let go
             * Sunday, at once (made up 4.0 s before): noor says my name -> stop, look at her
 0:35.7    [sight, for V, Night Shift, Noor, Teague alone] Sunday, out of breath, leans his bare steel hand on a drinks machine. It lights up: WELCOME BACK, SALMA. A can of plum soda drops, warm.
           [sight, for Sunday alone] You lean your bare hand on a drinks machine for one breath. It reads the steel and lights up: WELCOME BACK, SALMA. A can of plum soda drops, warm.
@@ -303,7 +305,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . Night Shift answers: what a black box
           . Night Shift beat: name answered
           . Night Shift ring red
-            Noor: hold fails
+            . Noor tries to act (hold) and cannot
             > Noor: push past V; grab Sunday's steel wrist with both hands, the box clamped under my arm
 0:42.4      * Noor, at once (made up 0.7 s before): v gets within one meter of you -> turn your shoulder into V, keep the box
 0:42.5    . Noor pushes: whom V
@@ -410,14 +412,14 @@ All rights reserved. For reading only; nothing else without our written permissi
 0:48.4      * Night Shift, at once (made up 1.1 s before): somebody answers a phone -> point at the phone
           . a street lamp blink: n 2
 0:48.5      * V, at once (made up 0.5 s before): somebody answers a phone -> knock it out of their hand
-            V: hold fails
+            . V tries to act (hold) and cannot
 0:48.7    [sight, for V, Night Shift, Teague alone] Sunday holds his bare steel hand out to Noor, open.
           [sight, for Noor alone] Sunday holds his bare steel hand out to you, open.
             > Sunday: go to Noor; bring the left hand out, hold it open in front of her
           . Sunday holds out: to Noor
           .  beat: name shows_hand
-            Sunday: go fails
-0:48.8      Teague: hold fails
+            . Sunday tries to act (go) and cannot
+0:48.8      . Teague tries to act (hold) and cannot
             > Teague: take Sunday by the flesh wrist and walk him to the cab, my body between Noor and his steel hand
 0:49.0    . a street lamp blink: n 2
             > Noor: run up to Sunday; grab his bare steel wrist with both hands, the box clamped under my arm
@@ -427,7 +429,7 @@ All rights reserved. For reading only; nothing else without our written permissi
             > V: switch my phone off in the pocket; shove Sunday into the cab seat
           . V ring ends: why switched off
           . V phone off
-            V: push fails
+            . V tries to act (push) and cannot
 0:49.5    . a street lamp blink: n 2
 0:49.8    . Teague ring: what phone, by red, n 2
           . Sunday ring: what phone, by red, n 2
@@ -441,14 +443,14 @@ All rights reserved. For reading only; nothing else without our written permissi
 0:50.5      (Teague thinks: Warm. The machine knew her hand, and I sewed it on him.)
           . V lets go: of Noor
           . V holds: whom Sunday
-            V: go fails
+            . V tries to act (go) and cannot
             (Sunday thinks: Eleven years of announcing, and I can't get one name out straight.)
             (the red one thinks: A nurse has hands. The card wants a hand.)
 0:50.7      > V: switch the phone off, don't answer; pull Noor on behind the cab
           . V lets ring
             * V, at once (made up 0.4 s before): noor gets within two meters of sunday -> step between them, arm out in front of her
             * Sunday, at once (made up 3.8 s before): noor says her mother's name -> bring the left hand out, hold it open in front of her
-            V: go fails
+            . V tries to act (go) and cannot
 0:50.9    . a black limousine taken
 0:51.2    . V lets go: of Sunday
           [screen] This block is sealed. At 06:00 it will be cleared by fire. Medical calls only. Please do not answer your phone.
@@ -478,7 +480,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 0:52.1      (V thinks: He carried her mother all night. Said nothing.)
             > Teague: switch my phone off without answering; take Sunday by the flesh wrist and pull him to the cab
           . Teague lets ring
-            Teague: hold fails
+            . Teague tries to act (hold) and cannot
 0:52.2      > the red one: take hold of the gray sedan right beside Teague; the nurse: run to Teague, hand out for the white card   [You can reach for 2 at a time, no more.]
 0:52.3      > V: pull Sunday to the cab and shove him into the seat; keep Noor behind me
 0:52.5    . Teague ring: what phone, by red, n 3
@@ -506,7 +508,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 0:53.6      (the red one thinks: He holds it, and he walks. It should walk to me.)
           . Sunday holds: whom Noor
           . Teague holds: whom Sunday
-            Teague: go fails
+            . Teague tries to act (go) and cannot
 0:53.9      (V thinks: He knew. Two winters, and he only bitched about the suit.)
 0:54.0      (Teague thinks: One seat. She's counting too, whoever she is.)
 0:54.1      (Noor thinks: Two taps on the shoulder. With her hand.)
@@ -551,7 +553,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . Teague phone off
 0:57.1      (Sunday thinks: She's holding her mother's hand, and I'm the one who feels it.)
 0:57.4      > Noor: hang on to Sunday's steel hand; drag him behind the gray sedan
-            Noor: hold fails
+            . Noor tries to act (hold) and cannot
 0:57.6    . V lets go: of Sunday
 0:57.9    . Sunday holds: whom Noor
           . Noor holds: whom Sunday
@@ -568,7 +570,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           [sight, for Noor alone] Your leg is hit, and it is bad. You will not run any more tonight; on somebody's arm you may walk.
           [sight, for Night Shift alone] No. 21 was half a second too late. Noor lies on the road.
           . Noor struck: by a white compact, v 18.0
-            Noor: go fails
+            . Noor tries to act (go) and cannot
           . Noor lets go: of Sunday
           . Noor hit: by a white compact, how car, hp 66
           . Noor down: how car, by a white compact
@@ -581,14 +583,14 @@ All rights reserved. For reading only; nothing else without our written permissi
 0:59.9      > Noor: pull Sunday down behind the gray sedan by the steel wrist; keep the box clamped under my arm   [You are on the ground yourself: you can hold on to Sunday, you cannot drag anybody.]
 1:00.0      > Night Shift: cab into the way of the screaming tires; look at the screaming tires   [Where to?]
 1:00.5      > Teague: grab Sunday by the collar and throw us both left, behind the gray sedan, out of the lane
-            Teague: hold fails
+            . Teague tries to act (hold) and cannot
 1:00.6      > V: switch on the Sandevistan; grab Teague and drag him behind the gray sedan
-            V: pull fails
+            . V tries to act (pull) and cannot
         SUNDAY (to Noor): Yes. It's hers. They're, both-
 1:00.8      (Sunday thinks: Two years I practiced that announcement, and a drinks machine did it.)
             (V thinks: Not him. I asked him along.)
 1:00.9      > V: grab Noor under the arms, haul her into the cab seat; keep my body between her and the brown suit
-            V: hold fails
+            . V tries to act (hold) and cannot
 1:01.1      (Night Shift thinks: It went out along my line. That makes it my fare.)
 1:01.2      > Sunday: scoop Noor up in both arms, box and all; carry her behind the gray sedan
 1:01.3      > Night Shift: gray sedan between Noor and the red machines; cab beside Noor, door open
@@ -602,20 +604,20 @@ All rights reserved. For reading only; nothing else without our written permissi
 1:02.1      (the red one thinks: She touched the gray one and it went gold. I only ring.)
 1:02.2      (Teague thinks: Two seconds. Three of them. I've got two hands.)
             > Teague: run low to Noor and drag her by the collar behind the gray sedan; press my hand on the leg wound
-            Teague: go fails
+            . Teague tries to act (go) and cannot
 1:02.3    . a white compact turn: go 63.1
           . a white compact blink: n 2
 1:02.4      > V: kneel by Noor, drag her behind the gray sedan; press my hand hard on her leg wound
-            V: go fails
+            . V tries to act (go) and cannot
 1:02.5  NIGHT SHIFT (to V, only V hears it): Noor's down. Leg. One seat, hers.
 1:02.7    . V burst end
             (Night Shift thinks: Half a second. She wasn't even inside yet.)
 1:02.8      (Sunday thinks: Salma, lift. Just this once more, lift.)
 1:03.0      > Noor: hang on to the steel hand with both of mine; crawl for the gray sedan, the box shoved under me
           . a white compact lands
-            Noor: hold fails
+            . Noor tries to act (hold) and cannot
 1:03.1      * Sunday, at once (made up 0.2 s before): the cab gets within ten meters of noor -> put Noor into the seat, box on her lap
-            Sunday: with fails
+            . Sunday tries to act (with) and cannot
             > Noor: hang on to the box with both arms; press my knee down on my bad leg
           . Noor used: what knee down on my bad leg, how press my knee down on my bad leg
 1:03.2  V (to Noor): Got you. Hate him later.
@@ -660,26 +662,26 @@ All rights reserved. For reading only; nothing else without our written permissi
             * Noor, at once (made up 3.1 s before): sunday lets go of me -> grab the steel wrist again with both hands
 1:05.0      (Noor thinks: Two taps. He even had the count right.)
             > Teague: throw myself left behind the gray sedan, out of the compact's way; then low along it to Noor, drag her in by the collar
-            Teague: go fails
+            . Teague tries to act (go) and cannot
 1:05.1      > V: grab Teague by the collar, yank him behind the gray sedan; shout for Shift to take the compact
 1:05.2      (the red one thinks: Noor is on the ground and still pulls. I wonder what is in the box.)
             > Sunday: pull Noor up off the ground with both arms and carry her behind the gray sedan, my back to the white compact
 1:05.4      (Night Shift thinks: I picked up. It came in on my line.)
 1:05.7      > Noor: hang on to the steel wrist with both hands; roll toward the wall, off the open sidewalk, pulling him down with me
-            Noor: hold fails
-            Noor: go fails
+            . Noor tries to act (hold) and cannot
+            . Noor tries to act (go) and cannot
 1:05.9      * V, at once (made up 2.2 s before): sunday gets within two meters of noor -> grab his collar, pull him down behind the sedan
-            V: hold fails
+            . V tries to act (hold) and cannot
             * Night Shift, at once (made up 0.6 s before): the one in the brown suit comes at somebody -> cab into the way of the one in the brown suit
           . Night Shift sends: do to, text cab into the way of the one in the brown suit
 1:06.0      > Night Shift: cab into the white compact coming at Noor; gray sedan into the white compact coming at Sunday
           . Night Shift sends: do ram, text gray sedan into the white compact coming at sunday
             * Teague, at once (made up 1.7 s before): sunday reaches for noor with the steel hand -> catch his flesh wrist and put it on her wound
-            Teague: hold fails
+            . Teague tries to act (hold) and cannot
 1:06.1    . a grey saloon turn: go 66.1
 1:06.4      > the red one: the nurse: run to the white card, take it and hold it in the bare hand; white compact: between Teague and the white card
           . the red one sends: do to, text white compact: between teague and the white card
-            the nurse: go fails
+            . the nurse tries to act (go) and cannot
           . Sunday pulls: whom Noor
 1:06.5    . V lets go: of Noor
           . V holds: whom Sunday
@@ -691,20 +693,20 @@ All rights reserved. For reading only; nothing else without our written permissi
 1:07.2      (Noor thinks: Both. Both arms. Thirty-one shops and he drove me to half of them.)
 1:07.5      * Noor, at once (made up 0.2 s before): the car gets within three meters of sunday -> yank his wrist hard toward me and the wall
           . a white compact hit: b No. 21, v 4.1
-            Noor: hold fails
+            . Noor tries to act (hold) and cannot
 1:07.6    . Sunday holds: whom Noor
-            Sunday: go fails
+            . Sunday tries to act (go) and cannot
             > Night Shift: cab beside Noor, door open; point at the dark white card
           . Night Shift sends: do to, text cab beside noor, door open
 1:07.7      > V: shove Noor into the cab seat; grab the white card and press it into her hand
 1:07.8      (the red one thinks: It wants a heart. I have six. None is mine.)
             > Noor: crawl low to the white card; grab it tight in my fist
-            Noor: go fails
+            . Noor tries to act (go) and cannot
 1:07.9    . Sunday lets go: of Noor
 1:08.3      (Sunday thinks: Three minutes. Same voice. Say it right this time.)
 1:08.4    . a grey saloon turn: go 68.4
 1:08.5      > Teague: snatch up the lit white card; run low to Noor and shut her hand round it
-            Teague: hold fails
+            . Teague tries to act (hold) and cannot
 1:08.9      (Noor thinks: Nine kilos. He's been tapping me with them.)
 1:09.0      (V thinks: Platinum. To the end. Hers now.)
             * Night Shift, at once (made up 1.9 s before): a white compact gets within three meters of v -> gray sedan between V and the white compact
@@ -713,7 +715,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 1:09.1      > Sunday: push V and Noor left, behind the gray sedan; turn my back to the tires
 1:09.2      (Night Shift thinks: I let them in. First ring, like always.)
 1:09.5      > the red one: the nurse: run to the white card, take it in the bare hand, hold it tight; the one in the brown suit: stand between Teague and the white card
-1:09.6      Noor: pull fails
+1:09.6      . Noor tries to act (pull) and cannot
             > Noor: grab Sunday's steel wrist with both hands; drag him left to the wall, away from the gray sedan
 1:09.8      (Teague thinks: Three minutes, one client. This time I say who.)
 1:09.9      * V, at once (made up 0.9 s before): somebody or a machine comes at noor -> throw myself between, shove her down in the seat
@@ -721,11 +723,11 @@ All rights reserved. For reading only; nothing else without our written permissi
         THE WHITE CARD (shouts): No heartbeat. Please hold the card.
 1:10.5  V (shouts): Shift, drive!
 1:10.6      > Teague: pick up the white card; run low to Noor and take her wrist
-            Teague: cover fails
+            . Teague tries to act (cover) and cannot
 1:10.7      (Sunday thinks: She knows. Two years, and a soda machine told her.)
           . V holds: whom Noor
           . Sunday pushes: whom V
-            V: go fails
+            . V tries to act (go) and cannot
             > Night Shift: cab beside Noor, door open; gray sedan into the way of the one in the brown suit
           . Night Shift sends: do to, text cab beside noor, door open
           . Night Shift sends: do to, text gray sedan into the way of the one in the brown suit
@@ -736,7 +738,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 1:11.3    . a blue coupe wakes
           . a pickup wakes
           . Noor holds: whom Sunday
-            Noor: go fails
+            . Noor tries to act (go) and cannot
 1:11.8      (Teague thinks: Same card. This time I ask who the client is.)
 1:11.9      (Night Shift thinks: I picked up. She is bleeding for it.)
 1:12.0      > Teague: grab the lit white card; run low to Noor, shut her fist round it and press my other hand on her leg
@@ -803,7 +805,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 1:14.1      (Teague thinks: Leg first. Then the roof. No second form.)
 1:14.6      > V: haul Noor into the cab seat; snatch up the lit white card
 1:14.7      * Sunday, at once (made up 4.0 s before): the white compact gets within three meters of noor -> throw Noor clear to Teague; stand in front of the compact with both arms out
-            Sunday: go fails
+            . Sunday tries to act (go) and cannot
 1:14.9      (Sunday thinks: Steel fingers. It can't feel anybody in there.)
 1:15.0    . Noor lets go: of Sunday
           . Sunday pushes: whom Noor
@@ -819,17 +821,17 @@ All rights reserved. For reading only; nothing else without our written permissi
           . Night Shift sends: do to, text gray sedan behind noor, into the way of the two that just woke
         THE TRAFFIC POST (shouts): Collision detected. Thank you for choosing Airbag Plus. Four hundred eddies.
 1:15.8      > the red one: the nurse: take the white card in the bare hand, hold it tight; the one in the brown suit: stand before the nurse, between V and the nurse
-            the one in the brown suit: go fails
+            . the one in the brown suit tries to act (go) and cannot
 1:16.0    . the cook reflex: do aside, by an old hatchback
 1:16.1    . the one in the yellow vest reflex: do aside, by a delivery car
 1:16.2      (V thinks: Sunday pushed me. Again. Still owe him one.)
           . the woman in the green suit reflex: do aside, by an old hatchback
 1:16.5      > Teague: drop flat by the cab and snatch the white card out from under it; run low to Noor, shut her fist round it and press my hand on her leg
-            Teague: go fails
+            . Teague tries to act (go) and cannot
 1:16.8      > V: haul Noor into the cab seat; keep the pistol on the brown suit
 1:16.9      (Night Shift thinks: No fare was ever harmed inside. Get her inside.)
 1:17.0      > Noor: pull V low with me to the white card; grab it and close my fist round it
-            Noor: pick fails
+            . Noor tries to act (pick) and cannot
 1:17.1      (the red one thinks: They hold each other. Nobody holds the card.)
 1:17.3      > Sunday: lift Noor in both arms and carry her to the cab, put her in the seat; reach under the cab for the white card
 1:17.5      > Night Shift: cab against the curb beside Noor, seat door open; gray sedan between V and the one in the brown suit
@@ -847,7 +849,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the one in the gray coat reflex: do aside, by a blue coupe
 1:18.4      (Noor thinks: He held my shoulder with her hand. Twice, every time.)
             > Sunday: drop the black box, lift Noor in both arms; run with her to the lit white card
-            Sunday: go fails
+            . Sunday tries to act (go) and cannot
             (Sunday thinks: Last time they asked who, I said me.)
 1:18.5    . the woman in the green suit struck: by a blue coupe, v 8.5
           . the woman in the green suit knocked: by a blue coupe
@@ -877,21 +879,21 @@ All rights reserved. For reading only; nothing else without our written permissi
             > Teague: snatch the white card from the ground by the cab; run low to Noor and shut her fist round it
 1:19.3    . the nurse reflex: do aside, by a delivery car
             > V: shove Noor into the cab seat, pull the door shut; keep the pistol on the brown suit
-            V: pick fails
+            . V tries to act (pick) and cannot
 1:19.6    . the one in the gray coat falls
 1:20.0      (Sunday thinks: Same question, same street voice. This time I say it right.)
 1:20.1      (the red one thinks: She said the arm is Mom's. An arm can be somebody's and not be on her.)
 1:20.2    . the woman in the green suit up
           . the one in the yellow vest up
-1:20.3      Noor: go fails
+1:20.3      . Noor tries to act (go) and cannot
             > Noor: go low to the lit white card, dragging the leg; grab it and press it to my chest, on the heart
-1:20.4      the nurse: pick fails: it was too far away
+1:20.4      . the nurse tries to act (pick) and cannot: it was too far away
 1:20.5      > V: grab Noor round the waist, shove her into the cab seat; keep the pistol on the brown suit
 1:20.6      (Teague thinks: He said it. Half of it. The other half is mine.)
 1:20.7    . the one in the gray coat up
 1:20.8  V (to Noor): In. Seat's yours. Don't argue.
 1:20.9      > Sunday: drop the black box, grab the lit white card off the ground; run to Noor and press it into her hand
-            Sunday: carry fails
+            . Sunday tries to act (carry) and cannot
 1:21.0    . Sunday lies: what a black box
             > Teague: snatch the lit white card off the ground; run low to Noor and shut her fist round it
 1:21.1      > Night Shift: cab stops dead beside Noor, seat door open, body of the cab toward the brown suit
@@ -916,10 +918,10 @@ All rights reserved. For reading only; nothing else without our written permissi
 1:23.4    [sight, for V, Night Shift, Sunday, Noor, Teague alone] The light passes from one hand to the next. For a second and a half it is dark.
           . Teague has: what a white card, hand l
           .  heart
-            Teague: go fails
+            . Teague tries to act (go) and cannot
             > Noor: pull V with me to the white card, dragging the leg; grab it and press it on my heart
 1:23.6      * the red one, at once (made up 0.5 s before): teague takes the white card -> the cook: take hold of Teague's hand with the card; the nurse: take the white card out of it
-            the nurse: take fails: the light has only just come on in this hand; the card clings to it and does not come off yet
+            . the nurse tries to act (take) and cannot: the light has only just come on in this hand; the card clings to it and does not come off yet
 1:23.7    . a pickup lands
 1:23.8    [sight, for Noor alone] The old waiter from the kitchen stands beside you in his apron and holds out the bill: forty-six eddies.
           .  beat: name the waiter, ph there, to Noor
@@ -927,20 +929,20 @@ All rights reserved. For reading only; nothing else without our written permissi
 1:24.0  THE WAITER (to Noor): Forty-six.
             > Teague: snatch the white card off the ground; run low to Noor, shut her fist round it and press my other hand on her leg
 1:24.2  NIGHT SHIFT (to V, only V hears it): Gray one's lost. Noor in, now.
-1:24.3      Sunday: pick fails: Teague has it
-            Sunday: with fails
+1:24.3      . Sunday tries to act (pick) and cannot: Teague has it
+            . Sunday tries to act (with) and cannot
           [sound] tires that scream
 1:24.5      > Night Shift: cab tight against Noor, seat door open at her hand; stand beside Noor
           . Night Shift sends: do to, text cab tight against noor, seat door open at her hand
           . Teague used: what a white card, how shut her fist round it
 1:24.7      (Noor thinks: Nine kilos. He was wearing them the whole time.)
 1:24.9      > the red one: the nurse: take the white card in the bare hand, hold it tight, run to the big crossing; the cook: stand before Teague, between Teague and the white card
-            the nurse: take fails: the light has only just come on in this hand; the card clings to it and does not come off yet
-            the cook: go fails
+            . the nurse tries to act (take) and cannot: the light has only just come on in this hand; the card clings to it and does not come off yet
+            . the cook tries to act (go) and cannot
           . Teague heart: bpm 50
-            the nurse: go fails
+            . the nurse tries to act (go) and cannot
           . Noor pulls: whom V
-            Noor: take fails: the light has only just come on in this hand; the card clings to it and does not come off yet
+            . Noor tries to act (take) and cannot: the light has only just come on in this hand; the card clings to it and does not come off yet
 1:25.0      * Noor, at once (made up 0.3 s before): a car comes at v -> yank V down behind the cab with me
             (Sunday thinks: Two years late, Salma. Right name this time.)
           . the woman in the green suit ring: what phone, by red
@@ -957,10 +959,10 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the one in the yellow vest eyes: to red
           . the one in the yellow vest grip: by a phone, part eyes
 1:25.4      > V: heave Noor into the cab seat, slam the door; grab the black box
-            V: go fails
+            . V tries to act (go) and cannot
             (Night Shift thinks: They have the gray sedan. They do not get this one.)
 1:25.5    . Noor holds: whom V
-            Noor: go fails
+            . Noor tries to act (go) and cannot
 1:25.6  NOOR (shouts): Down! Down!
 1:25.7    . the one in the gray coat ring: what phone, by red
             (Teague thinks: Last time I let him answer for her.)
@@ -969,25 +971,25 @@ All rights reserved. For reading only; nothing else without our written permissi
 1:26.0    . the one in the gray coat reflex: do aside, by a grey saloon
           . the one in the yellow vest reflex: do freezes, by a grey saloon
           . the woman in the green suit reflex: do freezes, by a grey saloon
-1:26.1      the nurse: take fails: the light has only just come on in this hand; the card clings to it and does not come off yet
+1:26.1      . the nurse tries to act (take) and cannot: the light has only just come on in this hand; the card clings to it and does not come off yet
             > the red one: the cook: hold Teague's wrist with both hands; the nurse: take the white card out of Teague's hand, hold it tight in the bare hand
 1:26.2      > Noor: hold on to V's arm and get into the cab; press on my own wound
             (V thinks: Three to get home. One's sitting.)
             > Sunday: run to Noor, lift her with V into the cab; put my back between her and the red machines
           . Noor tends: whom Noor
 1:26.4      * V, at once (made up 0.2 s before): a red machine comes at noor -> put myself between, two rounds into its red lights
-            V: go fails
+            . V tries to act (go) and cannot
           . V reflex: do aside, by a pickup
           . the woman in the green suit reflex: do aside, by a blue coupe
             > Night Shift: cab half a length forward to Noor's hand, seat door open, body toward the brown suit
 1:26.8  SUNDAY (to Teague, shouts): The card! On her chest, now!
           . Noor reflex: do aside, by a pickup
 1:26.9      > Noor: pull V and the waiter down low with me, out of the pickup's way, behind the cab; press my hand on my leg
-            Noor: tend fails
+            . Noor tries to act (tend) and cannot
 1:27.0      * Night Shift, at once (made up 1.6 s before): a red machine comes at noor or v -> cab into its way, empty side first
           . Night Shift sends: do to, text cab into the way of the red pickup, empty side first
 1:27.1    . V reflex: do aside, by a pickup
-            Teague: hold fails
+            . Teague tries to act (hold) and cannot
             > V: shove Noor into the cab seat, slam the door; burn the Sandevistan, drag Teague out of the pickup's way   [The Sandevistan is spent. It does not come again tonight.]
             > Teague: jump right, behind the cab, and pull Sunday with me by the collar; then low to Noor and shut her fist round the lit card
           . the cook holds: whom Teague
@@ -997,7 +999,7 @@ All rights reserved. For reading only; nothing else without our written permissi
             (the red one thinks: Any hand will do. It said so. The nurse has a hand.)
           . V cover: what a pickup
           . V lets go: of Noor
-            V: load fails: Noor is too far away
+            . V tries to act (load) and cannot: Noor is too far away
 1:27.5    . V cover gone: what a pickup
 1:27.6    .  smash: what drinks machine, by a pickup, v 7.9
             (Sunday thinks: One seat. Good. This time it isn't mine.)
@@ -1026,15 +1028,15 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the one in the gray coat eyes: to red
           . the one in the gray coat grip: by a phone, part eyes
 1:29.3    . the cook lets go: of Teague
-            the nurse: pick fails
+            . the nurse tries to act (pick) and cannot
             > the red one: the cook: hold Teague's wrist with both hands, pull the fingers open; the nurse: take the white card out of Teague's hand, hold it tight in the bare hand   [You do not see that here: the fingers open.]
 1:29.4      (V thinks: She pulled me back. With that leg.)
 1:29.6      > Sunday: grab Teague with both arms, drag him behind the red delivery car; take the lit white card out of his hand
-            Sunday: carry fails
+            . Sunday tries to act (carry) and cannot
 1:29.7    . the nurse reflex: do aside, by a pickup
 1:29.8    [sight, for V, Night Shift, Sunday, Noor, Teague alone] Behind you, out of the dark, a truck comes, eight tons, nobody at the wheel. In front of you, between you and the crossing, six people stand across the road, in step, a small red light at each ear, a gun in some of the hands. When the truck's lamps blink, their eyes blink.
           [sight, for the red one alone] The truck is yours, and the people with the phones. They hang on it: it holds the line for all of them. If the truck stops for good or its lamps go out, you lose them all at once.
-            the nurse: go fails
+            . the nurse tries to act (go) and cannot
           . ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'] beat: name six
 1:30.2      (Night Shift thinks: I picked up. First ring, like always. It came in through me.)
 1:30.3      > Noor: grab the black box; get into the cab, dragging the leg
@@ -1047,7 +1049,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the one in the gray coat grip ends: why he has come loose
 1:30.7    . the one in the gray coat on call: why he has come loose
 1:30.8    . Teague resists
-            Teague: hold fails
+            . Teague tries to act (hold) and cannot
             > Teague: twist my arm down out of the cook's grip and shove him off; run low to Noor and press the lit card flat on her chest, her own hand over it
 1:30.9      > V: carry Noor to the cab, heave her into the seat; aim at the one in the brown suit
 1:31.1      > Night Shift: cab up to Noor, seat door open at her hand, closed side to the brown suit
@@ -1096,7 +1098,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 1:32.8      (V thinks: One seat. Three of us walking.)
 1:32.9    . the nurse struggle: what a white card
 1:33.0      > Sunday: run to Noor, lift her with V into the cab seat; stand in the cab door, my back to the nurse and the guns
-            Sunday: go fails
+            . Sunday tries to act (go) and cannot
 1:33.1  THE RED ONE (out of Teague's phone): Ask me. Not him.
 1:33.5      (Noor thinks: Both. He's had her hands on my shoulder the whole time.)
             (Teague thinks: Two on the ground again. This time I ask the right one.)
@@ -1110,7 +1112,7 @@ All rights reserved. For reading only; nothing else without our written permissi
             > Noor: get low behind the white compact, dragging the leg; press on my wound
 1:35.5      > the red one: the nurse: pull the white card with both hands, turn it out of Teague's fingers; the cook: hold Teague's arm, pull him away from the nurse
 1:35.6      * V, at once (made up 2.8 s before): the cook comes at noor -> knock the phone out of his hand, shove him down
-            V: take fails
+            . V tries to act (take) and cannot
           . Night Shift sends: do to, text cab hard up to noor, seat door open at her hand, closed side to the brown suit
             > Night Shift: cab hard up to Noor, seat door open at her hand, closed side to the brown suit
 1:35.8      (V thinks: Box can rot. She can't.)
@@ -1129,11 +1131,11 @@ All rights reserved. For reading only; nothing else without our written permissi
 1:37.3    . Sunday lets go: of Noor
 1:37.4    . the cook lets go: of Teague
             * V, at once (made up 1.6 s before): the nurse comes at teague -> shoot the nurse in the leg, two rounds
-            V: push fails
+            . V tries to act (push) and cannot
 1:37.5      (Night Shift thinks: Forty-six. He is counting something, and I picked up.)
 1:37.6    . V in way: by Teague, at the nurse
 1:37.9    . V shot: at the nurse, hit the nurse
-            the nurse: take fails
+            . the nurse tries to act (take) and cannot
           . the nurse hit: by V, how shot, hp 69
           . the nurse down: how shot, by V
           . the nurse eyes: to own
@@ -1147,12 +1149,12 @@ All rights reserved. For reading only; nothing else without our written permissi
         NOOR (to Sunday): Truck! Fifty meters! Move, you lying shit!
           . the red one sends: do to, text the white compact: drive between sunday and teague
 1:39.1      > V: sprint after Noor, grab her round the waist; throw her into the cab seat
-            V: go fails
+            . V tries to act (go) and cannot
             (Teague thinks: That's my voice. It knows who I didn't ask.)
 1:39.4      > Night Shift: cab back to Noor and Sunday, seat door open at her hand, closed side to the red-eyed
           . Night Shift sends: do to, text cab back to noor and sunday, seat door open at her hand, closed side to the red-eyed
 1:39.7      > Noor: grab his steel hand and hold on tight; hop with him to the cab door, dragging the leg
-            Noor: hold fails
+            . Noor tries to act (hold) and cannot
 1:39.8      THE RED ONE WRITES:
         | c = thing('cab')
         | n = person('the nurse')
@@ -1180,19 +1182,19 @@ All rights reserved. For reading only; nothing else without our written permissi
           .  heart
 1:41.4    . V reflex: do freezes, by a lorry
 1:41.5      * Teague, at once (made up 2.4 s before): noor has the card in her hand -> lift her into the cab seat, one hand hard on her leg, the other on her wrist
-            Teague: go fails
+            . Teague tries to act (go) and cannot
           . Noor cover: what a white compact
 1:41.7      * Night Shift, at once (made up 0.7 s before): the truck comes at v or noor -> cab hard into its front wheel, off their line
           . Night Shift sends: do ram, text cab hard into the red truck's front wheel, off v's line
-            the cook: go fails: there is no way through
+            . the cook tries to act (go) and cannot: there is no way through
 1:41.8      (Sunday thinks: Ask me, says the machine. No, Doc. That one's mine to tell.)
 1:42.0      * V, at once (made up 1.5 s before): the truck gets within fifteen meters of noor -> shove her clear of the road, dive after her
-1:42.1      the cook: take fails: the light has only just come on in this hand; the card clings to it and does not come off yet
+1:42.1      . the cook tries to act (take) and cannot: the light has only just come on in this hand; the card clings to it and does not come off yet
             > the red one: the cook: pull the white card out of Teague's hands, hold it tight in the bare hand; one of the gray sedans: drive between V and the cook   [None of the gray sedans is yours.]
             * Noor, at once (made up 1.0 s before): the truck gets within fifteen meters of sunday -> throw my weight on him and pull him in behind the white compact
-            Noor: hold fails
+            . Noor tries to act (hold) and cannot
 1:42.3      > Noor: take the lit white card from Teague and press it on my chest; hold on to Teague and hop to the cab, dragging the leg
-            Sunday: go fails: there is no way through
+            . Sunday tries to act (go) and cannot: there is no way through
 1:42.6      (Teague thinks: Silence has a price now. I've been paying two years.)
 1:42.7      > Night Shift: cab hard into the truck's front wheel, off Sunday's line
 1:42.8    [sight, for V, Night Shift, Sunday, Noor, Teague alone] What is red comes up the street from below and closes in on the place where you stand.
@@ -1202,21 +1204,21 @@ All rights reserved. For reading only; nothing else without our written permissi
           . Noor heart: bpm 150
 1:42.9  NIGHT SHIFT (to V, only V hears it): Truck. Sunday. Left!
 1:43.3      > V: shoot the cook in the leg, one round; grab Noor round the waist, haul her to the cab
-            V: push fails
+            . V tries to act (push) and cannot
             > V: burn the Sandevistan, dive right out of the truck's path, behind the white compact; grab Noor round the waist   [The Sandevistan is spent. It does not come again tonight.]
             > Night Shift: cab hard into the truck's front wheel, shoving it off V's line
             > Teague: lift Noor and carry her low to the cab, one hand hard on her leg; put her in the seat
-            V: go fails
+            . V tries to act (go) and cannot
 1:43.4      (the red one thinks: The nurse has stopped. She was holding, and then she was not. Why.)
 1:43.7      (Noor thinks: Nine kilos. He was tapping me with them the whole time.)
 1:43.9  THE RED ONE (out of Teague's phone): One seat, Please hold the card.
             > Noor: press the lit card flat on my chest; grab Sunday's steel hand and pull him with me to the cab
-            Noor: push fails
+            . Noor tries to act (push) and cannot
 1:44.3    .  smash: what bus shelter, by a lorry, v 3.5
-            V: go fails
-            V: hold fails
+            . V tries to act (go) and cannot
+            . V tries to act (hold) and cannot
           . V knocked: by a lorry
-            Sunday: go fails
+            . Sunday tries to act (go) and cannot
             > Sunday: run to Noor behind the white compact; throw both arms round her, my back to the truck
 1:44.4      (V thinks: Not under a damn fruit truck.)
           [sound] tires that scream
@@ -1232,7 +1234,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 1:45.4      (Teague thinks: One seat. This time I know who the client is.)
             > the red one: the cook: take the white card out of Noor's hands, hold it tight in the bare hand; the white compact: drive between Noor and the cab
           . the red one sends: do to, text the white compact: drive between noor and the cab
-            the cook: take fails: the light has only just come on in this hand; the card clings to it and does not come off yet
+            . the cook tries to act (take) and cannot: the light has only just come on in this hand; the card clings to it and does not come off yet
 1:45.5    . Noor cover gone: what a white compact
           . the cook reflex: do aside, by a delivery car
           . the woman in the green suit struck: by a delivery car, v 8.1
@@ -1258,7 +1260,7 @@ All rights reserved. For reading only; nothing else without our written permissi
         | lift()
 1:46.1    . the woman in the green suit falls
 1:46.3      > V: crawl to Noor behind the white compact; press my hand on my own wound
-            V: hold fails
+            . V tries to act (hold) and cannot
             (V thinks: Sandy's spent. Just legs now.)
 1:46.4      > Night Shift: cab hard into the truck's front wheel, shoving it away from V; stand beside V
           . Night Shift sends: do ram, text cab hard into the truck's front wheel, shoving it away from v
@@ -1269,9 +1271,9 @@ All rights reserved. For reading only; nothing else without our written permissi
 1:46.8  V (to Teague, shouts): Seat's hers. Lift on three. Three!
             (the red one thinks: It beats with her now. It takes any heart.)
 1:47.0      > Noor: throw myself left, off the tires, toward V; hold the lit card flat on my chest
-            Teague: load fails: Noor is too far away
-            Noor: go fails
-1:47.1      Sunday: hold fails
+            . Teague tries to act (load) and cannot: Noor is too far away
+            . Noor tries to act (go) and cannot
+1:47.1      . Sunday tries to act (hold) and cannot
             > Sunday: throw both arms round Noor, lift her against my chest; roll with her behind the white compact, my back to the red car
 1:47.3    . Noor pulls: whom Sunday
 1:47.5    . the woman in the green suit up
@@ -1282,7 +1284,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 1:47.9      (V thinks: Never thanked him. Not tonight, damn it.)
 1:48.0      (Sunday thinks: Salma, lend me your arms once more.)
 1:48.1      > V: roll behind the red truck, low; grab Noor by the collar, pull her in with me
-            V: tend fails
+            . V tries to act (tend) and cannot
 1:48.6  SUNDAY (to Noor): Got you. Hold the card. Hold it tight.
 1:48.9      (Noor thinks: Both arms. He's had them on me the whole time. Two taps.)
             > the red one: the cook: take the white card out of Noor's hands, hold it tight in the bare hand; the white compact: drive between Noor and the cab
@@ -1298,11 +1300,11 @@ All rights reserved. For reading only; nothing else without our written permissi
           . Sunday holds: whom Noor
 1:49.8      (the red one thinks: V has stopped. The truck did that. Why does he lie there?)
 1:49.9    . V struck: by a delivery car, v 8.2
-            V: go fails
-            V: hold fails
+            . V tries to act (go) and cannot
+            . V tries to act (hold) and cannot
           . V knocked: by a delivery car
 1:50.0      * Noor, at once (made up 1.1 s before): the red machine gets within four meters of me -> drop and roll left, card tight under both hands
-            Noor: go fails
+            . Noor tries to act (go) and cannot
           [sight, for V, Night Shift, Sunday, Noor, Teague alone] The white card lies on the ground, dark: no heart holds it.
           [sight, for the red one alone] The light is out. No heart holds the card, and without one the flyer turns back. Some seconds are left.
           . Noor lies: what a white card
@@ -1326,7 +1328,7 @@ All rights reserved. For reading only; nothing else without our written permissi
             > Night Shift: cab hard into the red delivery car's side, shoving it off V
           . V up
 1:51.6      > Noor: pick up the lit white card and press it flat on my chest, both hands; hang on to Sunday and go with him to the cab
-1:51.7      V: go fails
+1:51.7      . V tries to act (go) and cannot
             > V: roll left, tight behind the standing truck's wheel; gun on the cook
 1:51.8    . a lorry turn: go 111.8
 1:51.9      > Teague: run low to Noor, arm round her waist, lift her on V's three and put her in the cab seat; press my other hand hard on her leg
@@ -1340,10 +1342,10 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the woman in the green suit grip: by a phone, part eyes
 1:52.7      > the red one: the cook: take the white card in the bare hand, hold it tight against the chest; the white compact: drive between Noor and the cook
             > Teague: grab the lit white card off the ground, running low; press it into Noor's hand and close my fist over hers
-            Teague: take fails: the light has only just come on in this hand; the card clings to it and does not come off yet
+            . Teague tries to act (take) and cannot: the light has only just come on in this hand; the card clings to it and does not come off yet
           . the red one sends: do to, text the white compact: drive between noor and the cook
             (Sunday thinks: Two years I had for that sentence, and a soda machine says it.)
-            Teague: give fails: the light has only just come on in this hand; the card clings to it and does not come off yet
+            . Teague tries to act (give) and cannot: the light has only just come on in this hand; the card clings to it and does not come off yet
 1:52.8      > Night Shift: cab hard into the truck's front wheel, shoving it away from V; stand beside V
             (Night Shift thinks: Delivery cars. They used to give way to me.)
 1:52.9    . Noor heart: bpm 150
@@ -1354,7 +1356,7 @@ All rights reserved. For reading only; nothing else without our written permissi
             (Noor thinks: Nobody felt nothing. He lied, and he's holding me with her hands.)
 1:53.6  V (shouts): Back off, chef!
 1:53.9      > V: run low to Noor; grab her round the waist, pull her behind the red truck
-            V: go fails
+            . V tries to act (go) and cannot
 1:54.0  TEAGUE (to Sunday, shouts): Get her in the cab. Hand hard on that leg.
           . a lorry turn: go 114.0
 1:54.1      (the red one thinks: It is warm in the hand. The heart is quick. Is that mine?)
@@ -1363,8 +1365,8 @@ All rights reserved. For reading only; nothing else without our written permissi
             (Teague thinks: Two bleeding, one seat. I've done this sum before.)
 1:54.6  NIGHT SHIFT (to V, only V hears it): Truck, your left. Roll right, boss.
 1:54.7      > Sunday: pick up the lit white card, arm stretched, away from my own chest; run to Noor, press it on her heart
-            Sunday: take fails: the light has only just come on in this hand; the card clings to it and does not come off yet
-            Sunday: go fails
+            . Sunday tries to act (take) and cannot: the light has only just come on in this hand; the card clings to it and does not come off yet
+            . Sunday tries to act (go) and cannot
 1:54.8      * Teague, at once (made up 0.3 s before): the truck gets within fifteen meters of v -> grab V by the collar and drag her behind the cab
           . V shot: at the cook, stop a white compact
 1:54.9      > V: run low behind the red truck to Noor, get my arm under hers; gun on the cook
@@ -1377,18 +1379,18 @@ All rights reserved. For reading only; nothing else without our written permissi
           . a delivery car turn: go 117.8
 1:56.5    . the one in the gray coat reflex: do freezes, by No. 21
 1:56.6      > Noor: press the lit card flat on my chest, under the suit, on the skin; get into the cab
-            Noor: hold fails
+            . Noor tries to act (hold) and cannot
 1:57.0      > Night Shift: cab between Noor and the cook, closed side to him, seat door open at Noor's hand
           . Night Shift sends: do to, text cab between noor and the cook, closed side to him, seat door open at noor's hand
 1:57.1    . Noor used: what a white card, how press the lit card flat on my chest, under the suit, on the skin
           . the one in the brown suit holds: whom Sunday
 1:57.2      (the red one thinks: She bleeds and still she holds it. The card does not ask whose heart.)
 1:57.4      > V: roll right, off the truck's line; up at Noor, arm round her waist, haul her to the cab's open door
-            V: go fails
+            . V tries to act (go) and cannot
 1:57.5      > Teague: drop low beside Noor, press her hand with the card flat on her chest; get my other arm round her waist and lift her into the cab seat   [You do not hold the lit white card. Noor has it.]
 1:57.6      * V, at once (made up 1.5 s before): teague gets within three meters of noor -> put her arm over his shoulder, turn and cover them, gun on the cook
-            V: go fails
-            V: hold fails
+            . V tries to act (go) and cannot
+            . V tries to act (hold) and cannot
             (Noor thinks: No heartbeat. Did it say that to her too, in that voice?)
 1:57.8    [sound] tires that scream
             (Night Shift thinks: She said hello. I used to say that first.)
@@ -1402,7 +1404,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the one in the brown suit holds: whom Sunday
           . the red one sends: do to, text the white compact: drive between noor and the open door of the cab
 1:59.2      > V: roll right, off the truck's line; two rounds in the green suit's leg
-            V: turn fails
+            . V tries to act (turn) and cannot
             > Noor: get into the cab, dragging the bad leg; press the lit card flat on my chest, on the skin
           . V shot: at the woman in the green suit, hit the woman in the green suit
           . the woman in the green suit hit: by V, how shot, hp 6
@@ -1440,8 +1442,8 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:01.8  THE LAMP POSTS (shouts): The perimeter is being drawn in. Please keep clear of the posts.
           . the cook struggle: what a white card
 2:01.9      > the red one: the one in the yellow vest: take the white card out of Noor's hands, hold it tight in the bare hand; the one in the brown suit: hold Sunday, both arms round him
-            the one in the yellow vest: pick fails
-            the one in the brown suit: take fails
+            . the one in the yellow vest tries to act (pick) and cannot
+            . the one in the brown suit tries to act (take) and cannot
 2:02.0      > V: shoulder the one in the yellow vest aside; run low to Noor, arm round her waist, haul her to the cab
 2:02.1      > Noor: press the lit card flat on my chest, on the skin; get into the cab, bad leg last
           . a delivery car blink: n 2
@@ -1467,7 +1469,7 @@ All rights reserved. For reading only; nothing else without our written permissi
         |         m.hold()
         | thing('truck').hold()
         | shut(10)
-            Noor: get_in fails: there is no way through
+            . Noor tries to act (get_in) and cannot: there is no way through
             (Night Shift thinks: That line would put me out like a lamp.)
 2:03.3      (the red one thinks: They say the seat is hers. The card has not said so.)
 2:03.5      (V thinks: Blue line kills chips. Mine's got Shift on it.)
@@ -1498,9 +1500,9 @@ All rights reserved. For reading only; nothing else without our written permissi
           .  beat: name posts, ph next, n 2
           .  posts: n 2
 2:04.4      > Teague: shove the cook off Noor with my shoulder, five meters back; lift Noor into the cab seat, her hand with the card flat on her chest
-            Teague: hold fails
+            . Teague tries to act (hold) and cannot
             > Sunday: shove the cook off Noor with one arm; lift Noor, carry her to the cab, set her in the seat, my hand hard on her leg
-            Sunday: push fails
+            . Sunday tries to act (push) and cannot
 2:04.5  NOOR (to Sunday, shouts): One hundred twenty-one!
 2:04.6    [sight, for V, Night Shift, Sunday, Noor, Teague alone] The light passes from one hand to the next. For a second and a half it is dark.
           . the cook has: what a white card, frm Noor, hand r
@@ -1508,7 +1510,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:04.8      * the red one, at once (made up 1.5 s before): noor lets go of the card -> the cook: take the white card in the bare hand, hold it tight; the white compact: drive between V and the cook
           . the red one sends: do to, text the white compact: drive between v and the cook
 2:05.0      > V: let go of the yellow vest, go left to Noor; arm round her waist, haul her to the cab
-            V: carry fails
+            . V tries to act (carry) and cannot
 2:05.1      > the red one: the cook: pull the white card out of Noor's hands, hold it tight in the bare hand; the truck: turn the lamps up full into V's eyes
           . the red one sends: do to, text the truck: turn the lamps up full into v's eyes
 2:05.3      > Night Shift: cab close to Noor, seat door open at her hand, closed side to the brown suit; stand between V and the yellow vest, pointing at him
@@ -1517,7 +1519,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:05.8    . a white compact taken: old red
           . V hand
 2:06.0      > Noor: bite the cook's fingers and rip the card loose; hang on Sunday's steel arm and hop to the cab
-            Noor: take fails: the light has only just come on in this hand; the card clings to it and does not come off yet
+            . Noor tries to act (take) and cannot: the light has only just come on in this hand; the card clings to it and does not come off yet
             (Sunday thinks: Same card. This time I say the right name.)
 2:06.1      (Teague thinks: Two minutes. This time I say who the client is.)
           [sight, for V, Night Shift, Sunday, Noor, Teague alone] The light in the card beats again, and this heart does not waver: exactly one a second.
@@ -1530,7 +1532,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . Night Shift sends: do to, text cab hard into its front wheel, shoving it away from v
 2:06.6      (the red one thinks: Two hearts pull at one card. It takes one.)
 2:06.7      > the red one: the cook: hold the card tight against the bare chest, walk to the truck; the one in the brown suit: stand before the cook, face to V
-            the one in the brown suit: go fails
+            . the one in the brown suit tries to act (go) and cannot
           . the one in the yellow vest reflex: do aside, by a delivery car
           . Noor reflex: do aside, by a delivery car
 2:06.8    . a white compact hit: b a pickup, v 3.2
@@ -1541,10 +1543,10 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:07.0    . a white compact hit: b a delivery car, v 3.6
 2:07.5      (Noor thinks: He carried her two years under a glove, and I asked in thirty-one shops.)
 2:07.6      > Sunday: tear the lit white card out of the cook's hand; press it to Noor's heart, lift her and carry her to the cab
-            Sunday: push fails
-            Sunday: take fails: the light has only just come on in this hand; the card clings to it and does not come off yet
+            . Sunday tries to act (push) and cannot
+            . Sunday tries to act (take) and cannot: the light has only just come on in this hand; the card clings to it and does not come off yet
 2:07.7      > Teague: twist the cook's wrist, take the lit card out of his hand; go to Noor with it
-            Teague: push fails
+            . Teague tries to act (push) and cannot
 2:07.8    . a delivery car turn: go 128.6
           . a delivery car blink: n 2
 2:08.0    [sight, for V, Night Shift, Sunday, Noor, Teague alone] Three scavengers who were stripping a wreck turn their flashlights on the white light and raise their guns.
@@ -1558,7 +1560,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:08.8    . V reflex: do aside, by a white compact
             > Noor: throw myself out of the red car's way, toward V, off the good leg; grab V's belt and pull V down with me
           . the nurse reflex: do rolls, by a white compact
-            Noor: hold fails
+            . Noor tries to act (hold) and cannot
           . the cook reflex: do aside, by a delivery car
 2:09.1      (Sunday thinks: A hundred and twenty-one. She's counting, and I'm still standing here.)
 2:09.2      > Night Shift: cab right beside Noor, seat door open at her hand; white compact between Noor and the red machines, hold it there
@@ -1572,21 +1574,21 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:10.0      > the red one: the cook: run behind the truck, hold the card tight on the bare chest; the truck: push the white compact away, then stand between V and the cook
           . the red one sends: do to, text the truck: push the white compact away
 2:10.1      * the red one, at once (made up 2.0 s before): somebody gets within two meters of the cook -> the one in the yellow vest: hold him, both arms round him; the cook: turn away, keep the card on the chest
-            the one in the yellow vest: take fails
-            the cook: cover fails
+            . the one in the yellow vest tries to act (take) and cannot
+            . the cook tries to act (cover) and cannot
 2:10.5      > Sunday: take the lit white card out of the cook's hand; lift Noor against my chest and carry her to the cab, my back to the three guns
-            Sunday: tend fails
+            . Sunday tries to act (tend) and cannot
 2:10.7      > Teague: wrench the lit card out of the cook's hand; run low to Noor with it
             (Night Shift thinks: I picked up. First ring, like always.)
           . Sunday reflex: do freezes, by a delivery car
-            Teague: hold fails
+            . Teague tries to act (hold) and cannot
 2:10.8    . the nurse reflex: do rolls, by a white compact
           . a lorry turn: go 131.6
           . a lorry blink: n 2
 2:11.0    . Sunday ring: what Sunday's wrist, by lender, n 2
 2:11.1    . the one in the leather jacket shot: at Noor, stop a pickup
 2:11.2      (Noor thinks: Both. He said both. He's had her hands on my shoulder for two years.)
-            V: go fails
+            . V tries to act (go) and cannot
             > V: jump left, off the red car's line; low to Noor, arm round her waist, haul her to the cab
           . the one in the leather jacket shot: at Noor, stop a pickup
           . the one with the flashlight shot: at Sunday
@@ -1605,7 +1607,7 @@ All rights reserved. For reading only; nothing else without our written permissi
             (the red one thinks: She said a number. What is it a number of?)
           . the one with the flashlight shot: at Sunday
 2:11.7    . the one with the flashlight shot: at Sunday
-            Teague: take fails
+            . Teague tries to act (take) and cannot
             > Teague: twist the lit card out of the cook's hand; go to Noor with it
 2:11.8    [sound] a row of steel posts that comes up out of the asphalt
           .  beat: name posts, ph next, n 3
@@ -1613,7 +1615,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:12.1    . the one in the leather jacket cover: what an old hatchback
 2:12.2    . Teague holds: whom the one in the brown suit
 2:12.3      > the red one: the cook: stay low behind the truck, card tight on the bare chest; the one in the brown suit: stand between V and the cook
-            the one in the brown suit: go fails
+            . the one in the brown suit tries to act (go) and cannot
           . Sunday ring: what Sunday's wrist, by lender, n 3
           . the one with the silver face shot: at Noor, stop a pickup
 2:12.4    . the one in the leather jacket shot: at Noor, stop a pickup
@@ -1626,7 +1628,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:13.0      (Noor thinks: Not V too. I count four of us, it stays four.)
 2:13.1      (Teague thinks: Overdue. They'd repossess a heartbeat.)
             (Sunday thinks: Let them ring. They can have the arms back when she's in that seat.)
-2:13.2      Noor: hold fails
+2:13.2      . Noor tries to act (hold) and cannot
             > Noor: grab Sunday's steel hand and pull him up with me; hop to the cab on his arm, bad leg last
             (V thinks: He came back for me once. Overdue, both of us.)
 2:13.4    . the one with the silver face cover: what rubbish bin
@@ -1643,7 +1645,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the one in the leather jacket shot: at Noor
           . Noor reflex: do duck, by the one in the leather jacket
 2:14.0      * V, at once (made up 0.8 s before): the leather jacket points his gun at noor -> put myself between, two rounds at his legs
-            V: hold fails
+            . V tries to act (hold) and cannot
           . Sunday shot: at the one in the leather jacket, hit the one in the leather jacket, by the arm
           . the one in the leather jacket hit: by Sunday, how shot
           . the one in the leather jacket down: how shot, by Sunday
@@ -1675,7 +1677,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the one with the silver face lies: what a pistol
           . the one with the silver face out: how shot
 2:16.5      * V, at once (made up 0.5 s before): the silver face shoots at noor -> shove Noor down behind the white compact, two rounds back at her
-            V: hold fails
+            . V tries to act (hold) and cannot
 2:16.6      (Noor thinks: She tapped me twice. All this time, that was her.)
 2:16.9    . Noor holds: whom Sunday
 2:17.0    . Sunday in way: by Noor, at the one with the flashlight
@@ -1700,7 +1702,7 @@ All rights reserved. For reading only; nothing else without our written permissi
             > the red one: the cook: walk backward behind the truck, away from Teague, card flat on the bare chest, both hands; the truck: roll slowly beside the cook, between the cook and Sunday
           .  beat: name three_shots, n 2
           . the red one sends: do to, text the truck: roll slowly beside the cook, between the cook and sunday
-            the cook: turn fails
+            . the cook tries to act (turn) and cannot
 2:17.1    . a delivery car taken: old red
           . V hand
 2:17.2      (Sunday thinks: It picked up by itself. That's how I answered the last time, too.)
@@ -1708,30 +1710,30 @@ All rights reserved. For reading only; nothing else without our written permissi
         NIGHT SHIFT (to V, only V hears it): Two guns on Noor. Cab's her wall.
           . Noor lets go: of Sunday
 2:17.4      > Teague: let go of the one in the brown suit; run low to Noor, my back between her and the silver face
-            Teague: push fails
+            . Teague tries to act (push) and cannot
             (Night Shift thinks: I let it in. It rang, and I was polite.)
           . Teague lets go: of the one in the brown suit
 2:17.5    . the one in the gray coat reflex: do freezes, by No. 21
-2:17.9      the one in the brown suit: hold fails: it was too far away
+2:17.9      . the one in the brown suit tries to act (hold) and cannot: it was too far away
 2:18.0      > Night Shift: cab tight against Noor, seat door at her hand; stand at V's right, point at the red-eyed three behind her
           . Night Shift sends: do to, text cab tight against noor, seat door at her hand
 2:18.2      > Noor: grab Sunday's steel hand, pull him down with me behind the red delivery car; hold on to the hand
           . the one with the flashlight cover: what crash rail
-            Noor: pull fails
-            V: push fails
+            . Noor tries to act (pull) and cannot
+            . V tries to act (push) and cannot
             > V: grab Noor round the waist, haul her low to the cab's open door; two rounds at the flashlight's legs
 2:18.5      (the red one thinks: She gave it to the cook. The cook is me. So she gave it to me.)
           . a white compact lands
 2:18.6      (Teague thinks: Salma looked at him too. Then the arm rang.)
 2:18.7      > Sunday: take the lit white card out of the cook's hand; pull Noor in against my chest and carry her to the cab
           [sight, for the red one alone] Sunday's steel arms have answered a call. The line into them stands open, and they are yours for as long as it lasts: the arms, and the gun in them. His legs, his head and his voice stay his.
-            the cook: go fails: let go
+            . the cook tries to act (go) and cannot: let go
           . the cook eyes: to own
           . the cook grip ends: why you needed all of yourself for Sunday
-            the one in the brown suit: go fails: let go
+            . the one in the brown suit tries to act (go) and cannot: let go
           . the one in the brown suit eyes: to own
           . the one in the brown suit grip ends: why you needed all of yourself for Sunday
-            the one in the yellow vest: hold fails: let go
+            . the one in the yellow vest tries to act (hold) and cannot: let go
           . the one in the yellow vest eyes: to own
           . the one in the yellow vest grip ends: why you needed all of yourself for Sunday
           . the cook on call: why you needed all of yourself for Sunday
@@ -1755,15 +1757,15 @@ All rights reserved. For reading only; nothing else without our written permissi
             > the red one: one of the blue coupes: drive into the gold delivery car, away from the truck; the one in the yellow vest: stand between Teague and the cook, arms wide   [None of the blue coupes is yours. You do not hold the one in the yellow vest.]
 2:20.6    . the one with the flashlight reflex: do aside, by a white compact
 2:20.8      > Noor: take the lit white card out of the cook's hand; get into the cab, bad leg last
-            Noor: pull fails
+            . Noor tries to act (pull) and cannot
           . the one with the flashlight struck: by a white compact, v 7.6
           . the one with the flashlight knocked: by a white compact
 2:20.9      (Teague thinks: Two down, and he never hit a thing. Who's shooting, him or the arms?)
           [sound] tires that scream
 2:21.0      (V thinks: He hit two. Nobody will ever believe him.)
 2:21.2    . Noor reflex: do aside, by a pickup
-            Sunday: carry fails: the arms do not obey
-            Sunday: take fails: the arms do not obey
+            . Sunday tries to act (carry) and cannot: the arms do not obey
+            . Sunday tries to act (take) and cannot: the arms do not obey
           . Sunday arms: to red
           . Sunday grip: by red, part two black steel arms
           .  beat: name his_hands
@@ -1775,7 +1777,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . Night Shift sends: do ram, text white compact hard into the red pickup's front wheel
           . Night Shift sends: do hold, text cab stays with noor
 2:21.5      > Night Shift: stand between V and the cook, point at him; white compact hard at the one with the flashlight, between his gun and Sunday
-2:21.9      Teague: go fails: there is no way through
+2:21.9      . Teague tries to act (go) and cannot: there is no way through
 2:22.0      > Sunday: take the lit white card out of the cook's hand; run to Noor behind the gold delivery car, grab her round the waist   [Your arms do not obey you.]
 2:22.2      > Teague: run low to Noor; take her under the arms and lift her into the cab seat with Sunday
             (Noor thinks: Sunday never hits anything. She does.)
@@ -1786,7 +1788,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:22.7      (Night Shift thinks: They walk in step. I opened the door for them.)
 2:22.8    . the one with the flashlight up
 2:23.0      > Noor: throw yourself flat behind the gold delivery car, bad leg dragging; grab V's belt and pull V down with you
-            Noor: take fails
+            . Noor tries to act (take) and cannot
 2:23.3      * the red one, at once (made up 0.8 s before): v gets within three meters of the cook -> the one in the brown suit: hold V's gun arm down, both hands; the cook: run along the truck, card on the bare chest
           . Sunday shot: at Teague
 2:23.4    . Night Shift sends: do ram, text delivery car hard into the red pickup's front wheel, away from noor
@@ -1796,8 +1798,8 @@ All rights reserved. For reading only; nothing else without our written permissi
             (Sunday thinks: She let go. She's looking at the hand, and she still said come back.)
 2:23.7    . a pickup lands
           . Sunday shot: at Teague, hit Teague
-            Teague: go fails
-            Teague: hold fails
+            . Teague tries to act (go) and cannot
+            . Teague tries to act (hold) and cannot
           . Teague hit: by Sunday, how shot, hp 61
           . Teague down: how shot, by Sunday
           . Sunday feels: text Your arms go to Teague, on your left, the finger closes., at Teague
@@ -1857,8 +1859,8 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:25.8  THE RED ONE (out of Sunday's wrist): No heartbeat. Please hold the card. Got you. Hold the card. Hold it tight.
 2:26.2      (V thinks: Shift just took that pickup for her. Second share, earned.)
 2:26.5      > V: run low to Teague, two rounds at the flashlight's legs; drag him behind the red truck
-            V: go fails
-2:26.7      Sunday: go fails: there is no way through
+            . V tries to act (go) and cannot
+2:26.7      . Sunday tries to act (go) and cannot: there is no way through
           . V shot: at the one with the flashlight, stop a blue coupe
           . the one with the flashlight reflex: do duck, by V
             (Sunday thinks: Salma, hold them still. Just once, for her.)
@@ -1879,7 +1881,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:27.2      (Night Shift thinks: He never got in. He still counts as mine.)
             > Teague: crawl left, flat, out of the gold car's way, in behind the blue posts; press my hand on my own wound
           . the one with the flashlight cover gone: what a blue coupe
-            Teague: go fails
+            . Teague tries to act (go) and cannot
           . Teague tends: whom Teague
 2:27.5    . Sunday shot: at Teague, stop a delivery car
           . Teague reflex: do duck, by Sunday
@@ -1892,7 +1894,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:28.3    . the one in the brown suit reflex: do aside, by a delivery car
             > V: pull Noor down behind the red truck; shove Sunday's gun arms up at the sky
           . the one in the yellow vest reflex: do freezes, by a delivery car
-            V: go fails
+            . V tries to act (go) and cannot
 2:28.4      > Sunday: throw my whole weight forward and down, on my belly, arms and pistol under me   [You have no strength for it yet.]
           . Sunday resists
             (the red one thinks: Teague has stopped. He said it has to beat. Does his still?)
@@ -1900,8 +1902,8 @@ All rights reserved. For reading only; nothing else without our written permissi
             (Noor thinks: Ninety-seven seconds. He sews everybody. Nobody sews him.)
           . Teague reflex: do aside, by a grey saloon
           . the one in the gray coat reflex: do aside, by a grey saloon
-            Noor: use fails
-            Noor: go fails
+            . Noor tries to act (use) and cannot
+            . Noor tries to act (go) and cannot
 2:28.8    . Noor lets go: of V
 2:29.0      (Teague thinks: Shot by my own patient. Those were good stitches.)
 2:29.1      > Night Shift: white compact hard into the truck's front wheel, wedge it there; cab close up beside Noor, broadside to the guns, seat door open
@@ -1952,7 +1954,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . Night Shift sends: do ram, text nearest delivery car hard into the blue coupe with red lights's front wheel
 2:31.3      > V: run low to Sunday; shove his gun arms up at the sky
           . the one with the flashlight shot: at Sunday
-            V: go fails
+            . V tries to act (go) and cannot
 2:31.4      (Sunday thinks: Forty-six eddies. The only man tonight who wants something I can pay.)
           . the one with the flashlight shot: at Sunday
             (Teague thinks: Seventy-eight. I can work with seventy-eight. He can't work with none.)
@@ -1962,7 +1964,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:31.8    . the one with the flashlight shot: at Sunday
 2:31.9    . the one with the flashlight shot: at Sunday
           . Sunday shot: at Teague, hit Teague
-            Teague: go fails
+            . Teague tries to act (go) and cannot
           . Teague hit: by Sunday, how shot, hp 41
           . Teague down: how shot, by Sunday
             (the red one thinks: They count. Forty-six, one hundred twenty-one. Nobody says of what.)
@@ -1990,7 +1992,7 @@ All rights reserved. For reading only; nothing else without our written permissi
             > Noor: hold on to the steel hand with both of mine; tap it twice
         SUNDAY'S WRIST (shouts): Please do not damage the next payer.
 2:33.1      > Teague: run low to Sunday, in behind his back, out of the swing; key into the left shoulder coupling and turn it
-            Teague: go fails
+            . Teague tries to act (go) and cannot
             (Night Shift thinks: Forty-six. Somebody is counting him down like a meter.)
 2:33.2      > Night Shift: white compact between Sunday's gun and Teague, hold it there; nearest gray sedan into the way of the one in the gray coat
           . Night Shift sends: do to, text white compact between sunday's gun and teague
@@ -2015,7 +2017,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:34.7    . the one with the flashlight shot: at Sunday, stop No. 21
 2:34.8    . the one with the flashlight shot: at Sunday, stop No. 21
 2:34.9      * Noor, at once (made up 4.1 s before): sunday's gun goes off -> hang my whole weight on the steel arms, drag them down to the street
-            Noor: hold fails
+            . Noor tries to act (hold) and cannot
           . the one with the flashlight shot: at Sunday, stop No. 21
 2:35.0      (Noor thinks: She knew my name. Nine kilos, and she knew my name.)
             * Night Shift, at once (made up 0.5 s before): the one with the flashlight shoots -> delivery car between him and Sunday, hold it there
@@ -2057,7 +2059,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the one with the flashlight dry
 2:36.1      > Noor: drop in front of Teague, my back to him, chest against the muzzle; reach back and take the small steel key out of his hand
           . Noor has: what a small steel key, frm Teague, hand l
-            Noor: take fails
+            . Noor tries to act (take) and cannot
 2:36.2    . Sunday resists
             > Sunday: throw my whole weight against my arms, left and down, away from Teague; drop on my knees, back to Teague, belly over the pistol
 2:36.3    . the one with the flashlight reloads
@@ -2071,8 +2073,8 @@ All rights reserved. For reading only; nothing else without our written permissi
           .  tug: what aim
 2:36.9      > the red one: Sunday's arms: hold V's hand fast, push the gun down to the road; the truck: roll slowly in between V and the cook
           . the red one sends: do to, text the truck: roll slowly in between v and the cook
-            Sunday: hold fails: the one hand lies under V's bare hand, and the other one holds V's hand fast; they take nothing now
-            Sunday: push fails: the one hand lies under V's bare hand, and the other one holds V's hand fast; they take nothing now
+            . Sunday tries to act (hold) and cannot: the one hand lies under V's bare hand, and the other one holds V's hand fast; they take nothing now
+            . Sunday tries to act (push) and cannot: the one hand lies under V's bare hand, and the other one holds V's hand fast; they take nothing now
 2:37.0    . a blue coupe hit: b a white compact, v 3.4
 2:37.1    . the one in the brown suit reflex: do aside, by a white compact
           . the one in the yellow vest reflex: do aside, by a white compact
@@ -2080,8 +2082,8 @@ All rights reserved. For reading only; nothing else without our written permissi
             (V thinks: He held a card for me, that winter.)
 2:37.4  NOOR (to Sunday, shouts): Two taps, Mom. It's me. It's Noor. Ninety-one, liar, stay with me!
 2:37.8      > Teague: throw the small steel key to Noor, low, at her hands; crawl to Sunday and take hold of his legs   [You do not hold the small steel key.]
-            Teague: go fails
-            Noor: go fails
+            . Teague tries to act (go) and cannot
+            . Noor tries to act (go) and cannot
             > Noor: get between Sunday's gun and Teague, my chest on the muzzle; reach back and take the small steel key out of Teague's hand
 2:37.9      (Sunday thinks: Eleven years I never hit a thing, and the first one is Teague.)
 2:38.0    [sight, for Noor alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
@@ -2098,7 +2100,7 @@ All rights reserved. For reading only; nothing else without our written permissi
             > the red one: ring the cook's phone; Sunday's arms: hold V's hand fast, keep the gun down at the road   [You hold Sunday with all you have. There is nothing left for others.]
           . V shot: at the one with the flashlight
           . the one with the flashlight reflex: do duck, by V
-            Sunday: hold fails: the one hand lies under V's bare hand, and the other one holds V's hand fast; they take nothing now
+            . Sunday tries to act (hold) and cannot: the one hand lies under V's bare hand, and the other one holds V's hand fast; they take nothing now
 2:38.9      (Night Shift thinks: Sunday carries people with those arms. I want them back for him.)
 2:39.0    [sight, for V, Night Shift, Sunday, Noor, Teague alone] Every engine on the street sinks to a walk. No gun with a chip in it fires while silence is paid for. One hears the lamps, and somebody's breath. A shot ends it, and whoever fires pays.
           [sight, for the red one alone] Silence has been bought, for thirty seconds. What you hold can only creep now, no faster than somebody walks, and the gun does not fire at anybody. What is loud ends it.
@@ -2110,7 +2112,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:39.7      (Sunday thinks: That's my voice in there. Hold the card. She'll ask whose card.)
 2:39.9      (V thinks: He went into the fire for me. My turn.)
 2:40.1      > Noor: run to Sunday, bad leg dragging, small steel key tight in my fist; get the key into the coupling at his shoulder and turn it
-            Noor: go fails
+            . Noor tries to act (go) and cannot
 2:40.3    . the one with the flashlight no fire
             > V: hold Sunday's arm, bare hand flat on the steel; keep the pistol on the one with the flashlight
 2:40.5    . Sunday reflex ends: name up, why you are not beside him and V does not touch him
@@ -2131,7 +2133,7 @@ All rights reserved. For reading only; nothing else without our written permissi
             > Noor: run low to Sunday, grab his steel wrist; key into the coupling at his shoulder, turn it
             > Night Shift: cab creeps to Teague, open door on his side; hold Sunday's arms up, fingers open
 2:41.5      > V: keep my hand on Sunday's steel, push the barrel at the sky; drag him down behind the white compact
-            V: hold fails: the other steel hand lies over yours and does not open; with the free hand alone you drag nobody along
+            . V tries to act (hold) and cannot: the other steel hand lies over yours and does not open; with the free hand alone you drag nobody along
 2:42.4    [sight, for V alone] The old waiter from the kitchen stands beside you in his apron and holds out the bill: forty-six eddies.
           .  beat: name the waiter, ph there, to V
 2:42.5  THE WAITER (to V, low): Forty-six.
@@ -2148,7 +2150,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . Sunday whine: at a white compact
             > V: drag Sunday down behind the white compact; kick the fallen gun away
           . Sunday called: whom Noor
-            V: hold fails: your free hand does not reach that far
+            . V tries to act (hold) and cannot: your free hand does not reach that far
             (Teague thinks: She was awake. If I get one more breath to spare, it's Noor's.)
 2:43.2      > the red one: ring the cook's phone; Sunday's arms: keep V's hand fast, the gun down at the road   [You cannot do that here: keep V's hand fast, the gun down at the road. You hold Sunday with all you have. There is nothing left for others.]
 2:43.3  NIGHT SHIFT (to V, low, only V hears it): Thirty seconds, boss. Noor to the cab. Keep your hand there.
@@ -2160,7 +2162,7 @@ All rights reserved. For reading only; nothing else without our written permissi
             (V thinks: Empty gun. Sixty grand. Great night.)
 2:44.6      (the red one thinks: She runs to the arms. The arms are me. Does she know?)
 2:44.8      > Noor: get up, run low to Sunday, bad leg dragging; key into the coupling at his shoulder, turn it
-            Noor: go fails
+            . Noor tries to act (go) and cannot
             (Teague thinks: The form. That was my handwriting, next of kin.)
 2:44.9      (Night Shift thinks: Posts that throw a girl back. I would have filed a complaint.)
 2:45.0    . Teague holds: whom Sunday
@@ -2193,8 +2195,8 @@ All rights reserved. For reading only; nothing else without our written permissi
         |     thing('car5').to(toward(n, thing('car9'), 3.5), facing=90)
         |     wait()
 2:47.8      > V: grip the open steel hand, keep my bare palm flat; throw the empty pistol at the one with the flashlight
-            V: take fails: your free hand does not reach that far
-            V: throw fails: your free hand does not reach that far
+            . V tries to act (take) and cannot: your free hand does not reach that far
+            . V tries to act (throw) and cannot: your free hand does not reach that far
 2:48.0    . Sunday resists
             > Sunday: stop fighting my arms, keep the left one held out open; turn my shoulders right, toward Noor   [Your arms do not obey you.]
 2:48.1      > Noor: run to Sunday, put my hand in the open steel hand and hold on; key into the coupling at his shoulder, turn it
@@ -2226,7 +2228,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:50.8      (the red one thinks: The hand opened toward her. I did not do that alone. Who did?)
 2:51.0    [sight, for V, Night Shift, Sunday, Noor, Teague alone] The bumpers of the red cars are at your knees. They push, no faster than a hand.
           .  beat: name bumpers
-            V: hold fails: your free hand does not reach that far
+            . V tries to act (hold) and cannot: your free hand does not reach that far
             > V: keep my palm flat on the steel; pull Sunday down behind the white compact
 2:51.3      > Sunday: lean my weight in over Teague, legs braced, left hand left open; turn my head right, toward Noor   [Your arms do not obey you.]
 2:51.6    . the one with the flashlight cover: what a black limousine
@@ -2237,7 +2239,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           .  tug: what aim
           . Night Shift sends: do to, text gray sedan between the flashlight and sunday
 2:52.5      > V: keep my palm flat on the steel; pull Sunday down behind the white compact
-            V: hold fails: your free hand does not reach that far
+            . V tries to act (hold) and cannot: your free hand does not reach that far
           [sight, for Noor alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
             > the red one: keep Sunday's left hand open and still toward Noor; ring the cook's phone   [The hand is open already. You hold Sunday with all you have. There is nothing left for others.]
 2:52.8  V (to Noor, low): Left hand's open. Take it. Two taps.
@@ -2248,16 +2250,16 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:53.7      (Night Shift thinks: It learned that sentence from me. I said it to keep her.)
             (V thinks: Salma's arms. All winter he knew.)
 2:54.1      > Noor: get around the red delivery car, run low to Sunday, put my hand in the open steel hand; key into the coupling at his shoulder, turn it
-            Noor: go fails
+            . Noor tries to act (go) and cannot
 2:54.2      (the red one thinks: They are her mother's arms. What is a mother?)
 2:54.3    . Teague tended: by Teague
 2:54.6    . a grey saloon hit: b a black limousine, v 3.3
 2:54.7    . an old hatchback hit: b a grey saloon, v 3.6
 2:54.9      (Teague thinks: Two years. It took one breath.)
 2:55.0      > V: run to Sunday, clamp my bare palm back on the steel arm; drag him down behind the gray sedan, me between him and the flashlight
-            V: hold fails
+            . V tries to act (hold) and cannot
 2:55.2    . Noor key: ph slips, why you did not stay close enough
-            Noor: take fails: you did not stay close enough
+            . Noor tries to act (take) and cannot: you did not stay close enough
 2:55.5    [sight, for Teague alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
           [sight, for Sunday alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
 2:55.7      (Noor thinks: Nine kilos. I'm about to be holding them.)
@@ -2284,7 +2286,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:57.2    [sight, for V alone] The steel hand has let go of yours.
           .  beat: name pair
 2:57.3      > Noor: run low to Sunday, grab the open steel hand and hold on; key into the coupling at his shoulder, turn it
-            Noor: go fails
+            . Noor tries to act (go) and cannot
 2:57.4      > Night Shift: white compact between Sunday and Noor, hold it there; pull Sunday's left arm to his chest, fist shut   [Your hands touch nothing here.]
           . Night Shift sends: do to, text white compact between sunday and noor
 2:57.5      (the red one thinks: She was awake. Who was awake?)
@@ -2298,10 +2300,10 @@ All rights reserved. For reading only; nothing else without our written permissi
 2:58.7      > Teague: press my left hand hard on my wound; crawl toward Sunday, behind the white compact
 2:58.8      > Noor: run to Sunday, grab the open steel hand and hold on; key into the coupling at his shoulder, turn it
 2:58.9      * Sunday, at once (made up 1.2 s before): noor gets within two meters of me -> hold still, shoulder down to her
-            Sunday: go fails
+            . Sunday tries to act (go) and cannot
             (Night Shift thinks: He runs to her, and his hands get there first.)
 2:59.0      * Noor, at once (made up 3.3 s before): sunday gets within two meters of me -> grab the open steel hand, key into the coupling, turn
-            Noor: go fails
+            . Noor tries to act (go) and cannot
           [sight, for V, Night Shift, Teague alone] Noor has the small steel key in the coupling at Sunday's shoulder. It takes ten seconds.
           [sight, for Noor alone] Your key is in the coupling at Sunday's shoulder. It takes ten seconds, if you can stay.
           [sight, for Sunday alone] Teague has his key in the coupling at your shoulder. It takes ten seconds.
@@ -2311,7 +2313,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . Sunday resists
 2:59.2      > the red one: hold Sunday's left hand low, open and still toward Noor; ring the cook's phone   [Not now. You hold Sunday with all you have. There is nothing left for others.]
 2:59.7  NIGHT SHIFT (to V, low, only V hears it): Wrist's lying. Keep Noor off him.
-2:59.8      Sunday: hold fails: out of reach
+2:59.8      . Sunday tries to act (hold) and cannot: out of reach
 2:60.0      (Teague thinks: Next of kin. Salma filled in the form better than I did.)
 3:00.0    . the one with the flashlight no fire
             (V thinks: She's holding on. Salma, or the red.)
@@ -2341,7 +2343,7 @@ All rights reserved. For reading only; nothing else without our written permissi
         |     g.to(between(f, s, 0.5), facing=toward(f, s, 1).angle + 90 if False else (s.pos - f.pos).angle + 90)
         |     wait()
 3:00.9      > V: run to Sunday, clamp my bare palm on the steel arm; stay between him and the flashlight
-            V: go fails
+            . V tries to act (go) and cannot
 3:01.0      > Teague: crawl on to Sunday, left hand hard on my wound
           . a black limousine hit: b a grey saloon, v 3.3
 3:01.2      > Sunday: lean my whole weight forward, away from V, dragging the arms with me; keep the shoulder still under Noor's hand
@@ -2356,7 +2358,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:02.4      > Teague: keep my left hand pressed on my wound; crawl round the red hatchback to Sunday
 3:03.2  NIGHT SHIFT (to V, low, only V hears it): Not his hand, boss. Stop Noor.
 3:03.3    . a blue coupe hit: b a grey saloon, v 5.7
-3:03.4      Teague: go fails: there is no way through
+3:03.4      . Teague tries to act (go) and cannot: there is no way through
 3:03.5      (Noor thinks: Empty. She opened her hand for me, like for a magazine.)
 3:03.7      > the red one: hold Sunday's left hand open and still toward Noor; let the gun drop out of Sunday's right hand   [You do not hold the pistol. The hand is open already.]
           . the one with the flashlight no fire
@@ -2384,7 +2386,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:07.5    . the one with the flashlight no fire
 3:08.1      > Sunday: keep the shoulder low and still under Noor's hand; look her in the face
 3:08.2      > V: keep my bare palm flat on the steel; shove my shoulder between Noor and his open left hand
-            V: hold fails
+            . V tries to act (hold) and cannot
 3:08.4    . the one with the flashlight in way: by the waiter, at Sunday
             (the red one thinks: The hand knows her. I only hold it. Who taught it two taps?)
 3:08.6      (Noor thinks: Thirty-one shops, and she was tapping me on the shoulder the whole time.)
@@ -2426,7 +2428,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the one with the flashlight shot: at Sunday, stop an old hatchback
           . Night Shift sends: do to, text gray sedan between the flashlight and sunday
             * V, at once (made up 1.4 s before): the one with the flashlight shoots -> push Noor and Sunday down behind the delivery car, me on top, palm stays on the steel
-            V: push fails
+            . V tries to act (push) and cannot
 3:10.6    . Noor lets go: of Sunday
           . Noor pushes: whom Sunday
           . Teague pulls: whom the one with the flashlight
@@ -2440,9 +2442,9 @@ All rights reserved. For reading only; nothing else without our written permissi
           [sight, for Noor alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
           [sight, for V alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
 3:11.6      > Teague: grab the gun arm of the one with the flashlight and shove it up, away from Sunday; push him over and go on to Sunday
-            Teague: go fails
+            . Teague tries to act (go) and cannot
 3:11.7      > Noor: grab both steel arms off the road, hug them to my chest; shove my shoulder under Sunday and push him to the cab
-            Noor: turn fails
+            . Noor tries to act (turn) and cannot
 3:11.8    . V pushes: whom Noor
 3:12.0    . the waiter reflex: do aside, by a grey saloon
           . the one with the flashlight reflex: do aside, by a grey saloon
@@ -2476,7 +2478,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . a blue coupe taken: old red, by a grey saloon, v 6.5
 3:13.2    . the one with the flashlight shot: at Teague
 3:13.3    . the one with the flashlight shot: at Teague, hit Teague
-            Teague: aim fails
+            . Teague tries to act (aim) and cannot
           . Teague hit: by the one with the flashlight, how shot, hp 51
           . Teague down: how shot, by the one with the flashlight
             * the red one, at once (made up 0.9 s before): the cook answers the phone -> walk the cook away from V, both hands tight on the white card
@@ -2515,7 +2517,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . Noor holds: whom Sunday
 3:14.5      * Noor, at once (made up 5.9 s before): the one in the gray coat gets within three meters of me -> turn my back on him, arms under me, kick at his knee
 3:14.6      > the red one: creep the truck between the cook and the nearest gold machine; look hard at the cook   [You look hard at the cook. There you are quick, elsewhere you slacken.]
-            the cook: go fails
+            . the cook tries to act (go) and cannot
           . a black limousine lands
           . a lorry hit: b a white compact, v 3.5
 3:14.7    . Teague shot: at a lorry, hit a lorry
@@ -2535,7 +2537,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the one with the flashlight hit: by Teague, how shot
           . the one with the flashlight out: how shot
 3:15.5      > the red one: cook: walk away from V along the right sidewalk, both hands tight on the white card; truck: roll between the cook and V   [Truck: it obeys nobody for a moment.]
-            the cook: go fails
+            . the cook tries to act (go) and cannot
           . a grey saloon hit: b a lorry, v 6.6
             (Noor thinks: She held her hand out to me. All this time, that was her.)
 3:15.7      > V: grab Noor and Sunday, drag them left, off the truck's side, behind the gold delivery car
@@ -2551,7 +2553,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . a lorry taken: old red, by a grey saloon, v 8.6
           . ['p2'] beat: name six_free, why gold
           . the cook on call: why the truck does not hold the line any more
-            the cook: go fails: let go
+            . the cook tries to act (go) and cannot: let go
           . the cook eyes: to own
           . the cook grip ends: why the truck does not hold the line any more
           . the cook on call: why the truck does not hold the line any more
@@ -2560,7 +2562,7 @@ All rights reserved. For reading only; nothing else without our written permissi
             (Teague thinks: Two of us with minutes now. He goes first. That one's easy.)
             * the red one, at once (made up 0.2 s before): somebody comes within two meters of the cook -> put out the lamps over them; cook: run, card held to the chest
 3:17.2      > Noor: hug both arms tight to my chest; shove my shoulder under Sunday and drive him low to the cab   [You do not sit in anything that drives.]
-            Noor: push fails
+            . Noor tries to act (push) and cannot
 3:17.3      (V thinks: Shift? Say something. Anything.)
 3:17.4      * Teague, at once (made up 0.3 s before): the one with the flashlight goes down -> knock his gun away from his hand and keep crawling to Sunday
 3:17.5      > Noor: keep turning the key in the coupling, my back to the shots; push Sunday low against the red truck
@@ -2579,7 +2581,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:19.0  NOOR (to Sunday, shouts): Five, four, nearly, don't you dare, liar!
 3:19.1    [sound] tires that scream
             > Teague: run low to Sunday; press my left hand on my own wound
-            Teague: push fails
+            . Teague tries to act (push) and cannot
           . Teague tends: whom Teague
 3:19.2      (Sunday thinks: She knows whose they are, and she's putting them back on me.)
 3:19.3      (Noor thinks: He carried her all this time, and I asked in thirty-one shops.)
@@ -2590,10 +2592,10 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:20.1    . Noor reflex: do aside, by an old hatchback
           . the waiter reflex: do aside, by a grey saloon
             > V: step between the cook and Noor; swing the empty pistol onto the cook
-            V: go fails
+            . V tries to act (go) and cannot
 3:20.2      * Sunday, at once (made up 1.1 s before): a car comes at noor -> throw my whole weight against her, behind the red truck
 3:20.7      > Sunday: stand dead still, shoulder down to Noor's key; look at her
-            Sunday: go fails
+            . Sunday tries to act (go) and cannot
 3:21.1      (Teague thinks: Six seconds. I've waited two years on worse numbers.)
         TEAGUE (to V, shouts): Cab, here! He goes in, not me!
 3:21.2      (the red one thinks: The cook has the card and I do not have the cook. He said hello to me once.)
@@ -2602,7 +2604,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:21.6      (V thinks: Shift's seat is empty. Don't look at it.)
 3:21.8      > Teague: run at Noor and shove her out of the red hatchback's way, toward Sunday
 3:21.9      > V: grab Noor, drag her behind the gold truck, key and arms with her
-            V: hold fails
+            . V tries to act (hold) and cannot
 3:22.1      (Sunday thinks: She has the key and she knows it all now. Let her choose.)
 3:22.4    . a pickup taken
           . an old hatchback taken
@@ -2611,7 +2613,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:22.7    . Teague tended: by Teague
 3:22.9      > Noor: jump left behind the gold truck, both arms hugged tight to my chest; run low from there to Sunday
 3:23.1    [sound] tires that scream
-            Sunday: push fails
+            . Sunday tries to act (push) and cannot
             > Sunday: throw my whole weight against Noor, behind the gray sedan; stand dead still again, shoulder down to her key   [Your arms hang down. They do not move.]
 3:23.2      > the red one: black pickup: roll to the cook's open side and stop there, between the cook and the gold ring; look hard at the cook   [You look hard at the cook. There you are quick, elsewhere you slacken.]
         V (to Noor, shouts): Car! Hang on to that key!
@@ -2623,7 +2625,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:24.0      * Teague, at once (made up 0.3 s before): the hatchback misses noor or stops -> pull her with me to Sunday, arms and all
             * Sunday, at once (made up 1.9 s before): a red machine comes at noor -> throw my whole weight against her, behind the gold delivery car
         THE RED ONE (out of Teague's phone): Stand still
-            Sunday: push fails
+            . Sunday tries to act (push) and cannot
 3:24.1    . a grey saloon hit: b a black pickup, v 7.6
           . the waiter reflex: do aside, by a black pickup
           . Teague reflex: do aside, by a black pickup
@@ -2644,8 +2646,8 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:25.6      > V: grab Sunday and Noor, haul both behind the gold old hatchback, arms and key with them
 3:25.7      > Sunday: stand dead still, shoulder down to Noor's key   [Your arms hang down. They do not move.]
 3:25.9      > Noor: jump left behind the gold delivery car, both arms and the key hugged tight to my chest; run low from there to Sunday
-            Noor: cover fails
-3:26.0      V: take fails: it is not there any more
+            . Noor tries to act (cover) and cannot
+3:26.0      . V tries to act (take) and cannot: it is not there any more
           [sight, for Noor alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
           [sight, for V alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
           . a blue coupe blink: n 2
@@ -2656,7 +2658,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the red one sends: do to, text black pickup: stop close on the cook's open side, between the cook and the gold ring
 3:26.5    . V holds: whom Sunday
             > Teague: jump left out of the pickup's way, behind the gold old hatchback; keep low, on toward Sunday
-            Teague: go fails
+            . Teague tries to act (go) and cannot
 3:26.7    . the cook reflex: do aside, by a grey saloon
             (Sunday thinks: She calls me liar and she's still turning the key.)
 3:26.8      (V thinks: No Shift. Just my hands now.)
@@ -2671,18 +2673,18 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:27.8    . the waiter reflex: do aside, by a grey saloon
 3:28.0    . V lets go: of Sunday
           . V holds: whom Noor
-            V: go fails
+            . V tries to act (go) and cannot
 3:28.1      (Teague thinks: Six seconds for him. I haven't counted mine.)
 3:28.2      > Sunday: stand dead still, shoulder down to the key in V's hand; look at Noor   [Your arms hang down. They do not move.]
 3:28.4    . Sunday struck: by a blue coupe, v 10.2
-            Sunday: go fails
+            . Sunday tries to act (go) and cannot
           . Sunday knocked: by a blue coupe
 3:28.6      * Noor, at once (made up 1.3 s before): sunday goes down -> drop with him, shoulder under his chest, keep turning the key
 3:28.7      * V, at once (made up 1.8 s before): sunday goes down -> drop beside him, hold his head up, keep the arms at the coupling
-            V: go fails
+            . V tries to act (go) and cannot
 3:28.8    . V lets go: of Noor
 3:28.9      > Teague: run low to Sunday, kneel beside him; two fingers on his neck
-            Teague: go fails
+            . Teague tries to act (go) and cannot
 3:29.0    . Sunday falls
 3:29.1      THE RED ONE WRITES:
         | def retake():
@@ -2720,7 +2722,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           [sight, for V, Noor, Teague alone] Noor sets the black steel arms to Sunday's shoulders, and the key turns in the coupling. It takes ten seconds.
           [sight, for Sunday alone] The arms are at your shoulders again, and somebody turns the key.
           . Noor beat: name arms_set, left 10
-            Noor: give fails
+            . Noor tries to act (give) and cannot
           . the red one sends: do to, text gray sedan: roll up the left lanes and stop between teague and the gold ring
 3:29.9    . Sunday up
 3:30.0    . a blue coupe taken: old red
@@ -2745,21 +2747,21 @@ All rights reserved. For reading only; nothing else without our written permissi
             (Noor thinks: He pushed me. No hands, and he still pushed me.)
             * Teague, at once (made up 1.0 s before): sunday goes down -> press on his chest, hard and fast
           . Sunday up
-            Teague: pull fails
+            . Teague tries to act (pull) and cannot
 3:31.5    . the cook on call: via a phone
           . the cook eyes: to red
           . the cook grip: by a phone, part eyes
         THE COOK (shouts): Hello?
             * Noor, at once (made up 4.2 s before): the pickup gets within three meters of sunday -> shoulder into his ribs, shove him down behind the hatchback
             > Teague: run low to Sunday, drop on your knees beside him; two fingers on his neck, then both hands on his chest and press
-            Noor: carry fails: too heavy
-            Noor: pull fails
-            Teague: tend fails
+            . Noor tries to act (carry) and cannot: too heavy
+            . Noor tries to act (pull) and cannot
+            . Teague tries to act (tend) and cannot
 3:31.6  NOOR (shouts): Down, liar!
             > V: hold Sunday still against the gold coupe, arms tight to his shoulders; put my back between them and the road
-            V: go fails
+            . V tries to act (go) and cannot
 3:31.8      > Noor: drop to my knees over Sunday, arms against his shoulders, my back to the street; take the small steel key out of V's hand, into the coupling, turn
-            Noor: cover fails
+            . Noor tries to act (cover) and cannot
 3:32.2    . the one in the yellow vest on call: via a phone
           . the one in the yellow vest eyes: to red
           . the one in the yellow vest grip: by a phone, part eyes
@@ -2773,7 +2775,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:33.3      > the red one: the cook: hold the white card tight against the chest, walk to the gray sedan; the one in the yellow vest: stand between the cook and V
             (Teague thinks: Two had minutes then too. This time I stay on the ground.)
 3:33.4      > Teague: jump left, out of its way, low to Sunday; get an arm round his back and hold him up against the arms
-            Teague: go fails
+            . Teague tries to act (go) and cannot
 3:33.6      (Noor thinks: You carried her all this time, and I looked in thirty-one shops.)
 3:33.7      (Sunday thinks: Gold now. The car that hit me is gold.)
 3:33.9      > Noor: drop to my knees with Sunday behind the blue coupe, my shoulder under his chest; hold both arms hard against his shoulders so the key keeps turning
@@ -2791,7 +2793,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:35.3      (Sunday thinks: Salma, she's got your hands. She's holding on.)
 3:35.6      (Noor thinks: Nine kilos. That's what was missing, and it's keeping him alive.)
             > V: drop beside Sunday, hold his shoulders still against the coupling; see to his wound
-            V: go fails
+            . V tries to act (go) and cannot
 3:35.7    . a black pickup hit: b No. 21, v 6.5
           . the one in the yellow vest reflex: do aside, by a pickup
 3:35.8    . the cook reflex: do aside, by a grey saloon
@@ -2805,8 +2807,8 @@ All rights reserved. For reading only; nothing else without our written permissi
         SUNDAY (shouts): Me! Over here, me!
 3:37.0    . a grey saloon hit: b a black pickup, v 3.1
 3:37.3      > Noor: keep both arms jammed to Sunday's shoulders, key turning; twist my back between him and the one in the brown suit
-            Noor: tend fails
-3:37.4      Sunday: up fails
+            . Noor tries to act (tend) and cannot
+3:37.4      . Sunday tries to act (up) and cannot
 3:37.5    . Teague lets go: of Sunday
           . the cook reflex: do aside, by a pickup
 3:37.6      > Teague: run low to Sunday and Noor; pull them both down behind the blue coupe, arms and all
@@ -2817,7 +2819,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:38.3    . a grey saloon hit: b a black pickup, v 3.2
 3:38.4    [sight, for V, Sunday, Noor, Teague alone] One arm is locked on. It twitches.
           .  beat: name arm_locks
-3:38.5      V: go fails
+3:38.5      . V tries to act (go) and cannot
             > V: get between the cook and Sunday; grab the smg off the ground, aim at the cook
 3:38.7      (the red one thinks: The card wants a voice. It does not say whose.)
 3:38.8    . Noor holds: whom Sunday
@@ -2830,7 +2832,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:39.3    . a grey saloon hit: b a black pickup, v 6.1
           . the one in the brown suit reflex: do aside, by a pickup
 3:39.7      > Teague: two fingers on Sunday's neck, other arm round his back, hold him still against the arms; keep my body between him and the cook
-            Teague: pull fails
+            . Teague tries to act (pull) and cannot
 3:39.8      (V thinks: Shift's quiet. Not now.)
 3:40.0    [sight, for Teague alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
           .  beat: name half, plate 02:30
@@ -2848,7 +2850,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:41.6      > V: grab the smg off the ground; plant myself between the cook and Sunday, aim at the cook's legs
 3:41.7      > Sunday: kneel down, shoulder still against the key; look at Noor
 3:41.8    . Teague holds: whom Sunday
-            Teague: go fails
+            . Teague tries to act (go) and cannot
 3:41.9    [sight, for V, Sunday, Noor, Teague alone] The street lamps go out, one after another. Only the yellow stripes of the big crossing burn.
           .  light: a0 -190, a1 160
           .  stripes
@@ -2861,16 +2863,16 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:42.5  THE LAMP POSTS (shouts): Street lighting is now in econ.
           . the one in the yellow vest reflex: do freezes, by a black pickup
 3:42.7      * the red one, at once (made up 4.0 s before): a gold machine comes at the cook -> one of the old hatchbacks: drive into its side; the cook: walk on behind the gray sedan, card to the chest
-            the cook: get_in fails
+            . the cook tries to act (get_in) and cannot
             (V thinks: He went back in for me. My turn.)
 3:43.0      (Sunday thinks: She's counting for me. I never counted for Salma.)
             > Noor: keep both arms jammed on Sunday's shoulders, key turning; twist my back between him and the one in the yellow vest
           . the waiter reflex: do aside, by a black pickup
 3:43.1      > the red one: the cook: stop, turn away from the blue coupe, back to the gray sedan, card tight to the chest; black pickup: drive into the open door of the blue coupe and push it off
           . the red one sends: do to, text black pickup: drive into the open door of the blue coupe and push it off
-            the cook: go fails
+            . the cook tries to act (go) and cannot
 3:43.7      > Teague: hold the locked arm hard against Sunday's shoulder, two fingers on his neck; keep my back to the cook
-3:43.9      Noor: cover fails: there is no way through
+3:43.9      . Noor tries to act (cover) and cannot: there is no way through
           . the one in the yellow vest lets go: of V
             (the red one thinks: The blue door is open. I did not open it.)
 3:44.4      > Noor: keep both arms jammed on Sunday's shoulders, key turning; shove him down low against the blue coupe, my back to the cook
@@ -2881,7 +2883,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:45.3    . the one in the yellow vest holds: whom V
 3:45.7    . Noor lets go: of Sunday
           . Noor pushes: whom Sunday
-3:45.8      Sunday: go fails: there is no way through
+3:45.8      . Sunday tries to act (go) and cannot: there is no way through
             (Sunday thinks: Let her hear it while I've still got breath.)
 3:46.1      (Noor thinks: Two taps. He'll have the hands for it again.)
             * Sunday, at once (made up 0.3 s before): the cook or a red machine comes at noor -> get up, stand in front of her, my back to them
@@ -2890,9 +2892,9 @@ All rights reserved. For reading only; nothing else without our written permissi
             > V: ram the one in the yellow vest backwards into the line between the posts; grab the smg off the ground
 3:46.7  THE RED ONE (out of Sunday's phone): get down!
 3:46.8      > the red one: the one in the yellow vest: push V's gun arm down and hold on to it; the cook: turn away from the blue coupe, it is gold, get down behind the gray sedan, card to the chest
-            the cook: turn fails
+            . the cook tries to act (turn) and cannot
 3:47.1      > Teague: run low to Sunday behind the blue coupe, two fingers on his neck, shoulder under him; aim at the cook
-            Teague: go fails
+            . Teague tries to act (go) and cannot
             > V: slam the empty pistol into the yellow vest's wrist, tear loose; ram the cook away from Sunday
 3:48.1    [sight, for V, Sunday, Noor, Teague alone] What is red comes up the street from below and closes in on the place where you stand.
           .  beat: name closes_in
@@ -2903,19 +2905,19 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:48.7      (Teague thinks: She had minutes too. I never said the number.)
 3:49.0    [sight, for Noor alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
 3:49.1      > Sunday: kneel down in front of Noor, my back to the cook; look at Noor
-            Sunday: go fails
+            . Sunday tries to act (go) and cannot
 3:49.8    [sound] tires that scream
 3:49.9      (Sunday thinks: She knows it all now, and she's still holding on.)
             > Teague: run low to Sunday, pull him down behind the blue coupe; two fingers on his neck, start pushing on his chest
 3:50.1      * Sunday, at once (made up 0.2 s before): the cook comes at noor -> get up, push the cook with my whole weight
-            Sunday: go fails
+            . Sunday tries to act (go) and cannot
             * Teague, at once (made up 1.4 s before): the cook gets within three meters of noor or sunday -> shoot him in the leg, two rounds
 3:50.2    . Teague reflex: do aside, by a black pickup
 3:50.3    . Noor reflex: do aside, by a black pickup
 3:50.5    . Teague shot: at the cook
           . Teague struck: by a black pickup, v 7.6
-            Teague: go fails
-            Teague: shoot fails
+            . Teague tries to act (go) and cannot
+            . Teague tries to act (shoot) and cannot
           . Teague knocked: by a black pickup
           [sight, for Sunday alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
 3:50.7    . V pushes: whom the one in the yellow vest
@@ -2924,7 +2926,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . V pushes: whom the cook
 3:51.2    . Noor has: what a small steel key, frm V, hand l
             > Noor: shove Sunday along to V behind the pickup, arms jammed to his shoulders; grab the small steel key out of V's hand
-3:51.5      the cook: cover fails: there is no way through
+3:51.5      . the cook tries to act (cover) and cannot: there is no way through
 3:51.8    . a black pickup taken: old red
           . V hand
             > Sunday: kneel down close in front of Noor, back to the cook, shoulders up to the arms; look at Noor
@@ -2947,7 +2949,7 @@ All rights reserved. For reading only; nothing else without our written permissi
         |     n += 1
         |     wait()
 3:52.0  TEAGUE (to Noor): Arms on his shoulders, now. V has the key.
-3:52.2      Sunday: push fails
+3:52.2      . Sunday tries to act (push) and cannot
             > Sunday: push Noor with my whole weight, behind the blue coupe, away from the pickup; stand between her and the pickup
 3:52.3      > V: pull Sunday down behind the blue coupe; grab the smg off the ground
 3:52.4      > the red one: the cook: get down behind the gray sedan, card flat to the chest, over the heart; black pickup: roll in between V and the cook
@@ -2958,12 +2960,12 @@ All rights reserved. For reading only; nothing else without our written permissi
           [sight, for Sunday alone] The arms are at your shoulders again, and somebody turns the key.
             > V: shove the yellow vest off me into the cook; grab the smg off the ground
           . Noor beat: name arms_set, left 10
-            V: hold fails
+            . V tries to act (hold) and cannot
 3:52.7    . the one in the brown suit reflex: do aside, by a grey saloon
             > Noor: pull Sunday with me to V, arms jammed on his shoulders; take the small steel key out of V's hand
 3:53.0      * V, at once (made up 4.6 s before): the cook gets within three meters of sunday -> tackle him round the knees, hold him down
             * Noor, at once (made up 0.4 s before): the cook comes within three meters of sunday -> get between them, kick at his knees
-            V: push fails
+            . V tries to act (push) and cannot
 3:53.1    . Noor pulls: whom Sunday
 3:53.3    . the cook holds: whom Noor
 3:53.4    . a pickup turn: go 234.2
@@ -2974,7 +2976,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the waiter reflex: do aside, by a pickup
 3:53.6      > Teague: press left hand hard on my own wound; crawl to Sunday, two fingers on his neck
             (Teague thinks: Three seconds, she says. I counted fewer.)
-            Teague: hold fails
+            . Teague tries to act (hold) and cannot
 3:53.7      (Sunday thinks: Two and a half years late, Salma, but this time I'm in the way.)
 3:53.8      (the red one thinks: She was alive. Then she stopped. Where did she go?)
 3:54.0      > Sunday: go to Noor, low; kneel down close in front of her, shoulders up to the arms
@@ -2987,7 +2989,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:54.3    . the nurse reflex: do rolls, by a pickup
 3:54.4    . an old hatchback hit: b a pickup, v 6.1
             > V: ram the cook with my shoulder, away from Sunday, into the black pickup; grab the smg off the ground
-            V: hold fails
+            . V tries to act (hold) and cannot
             (Noor thinks: Breathing. Thirty-one shops, and he had her on his shoulders.)
 3:54.5    [sight, for Teague alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
 3:54.7    . the waiter reflex: do aside, by a pickup
@@ -3001,9 +3003,9 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:56.2      * Teague, at once (made up 1.0 s before): the cook comes within three meters of noor or sunday -> shoot him in the leg, two rounds
             > Teague: run low round the black pickup to Sunday; arm round his chest from behind, hold him up against Noor's hands
             > Noor: throw myself and Sunday right, behind the blue posts, arms jammed on his shoulders; keep the key turning
-            Teague: tend fails
+            . Teague tries to act (tend) and cannot
 3:56.3    . Teague shot: at the cook, hit the cook
-            the cook: cover fails
+            . the cook tries to act (cover) and cannot
           . the cook hit: by Teague, how shot, hp 62
           . the cook down: how shot, by Teague
           . the cook eyes: to own
@@ -3013,8 +3015,8 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:56.4      > the red one: the cook: crawl along the gray sedan, keep its engine between him and both guns, card flat to the heart; gray sedan: roll slowly with him, away from the gold pickup
           . the red one sends: do to, text gray sedan: roll slowly with him, away from the gold pickup
 3:56.5      * the red one, at once (made up 2.7 s before): the cook goes down -> the one in the yellow vest: let go of V, run to the cook, take the card, hold it to the chest with both hands
-            the one in the yellow vest: use fails
-            the one in the yellow vest: go fails
+            . the one in the yellow vest tries to act (use) and cannot
+            . the one in the yellow vest tries to act (go) and cannot
 3:56.6    . a pickup hit: b a grey saloon, v 3.3
             > Sunday: kneel close in front of Noor, shoulders up to the arms; look at Noor
 3:56.7  THE RED ONE (out of Sunday's phone): They asked whose card, and I said me.
@@ -3028,7 +3030,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 3:58.0      (Noor thinks: Alive. The paper lied, and so did he.)
           . a delivery car lets machine
 3:58.2      * V, at once (made up 0.9 s before): the one in the yellow vest comes at noor -> smash the empty pistol into the yellow vest's wrist, shove him back
-            V: hold fails
+            . V tries to act (hold) and cannot
 3:58.4    . the waiter reflex: do aside, by a pickup
 3:59.1    . the waiter reflex: do aside, by a pickup
             (Teague thinks: Nine seconds. I've got about that many myself.)
@@ -3038,7 +3040,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:00.3    . the one in the yellow vest holds: whom V
 4:00.4  NOOR (to Sunday, shouts): Nine! Eight! I heard you, liar! Stay and say the rest!
 4:00.6      > Teague: grab Sunday round the chest from behind, hold him up hard against the arms; two fingers on his neck
-            Teague: go fails
+            . Teague tries to act (go) and cannot
 4:00.8      > the red one: the one in the yellow vest: take the card out of the cook's hands, hold it flat to the heart, run down the white line to the flyer; gray sedan: drive in between V and the one in the yellow vest, keep alongside
           . the red one sends: do to, text gray sedan: drive in between v and the one in the yellow vest, keep alongside
           . a pickup turn: go 241.6
@@ -3058,8 +3060,8 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:02.4      > V: smash the empty pistol into yellow vest's face, tear loose; shove him into the red pickup
 4:02.5      * V, at once (made up 1.3 s before): the one in the yellow vest comes at noor -> throw the empty pistol in his face, ram him off her
             * the red one, at once (made up 4.9 s before): the cook goes down -> the one in the yellow vest: let go of V, run to the cook, take the card, hold it to the chest with both hands
-            V: push fails
-            the one in the yellow vest: take fails
+            . V tries to act (push) and cannot
+            . the one in the yellow vest tries to act (take) and cannot
 4:02.6    . a grey saloon hit: b a black limousine, v 9.7
           . a black limousine taken: by a grey saloon, v 9.7
 4:02.9    . V throws: what a pistol, to the one in the yellow vest
@@ -3067,13 +3069,13 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:03.2    . a black limousine lands
 4:03.3    . V pushes: whom the one in the yellow vest
 4:03.4      * Teague, at once (made up 1.1 s before): the one in the yellow vest comes within three meters of noor or sunday -> shoot him in the leg, two rounds
-            Teague: hold fails
+            . Teague tries to act (hold) and cannot
             (Sunday thinks: Eleven years I wanted an echo like that.)
 4:03.5    [sight, for Noor alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
 4:03.6    . Teague shot: at the one in the yellow vest
 4:03.7      (Noor thinks: She was alive. He can tell me the rest breathing.)
             * Sunday, at once (made up 0.2 s before): somebody comes at noor -> get up, push him with my whole weight
-            Sunday: go fails
+            . Sunday tries to act (go) and cannot
 4:03.8  SUNDAY (shouts): Not her!
             (V thinks: He said me. For all of us.)
 4:03.9    . Teague in way: by V, at the one in the yellow vest
@@ -3104,17 +3106,17 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:06.9    [sight, for V, Noor, Teague alone] Noor sets the black steel arms to Sunday's shoulders, and the key turns in the coupling. It takes ten seconds.
           [sight, for Sunday alone] The arms are at your shoulders again, and somebody turns the key.
           . the cook keeps: what a white card, against Noor
-            Noor: take fails: the cook would not let go
+            . Noor tries to act (take) and cannot: the cook would not let go
           . Noor beat: name arms_set, left 10
 4:07.0      > Sunday: kneel down close in front of Noor, shoulders up to the arms; look at Noor
 4:07.2      > V: run to Sunday; walk him to the flyer
           . a pickup taken: old red
           . V hand
-            V: cover fails
+            . V tries to act (cover) and cannot
 4:07.3    . the cook ring: what a white card
           .  beat: name card_rings
 4:07.4      > Sunday: kneel still in front of Noor, shoulders up to the arms; look at Noor
-4:07.5      Teague: go fails
+4:07.5      . Teague tries to act (go) and cannot
             > Teague: grab Sunday round the chest from behind and hold him up against the arms; two fingers on his neck
 4:07.7      > Noor: bite the cook's hand and rip the lit white card loose; run low to Sunday, jam the arms on his shoulders and turn the key
             (the red one thinks: She threw him a gun. I asked for nothing. His hands are for the card.)
@@ -3123,7 +3125,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:08.3      (V thinks: Treats whatever it finds. Let it find him.)
 4:08.4    . the one in the yellow vest struggle: what a white card
             > the red one: the one in the yellow vest: catch the pistol, run to the cook, take hold of the lit white card with the free hand and pull; black pickup: drive in between Teague and the one in the yellow vest, stay there   [The black pickup is not yours.]
-            the one in the yellow vest: take fails
+            . the one in the yellow vest tries to act (take) and cannot
 4:08.5      (Teague thinks: This time somebody says the name out loud.)
 4:08.6    . a pickup hit: b a grey saloon, v 3.1
             (the red one thinks: She threw it to me. Nobody has given me a thing before.)
@@ -3131,7 +3133,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:08.8    . a black limousine lets machine
 4:09.0    [sight, for Teague alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
 4:09.1      * V, at once (made up 0.8 s before): the one in the yellow vest comes at the cook -> ram him with my shoulder, into the red pickup
-            V: go fails
+            . V tries to act (go) and cannot
 4:09.5      (Noor thinks: Can't see a thing. Three meters. I can count three meters blind.)
 4:09.6    . Noor struggle: what a white card
 4:09.7  THE RED ONE (out of Teague's phone): Hold this. It has to beat with you, not me.
@@ -3141,16 +3143,16 @@ All rights reserved. For reading only; nothing else without our written permissi
           .  beat: name card_rings, n 2
 4:10.4      > the red one: the one in the yellow vest: grab the lit white card with the free hand, pull it out of the cook's hands; old hatchback: drive in between Teague and the one in the yellow vest, stay there
           . the red one sends: do to, text old hatchback: drive in between teague and the one in the yellow vest, stay there
-            the one in the yellow vest: pick fails
+            . the one in the yellow vest tries to act (pick) and cannot
 4:10.5    . an old hatchback turn: go 251.3
           . an old hatchback blink: n 2
 4:10.6      (Sunday thinks: Same bell. This time I keep my mouth off that word.)
 4:10.8    . the one in the yellow vest struggle: what a white card
           . Sunday pushes: whom V
-            V: cover fails
+            . V tries to act (cover) and cannot
             > V: grab the smg off the ground; run back between the yellow vest and Noor
             > V: ram yellow vest off the cook; take the lit white card out of the cook's hand
-4:11.0      V: get_in fails: its doors are locked, like every door on this street
+4:11.0      . V tries to act (get_in) and cannot: its doors are locked, like every door on this street
 4:11.3    . the waiter reflex: do aside, by an old hatchback
 4:12.1      (V thinks: She's back. Gold, all the way down.)
             (the red one thinks: The cook is down and still holds on. I would too.)
@@ -3164,8 +3166,8 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:13.4    . Noor ring: what a white card, n 3
           .  beat: name card_rings, n 3
           . an old hatchback turn: go 253.4
-4:13.5      the one in the yellow vest: take fails: it is not there any more
-            the one in the yellow vest: take fails: the light has only just come on in this hand; the card clings to it and does not come off yet
+4:13.5      . the one in the yellow vest tries to act (take) and cannot: it is not there any more
+            . the one in the yellow vest tries to act (take) and cannot: the light has only just come on in this hand; the card clings to it and does not come off yet
 4:13.6      (Teague thinks: Second ring's coming. This time somebody asks me who the client is.)
             (Sunday thinks: Two years I've owed that voice another name.)
 4:13.9    . Noor heart: bpm 150
@@ -3197,7 +3199,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:16.2    . the waiter reflex: do aside, by a white compact
 4:16.3      (the red one thinks: He shouts a name for the card. I have no name. I have me.)
 4:16.5      > V: run between the yellow vest and Noor, ram him back off her; swing the smg off the cook, onto the yellow vest
-            V: go fails
+            . V tries to act (go) and cannot
 4:16.8    . the nurse reflex: do rolls, by a white compact
             (Sunday thinks: Same bell. Same card, nearly. This time I know the answer.)
 4:17.1      > V: get between the yellow vest and Noor, ram him into the black pickup
@@ -3214,7 +3216,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . Sunday beat: name client, by Noor
             > the red one: the one in the yellow vest: let go of the cook, run to Noor, both hands on the lit white card; gray sedan: drive between Teague and the one in the yellow vest, stay there
           . the red one sends: do to, text gray sedan: drive between teague and the one in the yellow vest, stay there
-            the one in the yellow vest: go fails
+            . the one in the yellow vest tries to act (go) and cannot
 4:18.8  NOOR (to Teague, shouts): Sunday! The client is Sunday!
           . a grey saloon turn: go 259.6
           . a grey saloon blink: n 2
@@ -3225,16 +3227,16 @@ All rights reserved. For reading only; nothing else without our written permissi
             (Teague thinks: Salma looked at him too. Maybe that was her saying it.)
 4:19.3    . the one in the yellow vest reflex: do aside, by a grey saloon
 4:19.8      > V: aim the smg at the one in the yellow vest; run in front of Sunday and Noor, stay between them and the flyer
-            V: hold fails
+            . V tries to act (hold) and cannot
 4:20.1      > Sunday: look at Noor; hold still under the key
           . a grey saloon hit: b a grey saloon, v 3.4
 4:20.3  SUNDAY (shouts): Noor! Salma Noor's girl, say Noor! The client is Noor!
             (the red one thinks: The cook's hands are empty. The card shines through Noor now.)
-4:20.4      Noor: go fails: there is no way through
+4:20.4      . Noor tries to act (go) and cannot: there is no way through
 4:20.5    . a pickup hit: b a grey saloon, v 3.1
 4:20.6      > Noor: run low to Sunday, shoulder under him, arms on his shoulders, keep the key turning; walk him to the flyer door as it turns
 4:20.7      > Sunday: kneel still in front of Noor, shoulders up to the arms; look at Noor
-4:20.8      Teague: hold fails
+4:20.8      . Teague tries to act (hold) and cannot
             > Teague: get my arm round Sunday's chest from behind, hold his shoulders hard into the arms; two rounds at the legs of the one in the yellow vest   [The arms are not here. Noor has them, 4 meters from Sunday.]
 4:20.9    . the one in the yellow vest reflex: do aside, by a grey saloon
             (V thinks: Gold lights. She's back.)
@@ -3244,7 +3246,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:21.5      * the red one, at once (made up 1.2 s before): teague shoots -> gray sedan: drive at the gun, stop between; the one in the yellow vest: stay low, keep both hands on the card
           . Teague shot: at the one in the yellow vest, stop a pickup
           . the red one sends: do to, text gray sedan: drive at the one in the yellow vest, stop between
-            the one in the yellow vest: go fails
+            . the one in the yellow vest tries to act (go) and cannot
 4:21.8    . a pickup hit: b a white compact, v 9.1
 4:22.0    . a blue coupe lets machine
 4:22.2      (Sunday thinks: Same voice. This time somebody else said it for me.)
@@ -3268,7 +3270,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the waiter reflex: do aside, by a white compact
 4:25.9      > Teague: arm round Sunday's chest from behind, hold him up, two fingers on his neck; pull Noor in by the sleeve till the arms sit on his shoulders
 4:26.3    . a grey saloon hit: b a grey saloon, v 4.0
-4:26.4      Noor: go fails: there is no way through
+4:26.4      . Noor tries to act (go) and cannot: there is no way through
 4:26.8  SUNDAY (to Noor): She was awake. She heard me say it.
 4:26.9      (Teague thinks: Five meters back, everybody else. That's me now.)
             (V thinks: Whole page of fine print. Finally good for somebody.)
@@ -3276,18 +3278,18 @@ All rights reserved. For reading only; nothing else without our written permissi
             (Noor thinks: He announced me. Even now, he announced me.)
 4:27.2      > the red one: the one in the yellow vest: stay low behind the gray sedan, both hands on the lit white card, pull; delivery car: drive between Sunday and the flyer, stop there
           . the red one sends: do to, text delivery car: drive between sunday and the flyer, stop there
-4:27.4      V: go fails: there is no way through
+4:27.4      . V tries to act (go) and cannot: there is no way through
 4:27.5      > Teague: get to Sunday, arm round his chest from behind, hold him still against the arms; two rounds at the legs of the one in the yellow vest
 4:28.0    . a pickup hit: b a grey saloon, v 3.1
 4:28.2      > Noor: run low round the black pickup to Sunday, shoulder jammed under him; key back in the coupling, keep turning
 4:28.3      (Sunday thinks: Same voice, same question, and this time she answered it for me.)
 4:28.8      > V: grab Sunday round the chest from behind, hold him up and still for Noor's key; keep the smg on the yellow vest
-            V: hold fails
+            . V tries to act (hold) and cannot
 4:29.0      (the red one thinks: He has the seat, and he shouts another name. Why does he give it away?)
             (Teague thinks: Nine seconds. I've had longer landings.)
 4:29.2    . a grey saloon hit: b a grey saloon, v 3.1
           . the waiter reflex: do aside, by a pickup
-4:29.3      the one in the yellow vest: cover fails: nothing to hide behind
+4:29.3      . the one in the yellow vest tries to act (cover) and cannot: nothing to hide behind
 4:29.6      (V thinks: You came back into the fire for me. My turn.)
 4:29.7    . a grey saloon hit: b a delivery car, v 5.7
 4:29.9  NOOR (to Sunday, shouts): Nine! Eight! Feet, liar! Client's you, I said it already!
@@ -3316,7 +3318,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:30.7    . V has: what a small steel key, frm Noor, hand l
 4:30.8      > the red one: delivery car: drive between Sunday and the flyer, stop across the way in; take hold of the black limousine   [You can reach for 2 at a time, no more.]
           . the red one sends: do to, text delivery car: drive between sunday and the flyer, stop across the way in
-4:30.9      Noor: push fails: it was too far away
+4:30.9      . Noor tries to act (push) and cannot: it was too far away
           . the one in the yellow vest reflex: do aside, by a white compact
 4:31.2    . a grey saloon hit: b a pickup, v 3.1
 4:31.6      > V: hold Sunday up from behind, still, for Noor's key; keep the smg on the yellow vest
@@ -3330,7 +3332,7 @@ All rights reserved. For reading only; nothing else without our written permissi
             (the red one thinks: He says the client is Noor. The card does not listen to him either.)
 4:32.7      (V thinks: Never thanked him. Not now either.)
 4:32.9      > Teague: kneel behind Sunday, arm round his chest, hold his shoulders hard into the arms; two fingers on his neck
-            Teague: cover fails: nothing to hide behind
+            . Teague tries to act (cover) and cannot: nothing to hide behind
 4:33.1    . Noor reflex: do aside, by a blue coupe
           . the cook reflex: do rolls, by a grey saloon
 4:33.2    . V struggle: what a small steel key
@@ -3346,7 +3348,7 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the one in the yellow vest reflex: do aside, by a blue coupe
 4:33.6    . a blue coupe hit: b a white compact, v 4.4
 4:33.7      (Sunday thinks: Two years, and it fits in one breath.)
-            V: take fails: it is not there any more
+            . V tries to act (take) and cannot: it is not there any more
 4:33.8    . a blue coupe lands
 4:33.9      * Sunday, at once (made up 0.3 s before): a car comes at noor -> get up, push Noor away with my whole weight
 4:34.0      (Teague thinks: Red lamps. Something's coming down the street, and I've only got two hands.)
@@ -3360,7 +3362,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:35.3  THE RED ONE (out of Sunday's phone): Not her!
 4:35.4      > Sunday: hold still under the key until it clicks; then get up on my feet, go with Noor to the flyer door
 4:35.5      > V: let go of the key, grab Noor and drag her behind the black pickup
-            V: give fails
+            . V tries to act (give) and cannot
           . V lies: what a small steel key
 4:35.7    . a grey saloon hit: b a pickup, v 3.4
 4:35.9      (the red one thinks: The card said thank you to Sunday. Nobody has asked me who I am.)
@@ -3378,7 +3380,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:37.7      > V: shoot the one in the yellow vest, three rounds; grab the small steel key
 4:38.0      > the red one: the one in the yellow vest: take the lit white card out of Noor's hands, hold it flat on the heart; blue coupe: drive between Teague and the one in the yellow vest, stop there
           . the red one sends: do to, text blue coupe: drive between teague and the one in the yellow vest, stop there
-            the one in the yellow vest: hold fails
+            . the one in the yellow vest tries to act (hold) and cannot
             (Noor thinks: Awake. So the paper lied too. He goes anyway.)
           . a white compact hit: b a grey saloon, v 4.2
 4:38.2      * Sunday, at once (made up 1.5 s before): a car comes at noor -> push Noor away with my whole weight
@@ -3404,15 +3406,15 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:40.2    . Noor reflex: do aside, by a blue coupe
 4:40.4      (Sunday thinks: She calls me liar and keeps on turning.)
 4:40.6      > Noor: grab the small steel key off the ground; run low round the black pickup to Sunday, dragging V along if V won't let go
-            Noor: push fails
+            . Noor tries to act (push) and cannot
           . a grey saloon hit: b a white compact, v 3.3
 4:40.7    . a blue coupe turn: go 281.5
           . a blue coupe blink: n 2
 4:40.8    . V has: what a small steel key, hand l
 4:41.1      > Teague: run low to the small steel key and grab it; back to Sunday, arms against his shoulders, key in and turn   [The arms go on with the small steel key, and it is not here. V has it, 6 meters from Sunday. The arms go on with the small steel key, and it is not here. V has it, 6 meters from Sunday.]
-            Teague: go fails
+            . Teague tries to act (go) and cannot
 4:41.3      > V: shoot the one in the yellow vest, three rounds; grab the small steel key and run to Sunday
-            V: go fails
+            . V tries to act (go) and cannot
           . V in way: by Noor, at the one in the yellow vest
 4:41.5      > the red one: the one in the yellow vest: grab the lit white card with both hands, pull it from Noor; gray sedan: drive between V and the one in the yellow vest, stop there
           . the red one sends: do to, text gray sedan: drive between v and the one in the yellow vest, stop there
@@ -3425,15 +3427,15 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:42.0      (V thinks: Seat beside me's empty. Not now.)
 4:42.1    . a grey saloon hit: b a white compact, v 4.4
 4:42.4      > Sunday: push Noor with my whole weight, behind the gold old hatchback; stand between her and the street
-            Sunday: push fails
+            . Sunday tries to act (push) and cannot
 4:43.0      (Teague thinks: He has minutes. I have a few more. He goes first.)
 4:43.1    . the one in the brown suit reflex: do aside, by a pickup
 4:43.3      > Noor: twist away from the yellow vest, lit card tight in my fist; snatch up the small steel key on the way to Sunday
-            Noor: pick fails
+            . Noor tries to act (pick) and cannot
 4:43.4      > Noor: drop flat behind the blue coupe, out of the way of what's coming; then low and fast to Sunday, shoulder under him
-            Noor: go fails
+            . Noor tries to act (go) and cannot
           . Noor cover: what a blue coupe
-            Noor: carry fails: too heavy
+            . Noor tries to act (carry) and cannot: too heavy
 4:43.6      (the red one thinks: He gave his own name away, and it came back to him. Nobody has sent me one.)
             (Sunday thinks: No arms, and I'm still the biggest thing on this street.)
 4:43.7    . the one in the brown suit reflex: do aside, by a pickup
@@ -3448,13 +3450,13 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:44.0    . Noor cover gone: what a blue coupe
 4:44.9      (Noor thinks: She heard him. So she wasn't alone.)
             > Teague: run low to Sunday, press the arms hard onto his shoulders; hold them there, my back to the yellow vest
-            Teague: go fails
+            . Teague tries to act (go) and cannot
 4:45.1      (V thinks: Twenty seconds. He went back for me.)
 4:45.2    . the one in the yellow vest reflex: do aside, by a blue coupe
 4:45.3  THE RED ONE (out of Sunday's phone): Stay and say the rest!
             (the red one thinks: The cook has stopped. He was told to pick up the card. Why does he not do it?)
 4:45.6      > V: shoot the one in the yellow vest, three rounds; run to Sunday and take hold of him
-            V: hold fails
+            . V tries to act (hold) and cannot
           . V in way: by Sunday, at the one in the yellow vest
 4:45.7      > Teague: run to Sunday with the two black steel arms; press them hard onto his shoulders
           .  end: text nobody, answered Night Shift
@@ -3472,26 +3474,26 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:47.5    [sight, for Sunday alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
 4:47.6      > Sunday: go low to Noor behind the blue coupe; kneel beside her, my back to the street
 4:47.7      * Teague, at once (made up 0.3 s before): the one in the yellow vest comes at sunday -> put myself between them, shoot him, two rounds
-            Teague: hold fails
+            . Teague tries to act (hold) and cannot
 4:48.0    . the one in the brown suit reflex: do aside, by a pickup
 4:48.3      (Sunday thinks: An empty seat. This time I didn't take it from anybody.)
 4:48.5  THE LAMP POSTS (shouts): This block has been reported empty. Clearing begins in ten minutes.
-4:48.6      Noor: take fails: it is not there any more
+4:48.6      . Noor tries to act (take) and cannot: it is not there any more
           . Sunday pushes: whom Noor
 4:48.8      (Noor thinks: It flew off empty. I had it in my hand and it flew off empty.)
 4:48.9    . the one in the brown suit reflex: do aside, by a pickup
 4:49.0      > the red one: the one in the yellow vest: let go of the card, step behind the gray sedan, look up after the flyer; gray sedan: stand between V and the one in the yellow vest
           . the red one sends: do to, text gray sedan: stand between v and the one in the yellow vest
-            the one in the yellow vest: drop fails: it is not in the hand
-            the one in the yellow vest: go fails
-            the one in the yellow vest: cover fails: nothing to hide behind
+            . the one in the yellow vest tries to act (drop) and cannot: it is not in the hand
+            . the one in the yellow vest tries to act (go) and cannot
+            . the one in the yellow vest tries to act (cover) and cannot: nothing to hide behind
 4:49.1    . a grey saloon turn: go 289.9
           . a grey saloon blink: n 2
-4:49.2      Sunday: go fails: does not move any more
+4:49.2      . Sunday tries to act (go) and cannot: does not move any more
           . Sunday out: how the heart
 4:49.4      * V, at once (made up 2.8 s before): sunday goes down -> catch him, drag him behind the black pickup
             * Noor, at once (made up 0.6 s before): sunday goes down -> drop under him, his head on my knees, fists on his chest, pushing
-            Noor: hold fails
+            . Noor tries to act (hold) and cannot
             * Teague, at once (made up 2.0 s before): sunday goes down -> drop beside him, arms onto his shoulders, two fingers on his neck
 4:49.6      > Noor: take the small steel key out of V's hand; run to Sunday, key into his coupling and turn
 4:49.9    . the one in the yellow vest reflex: do freezes, by a grey saloon
@@ -3501,19 +3503,19 @@ All rights reserved. For reading only; nothing else without our written permissi
           . the red one sends: do to, text blue coupe: into one of your gray sedans's way
 4:50.7      * Noor, at once (made up 1.9 s before): a red machine comes at sunday or me -> haul him round the far side of the gray sedan
 4:50.9      * V, at once (made up 4.3 s before): a red machine comes at noor -> pull Noor behind the black pickup
-            V: pull fails
+            . V tries to act (pull) and cannot
 4:51.1      (Noor thinks: It flew off empty. I said his name and it flew off empty.)
 4:51.2      > V: shoot the one in the yellow vest, three rounds; run to Sunday, drag him behind the black pickup
 4:51.4      * the red one, at once (made up 1.3 s before): sunday goes down -> the one in the yellow vest: stand still, look at Sunday
-            the one in the yellow vest: cover fails
+            . the one in the yellow vest tries to act (cover) and cannot
 4:51.5    [sight, for Teague alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
 4:51.7      (Teague thinks: Two minutes in him. Maybe less in me. He comes first.)
 4:51.8      * Noor, at once (made up 0.7 s before): sunday goes down -> go down with him, my knees under his head, keep turning the key
-            Noor: go fails
+            . Noor tries to act (go) and cannot
             > Noor: grab Sunday by the coat and run him to Teague; small steel key tight in my other fist
 4:51.9  NOOR (shouts): Eight! Seven! I've got you, liar, breathe!
 4:52.0      * Teague, at once (made up 0.3 s before): sunday goes down -> go down with him, keep the arms on his shoulders, two fingers on his neck
-            Teague: go fails
+            . Teague tries to act (go) and cannot
 4:52.3      (V thinks: Never said thanks. Not like this.)
 4:52.8    . a grey saloon hit: b a blue coupe, v 11.4
 4:52.9    . a grey saloon taken: old red
@@ -3537,17 +3539,17 @@ All rights reserved. For reading only; nothing else without our written permissi
         | for m in mine():
         |     m.hold()
 4:53.2      > V: grab Sunday by the collar, drag him behind the black pickup
-            V: hold fails
+            . V tries to act (hold) and cannot
 4:53.4      (Noor thinks: She was awake. Two years he let me have it wrong. Later. Arms first.)
 4:53.5    [sight, for V alone] The line between the posts hums a few steps from you. What runs into it is thrown back, and every chip in it is dead.
           . a blue coupe hit: b a grey saloon, v 9.4
 4:53.6      > Teague: run low to Sunday, drop beside him; press the two black steel arms onto his shoulders
-            Teague: go fails
+            . Teague tries to act (go) and cannot
             > Teague: run the last steps to Sunday, drop beside him, press the two steel arms hard onto his shoulders; two fingers on his neck
           . V drags: whom Sunday
-4:53.7      Noor: pull fails
+4:53.7      . Noor tries to act (pull) and cannot
             > Noor: yank V by the belt out of the gray sedan's way, to me; run low to Sunday, key into his coupling and turn
-4:54.0      the one in the yellow vest: take fails: it was too far away
+4:54.0      . the one in the yellow vest tries to act (take) and cannot: it was too far away
 4:54.2      (V thinks: Never said thanks. Not like this.)
 4:54.3  V (to Night Shift, low): Shift! Gray sedan. Ram it!
 4:54.5      (Noor thinks: He said he's holding still. Not this still.)
@@ -3561,7 +3563,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:55.6    . the one in the yellow vest holds: whom V
 4:55.9    . the one in the brown suit reflex: do aside, by a black pickup
             > Noor: run to Sunday and drop on my knees by him; small steel key into his coupling and turn   [The arms are not here. Teague has them, 5 meters from Sunday. The arms are not here. Teague has them, 5 meters from Sunday.]
-            Noor: go fails
+            . Noor tries to act (go) and cannot
 4:56.0    . the cook reflex: do rolls, by a white compact
           . V lets go: of Sunday
           . the one in the yellow vest lets go: of V
@@ -3575,7 +3577,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:58.1  NOOR (to Sunday, shouts): One! Two! You promised, you shit! Three! Move something, liar!
             > V: shoot the one in the yellow vest, three rounds; grab Sunday by the collar, drag him behind the gray sedan
 4:58.2    . V shot: at the one in the yellow vest, hit the one in the yellow vest
-            the one in the yellow vest: hold fails
+            . the one in the yellow vest tries to act (hold) and cannot
           . the one in the yellow vest hit: by V, how shot, hp 51
           . the one in the yellow vest down: how shot, by V
           . the one in the yellow vest eyes: to own
@@ -3591,7 +3593,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 4:59.3      (V thinks: Seat's gone. He's still here.)
 4:59.4      * Teague, at once (made up 1.0 s before): the one in the yellow vest gets within three meters of sunday -> turn and shoot him, two rounds
             > Noor: run low to Sunday and drop on my knees by him; small steel key into his coupling and turn
-            Teague: hold fails
+            . Teague tries to act (hold) and cannot
           . Teague shot: at the one in the yellow vest
 4:59.6      (the red one thinks: The flyer went up with nobody in it. The seat was empty, and nobody sat.)
 4:59.7    . Teague shot: at the one in the yellow vest, hit the one in the yellow vest
@@ -3604,7 +3606,7 @@ All rights reserved. For reading only; nothing else without our written permissi
 5:01.3    . the one in the brown suit reflex: do aside, by a white compact
             (the red one thinks: The seat went up empty. Nobody sits in it. Why did we all want it?)
 5:02.1      (Noor thinks: She was awake. Later. He doesn't get to go before I've yelled at him.)
-5:02.4      V: go fails: there is no way through
+5:02.4      . V tries to act (go) and cannot: there is no way through
           . the cook reflex: do rolls, by a pickup
 5:02.5      (Teague thinks: The seat's hers, V says. I'm bleeding too. He's still first.)
         TEAGUE (to Noor): Key in, now. Turn it till it bites.

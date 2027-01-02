@@ -343,7 +343,7 @@ const W0 = {
   button: ["Say the name", "就报这个名字"],
   empty: ["This card has no name. Who is the client?", "此卡未登记姓名。请问谁是客户？"],
   too_many: ["One client, please.", "一次只接一位，谢谢。"],
-  private: ["The name stays on this page. Nothing is sent anywhere.", "名字只留在这一页上，不会发到别处。"],
+  private: ["", ""],
   card_text: ["One seat is kept for you. Somebody said your name.", "给你留了一个座位。有人报了你的名字。"],
   card_small: ["Not transferable. Everybody tries.", "不得转让，虽然人人都想让。"],
   card_name: ["Client: {name}.", "已登记：{name}。"],
@@ -392,7 +392,7 @@ function mount(element, opt = {}) {
     const show = () => { busy = false; root.classList.add('is-lit'); say.textContent = done.me ? `${w('me_name')} ${w('me_after')}` : `${w('card_name').replace('{name}', () => done.name)}${egg ? ' ' + w(egg[1]) : ''}`; quiet.textContent = `${matchMedia('(any-pointer: coarse)').matches ? w('hold') + (L ? '' : ' ') : ''}${w('private')}`; if (!quick) { S.chime(); send.focus({ preventScroll: true }); tell('client', { me: done.me, name: done.name }); } };
     if (quick || calm()) return show(); root.classList.add('sparks'); setTimeout(() => { if (dead) return; root.classList.remove('sparks'); show(); }, 620);
   }
-  function fresh() { done = null; root.classList.remove('is-lit', 'me'); say.textContent = ''; name.value = ''; kin.value = ''; quiet.textContent = w('private'); name.focus({ preventScroll: true }); }
+  function fresh() { done = null; root.classList.remove('is-lit', 'me'); say.textContent = ''; name.value = ''; kin.value = ''; quiet.textContent = ''; name.focus({ preventScroll: true }); }
   name.addEventListener('input', () => { if (signs(name.value).length > 24) name.value = cutTo(name.value, 24); say.textContent = ''; S.key(); });
   kin.addEventListener('input', () => { if (signs(kin.value).length > 24) kin.value = cutTo(kin.value, 24); clearTimeout(late); late = setTimeout(() => done && finish(true), 220); }); kin.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(late); finish(true); send.focus(); } });
   const blob = async isWide => { let c = done.canvas; if (isWide) { c = document.createElement('canvas'); paint(c, 1200, 630, print(true)); } return new Promise(r => c.toBlob(r, 'image/jpeg', .92)); };

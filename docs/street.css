@@ -786,12 +786,12 @@ html[data-motion=calm] .n-stage::after{animation:none!important;width:100%}
 .f-cards{display:grid;gap:18px;margin-top:clamp(20px,2.2vw,34px)}
 .f-card{--fx-shout:var(--shout);--fx-plate:var(--plate);display:flex;flex-direction:column;background:var(--deep);box-shadow:0 0 0 1px var(--line);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
 .f-pic{position:relative;display:block;flex:1 0 auto;width:100%;aspect-ratio:16/9;overflow:hidden;background:#000}
-.f-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.f-card[data-film=ring] video{object-position:30% 50%}.f-card[data-film=drive] video{object-position:80% 50%}@media (min-width:1000px){.f-card[data-film=drive] video{object-position:50% 62%}}
+.f-pic :is(video,img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.f-card[data-film=ring] img{object-position:58% 50%}#ending{scroll-margin-top:84px}.f-card[data-film=drive] video{object-position:80% 50%}@media (min-width:1000px){.f-card[data-film=drive] video{object-position:50% 62%}}
 .f-pic::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(4,6,12,.86))}
 .f-name{position:absolute;z-index:2;left:18px;bottom:16px}.f-name .fx-name{font-size:clamp(40px,3.5vw,58px)}.f-name .fx-update{font-size:clamp(32px,2.8vw,46px)}
 .f-go{position:absolute;z-index:2;left:14px;top:14px;display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:0 14px 0 12px;background:rgba(4,6,12,.8);box-shadow:inset 0 0 0 2px var(--cy);color:var(--bone);font:600 18px/1 var(--plate)}.f-go svg{width:14px;height:16px;color:var(--cy)}.f-go b{font-weight:600;font-variant-numeric:tabular-nums}
 .f-pic:has([data-goon]:not(:empty)) .f-go b{display:none}
-.f-pic:hover .f-go{background:var(--cy);color:var(--night)}.f-pic:hover .f-go svg{color:inherit}.f-pic:hover video{filter:brightness(1.12)}.f-pic:active .f-go{transform:scale(.97)}.f-pic:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+.f-pic:hover .f-go{background:var(--cy);color:var(--night)}.f-pic:hover .f-go svg{color:inherit}.f-pic:hover :is(video,img){filter:brightness(1.12)}.f-pic:active .f-go{transform:scale(.97)}.f-pic:focus-visible{outline:3px solid #fff;outline-offset:-4px}
 .f-text{padding:15px 18px 0;font-size:16.5px;line-height:1.46}html[lang^=zh] .f-text{font-size:15.5px;line-height:1.72}.f-text p+p{margin-top:.55em}
 .f-to{padding:4px 18px 8px}
 /* a name where it comes for the first time: with its small round face */

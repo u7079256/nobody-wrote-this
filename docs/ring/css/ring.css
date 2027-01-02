@@ -1,7 +1,7 @@
-@font-face{font-family:BarlowC;font-weight:800;font-display:block;src:url(../fonts/BarlowCondensed-ExtraBold.ttf)}
+@font-face{font-family:BarlowC;font-weight:800;font-display:swap;src:url(../fonts/BarlowCondensed-ExtraBold.ttf)}
 @font-face{font-family:BarlowC;font-weight:600;font-display:swap;src:url(../fonts/BarlowCondensed-SemiBold.ttf)}
 /* the same letters without dash, dots and quotes: these three come from the Chinese font */
-@font-face{font-family:BarlowZ;font-weight:800;font-display:block;src:url(../fonts/BarlowCondensed-ExtraBold.ttf);unicode-range:U+0-2013,U+2015-2017,U+201E-2025,U+2027-2E7F}
+@font-face{font-family:BarlowZ;font-weight:800;font-display:swap;src:url(../fonts/BarlowCondensed-ExtraBold.ttf);unicode-range:U+0-2013,U+2015-2017,U+201E-2025,U+2027-2E7F}
 @font-face{font-family:BarlowZ;font-weight:600;font-display:swap;src:url(../fonts/BarlowCondensed-SemiBold.ttf);unicode-range:U+0-2013,U+2015-2017,U+201E-2025,U+2027-2E7F}
 @font-face{font-family:PlexM;font-weight:500;font-display:swap;src:url(../fonts/IBMPlexMono-Medium.ttf)}
 :root{/* the names of the whole site (src/css/1_street.css): --key only for the button that starts a film, --cy for what can be pressed, is chosen, is current; --shift is Night Shift's own colour and nothing else's */
@@ -126,7 +126,12 @@ html:not([data-only]) .leave,.stage.whole .leave{display:flex}html[data-only] .s
 /* the picture stands still: a large sign on it, whatever stopped it */
 .set.still:not(.ready):not(.done):not(.moving) .start{display:grid;place-items:center;left:var(--px);top:var(--py);width:clamp(76px,6.6vw,108px);aspect-ratio:1;border-radius:50%;background:rgba(4,6,12,.66);box-shadow:0 0 0 2px var(--cy)}.set.still:not(.ready) .start svg{width:46%;margin-left:7%}.set.still:not(.ready) .start span{position:absolute;font-size:0}
 /* inside another page, the bar held at the lower edge of the window */
-.stage.lifted .key{visibility:hidden}.stage:is(:fullscreen,.whole) .bar{transform:none!important}
+.small.lifted .key,.flat.lifted .key{visibility:hidden!important}.stage:is(:fullscreen,.whole) .bar{transform:none!important}
+/* it runs without sound: a word on the picture says so, and turns it on */
+.hear{position:absolute;z-index:5;right:calc(100% - var(--px) - var(--pw)/2 + 10px);top:calc(var(--py) - var(--ph)/2 + 8px + var(--told,0px));display:flex;align-items:center;gap:.5em;padding:.5em .8em .55em .7em;background:var(--cy);color:var(--ink);font-size:clamp(17px,1.3vw,22px);line-height:1;clip-path:var(--cutc);--cut:9px;visibility:hidden}.hear[hidden]{display:none}.hear svg{width:1.25em;fill:currentColor}.hear:hover{background:#fff}
+.set:not(.loud):not(.still):not(.done):not(.moving) .hear{visibility:visible}.small .hear{right:10px;font-size:17px;padding:.62em .8em .66em .7em}.flat .hear{top:var(--py);transform:translateY(-100%)}
+/* sideways: the chapter caption keeps to the strip under the picture, off the play button */
+.stage.flat .tale{font-size:13.5px;line-height:1.14;padding:2px 6px 3px 4px}html[lang^=zh] .stage.flat .tale{font-size:13px;line-height:1.24}
 /* its last second */
 .fin{position:absolute;z-index:4;display:none;flex-direction:column;align-items:flex-start;justify-content:center;gap:.5em;padding:0 5%;background:rgba(4,6,12,.82)}.done .fin{display:flex}.done .subs{visibility:hidden}
 .fin p{font-size:calc(var(--ph)*.17);line-height:.9;text-transform:uppercase;text-wrap:balance}html[lang^=zh] .fin p{font-size:calc(var(--ph)*.125);line-height:1.14}

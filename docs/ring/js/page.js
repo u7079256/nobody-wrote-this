@@ -6,7 +6,7 @@ const step = (x, a, b) => clamp((x - a) / (b - a), 0, 1), G = { street: window.D
 const script = (src, then) => { const s = document.createElement('script'); s.src = src; s.onload = s.onerror = then; document.body.append(s); };
 
 /* ---------- 1: the stage ---------- */
-const sec = $('#live'), stage = $('#live .stage'), open = $('.open'), filmB = $('#film'), WAY = .95; $('#into').onclick = () => down();
+const sec = $('#live'), stage = $('#live .stage'), open = $('.open'), filmB = $('#film'), WAY = .95; $('#into').onclick = () => { down(); hear(); };
 /* the fourth night follows by itself only for him who has made the one click */
 const FILMSEEN = () => { try { return localStorage.getItem('nwt-seen') === '1'; } catch { return false; } }, open4 = () => FILMSEEN() || !$('#after').hidden, shown = () => open4() ? STAGE : STAGE.filter(k => k !== 'n07'), after = id => { const L = shown(); return L[(L.indexOf(id) + 1) % L.length]; }, label = id => id === FIRST ? zh() ? '这一夜' : 'One night' : zh() ? `第${'一二三四'[LIVE.indexOf(id)]}夜` : `Night ${LIVE.indexOf(id) + 1}`;
 /* one part alone, inside another page: ?only=stage | program | four | six | numbers (embed.js) */
@@ -38,9 +38,11 @@ function goto2(w, hold) {
   else { if (w.t !== null && w.t !== undefined && w.t !== '') live.jump(+w.t); else if (w.fresh) live.jump(good()); if (w.who !== undefined && w.who !== null) live.choose(COL[w.who] ? w.who : null); }
   if (hold || calm && !w.play) { live.stop(); if (!hold) stage.classList.add('ready'); } else { live.play(); if (!live.plain) live.tell(); }
 }
-addEventListener('message', e => { const m = e.data; if (!m || !m.ring) return; if (m.lang) { H.lang = m.lang === 'zh' ? 'zh-CN' : 'en'; words(); } if (m.mode) live.view(m.mode); if (m.room) { room = m.room; all(); } if (m.go) { soloed = 1; goto2(Object.assign({ play: 1 }, m.go)); } if (m.stop) live.stop(); if (m.play) live.play(); if (m.full) big1(); });
+addEventListener('message', e => { const m = e.data; if (!m || !m.ring) return; if (m.lang) { H.lang = m.lang === 'zh' ? 'zh-CN' : 'en'; words(); } if (m.mode) live.view(m.mode); if (m.room) { room = m.room; all(); } if (m.go) { soloed = 1; goto2(Object.assign({ play: 1 }, m.go)); } if (m.sound && !live.loud && SOUND[live.id]) live.sound(true); if (m.stop) live.stop(); if (m.play) live.play(); if (m.full) big1(); });
 function tell() { if (!ONLY || parent === window) return; if (ONLY === 'stage') { const h = room ? HIGH(innerWidth, room, live.plain) : 0; stage.style.height = h && !full() ? h + 'px' : ''; if (h && h !== tell.h) { tell.h = h; say({ ringheight: h }); } return; } if (SOLO) return; const e = ONLY === 'four' ? $('#four') : $('#count'), h = Math.ceil(e.getBoundingClientRect().height); if (h && h !== tell.h) { tell.h = h; say({ ringheight: h }); } }
 function theatre(dt) { if (SOLO) { if (!inview && !full()) { if (live.on) { live.stop(); live.held = 1; } return; } solo(); live.frame(dt, 1); return; } if (ONLY) return; const r = sec.getBoundingClientRect(); const way = r.bottom > vh * .6 && live.p >= 1 ? 'night' : ''; if ((H.dataset.way || '') !== way) { if (way) H.dataset.way = way; else delete H.dataset.way; } if (r.bottom < vh * .25 || r.top > vh) { if (live.on) { live.stop(); live.held = 1; } return; } const p = calm ? (-r.top > vh * WAY * .5 ? 1 : 0) : clamp(-r.top / (vh * (WAY - .06)), 0, 1), o = 1 - step(p, .04, .5); if (open.o !== o) { open.o = o; open.style.opacity = o; open.style.visibility = o ? '' : 'hidden'; } live.frame(dt, p); }
+/* somebody has pressed a button that leads into the night: then it is heard as well */
+const hear = () => { if (SOUND[live.id] && !live.loud) live.sound(true); };
 /* down onto the stage */
 const down = how => scrollTo({ top: sec.getBoundingClientRect().top + scrollY + vh * WAY + 2, behavior: how || (calm ? 'auto' : 'smooth') });
 /* the films: each in its place under the stage, the first one at the top, too. A place without its file does not show. */
@@ -127,7 +129,7 @@ function link() {
 }
 addEventListener('hashchange', link);
 /* the way "Into the night" in the bar leads to this very page: also when the address does not change by it */
-document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-to=night]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || a.pathname !== location.pathname) return; e.preventDefault(); down(); });
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-to=night]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || a.pathname !== location.pathname) return; e.preventDefault(); down(); hear(); });
 if (ONLY === 'four') unfold();
 addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const p = big || (live.p >= 1 && sec.getBoundingClientRect().bottom > vh * .5 && !$('dialog[open]') ? live : null); if (!p) return; const T = e.target, btn = T.closest && T.closest('button,a'); if (e.key === ' ' && !btn) { e.preventDefault(); p.toggle(); } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); p.jump(p.t + (e.key === 'ArrowLeft' ? -5 : 5)); } else if (p === live && !live.plain && /^[1-6]$/.test(e.key)) { const w = ['girl', 'big', 'medic', 'v', 'shift', 'red'][+e.key - 1]; p.choose(p.who === w ? null : w); } else if (p === live && e.key === '0') p.choose(null); else if (p === live && e.key === 'Escape') { if (!live.shutMenus() && !full() && !ONLY) leave(); } });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(all, 90); });
