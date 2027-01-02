@@ -722,6 +722,15 @@ html[lang] #page .toy[data-toy]:has(>*){min-height:0}                           
 }
 
 #watch:has([data-goon]:not(:empty)) .w small{display:none}
+/* four buttons, two rows of two: the film, its trailer; their minds, the paper */
+#page>#top .tell .do{display:grid;grid-template-columns:repeat(2,auto);justify-content:end;gap:16px 20px}#page>#top .tell .do .ring{margin:0}
+@media (min-width:760px) and (min-height:481px){html[lang^=en] #page>#top .tell{grid-template-columns:minmax(0,1fr) auto}#page>#top .tell .do{margin:0}}
+@media (max-width:759px) and (min-height:481px){#page>#top .tell .do{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;margin:9px 0 0}#page>#top .tell .do .ring{padding-left:.3em;padding-right:.3em}html[lang^=zh] #page>#top h1{margin-top:12px}html[lang^=zh] #page>#top .tell{padding-top:10px}html[lang^=zh] #page>#top .tell .lead{line-height:1.56}}
+@media (min-width:380px) and (max-width:759px){#page>#top .tell .do [data-play=trailer] small{display:inline}}
+@media (max-height:480px) and (min-width:560px){html[lang] #page>#top .tell{grid-template-columns:minmax(0,1fr) auto}#page>#top .tell .do{gap:9px 11px;margin:0}#page>#top .tell .do .ring{font-size:17px;padding-left:.6em;padding-right:.6em}#page>#top .tell .do .ring small{display:none}}
+@media (min-width:760px){html[lang^=en] #page>#top .tell{column-gap:24px}}@media (min-width:960px) and (max-width:1299px){html[lang^=en] #page>header#top .tell{grid-template-columns:minmax(0,1fr) auto}}
+/* the smallest telephones: the line under the text goes, so that all four buttons stand on the first screen */
+@media (max-width:379px) and (min-height:481px) and (max-height:700px){#page>#top .tell .tongue{display:none}#page>#top .tell .do{gap:4px 12px;margin-top:6px}#page>#top .tell .do .ring{min-height:0;padding-top:8px;padding-bottom:8px}}
 
 /* ---------- the three kinds of things to press: .ring starts a film, .ring.open opens a place (both 1_street.css), and this, a word with a cyan line under it ---------- */
 .h-word{display:inline-flex;align-items:center;min-height:44px;font:600 18px/1.15 var(--plate);color:var(--bone);text-decoration:underline;text-decoration-color:var(--cy);text-decoration-thickness:2px;text-underline-offset:6px}
@@ -888,8 +897,8 @@ html[lang^=zh] .strings .says{font-family:StreetHan,var(--han);font-weight:800;f
 #page>#top h1 .sg::before{content:"";position:absolute;z-index:-1;inset:18% 7%;border:solid #121c29;border-width:0 4px}                 /* the two posts that hold both lines */
 /* the letter that is dying: a dark one lies over it and comes and goes; the word stays one tube */
 #page>#top h1 .word{position:relative}#page>#top h1 .off{position:absolute;z-index:1;left:0;top:0;letter-spacing:.022em;color:transparent;-webkit-text-stroke:0}
-#page>#top h1 .off b{font-weight:inherit;color:#1b2436;-webkit-text-stroke:.085em #150d1d;paint-order:stroke fill;stroke-linejoin:round;opacity:0;animation:goes 7.2s steps(1) 2.4s infinite}
-@keyframes goes{0%,58%{opacity:0}59%{opacity:.85}60%{opacity:0}63%{opacity:.9}64%{opacity:.2}65%{opacity:1}73%{opacity:.3}74%{opacity:.95}76%{opacity:0}77%{opacity:.7}78%,100%{opacity:0}}
+#page>#top h1 .off b{font-weight:inherit;color:#1b2436;-webkit-text-stroke:.085em #150d1d;paint-order:stroke fill;stroke-linejoin:round;opacity:0;animation:goes 7.2s steps(1) 6s infinite}
+@keyframes goes{0%,58%{opacity:0}59%{opacity:.5}60%{opacity:0}63%{opacity:.55}64%{opacity:.15}65%{opacity:.6}73%{opacity:.2}74%{opacity:.56}76%{opacity:0}77%{opacity:.45}78%,100%{opacity:0}}
 /* the second line: dark glass, and over it the light */
 #page>#top h1 .glass{position:relative;display:inline-block;z-index:0;letter-spacing:.022em;color:#0b1a24;-webkit-text-stroke:.05em #2b5561;paint-order:stroke fill;stroke-linejoin:round}
 #page>#top h1 .glass .tube{position:absolute;left:0;top:0;color:#EFFEFF;animation:catch .7s steps(1) calc(1s + var(--i)*.34s) both}
@@ -976,6 +985,7 @@ html[lang^=zh] .nw-out .nw-back{font-size:28px}
 #topbar .fx-films a:hover{color:var(--tb-cy)}#topbar .fx-films a[aria-current]{background:var(--tb-cy);color:#04060C;box-shadow:none}
 #topbar .fx-films a:focus-visible{outline:3px solid #fff;outline-offset:1px}
 #topbar .tb-more .fx-films,#topbar .tb-lab{display:none}
+#topbar .fx-films a small{display:none;font:600 14.5px/1 var(--tb-plate);margin-left:7px;opacity:.86}#topbar .fx-films i{font-style:normal}
 
 #topbar button{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:0;color:inherit;cursor:pointer;font:inherit;touch-action:manipulation}
 #topbar .tb-lang{position:relative;order:3;min-width:50px;height:36px;padding:0 11px;border-radius:7px;background:var(--tb-deep);box-shadow:0 0 0 1px var(--tb-line);font:800 16px/1 var(--tb-shout);text-align:center}
@@ -997,7 +1007,9 @@ html:not([lang^=zh]) #topbar .tb-lang{font:600 16px/1 "PingFang SC","Hiragino Sa
   #topbar .tb-more>.tb-git:hover{color:#04060C;background:var(--tb-cy)}
   #topbar .tb-more>a:hover{color:var(--tb-cy)}#topbar .tb-more>a[aria-current]{color:var(--tb-cy);box-shadow:inset 0 -3px 0 var(--tb-cy)}
 }
-@media (min-width:1300px){#topbar .tb-films{display:flex}}
+/* the word Films stands in the box of the three titles, and where there is room each has its length */
+@media (min-width:861px){#topbar .tb-films{display:flex;align-self:center;height:38px;padding:0 5px 0 12px;margin:0 -14px 0 6px;background:var(--tb-deep);box-shadow:0 0 0 1px var(--tb-line)}}
+@media (min-width:1300px){#topbar>.fx-films a small{display:inline}}
 /* narrow: they come down on a sheet under the bar, large, each with a line that says what is there */
 @media (max-width:1179px){
   #topbar .tb-lang{margin-left:auto;order:2}

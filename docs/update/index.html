@@ -562,6 +562,7 @@ html[lang^=zh] .nw-out .nw-back{font-size:28px}
 #topbar .fx-films a:hover{color:var(--tb-cy)}#topbar .fx-films a[aria-current]{background:var(--tb-cy);color:#04060C;box-shadow:none}
 #topbar .fx-films a:focus-visible{outline:3px solid #fff;outline-offset:1px}
 #topbar .tb-more .fx-films,#topbar .tb-lab{display:none}
+#topbar .fx-films a small{display:none;font:600 14.5px/1 var(--tb-plate);margin-left:7px;opacity:.86}#topbar .fx-films i{font-style:normal}
 
 #topbar button{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:0;color:inherit;cursor:pointer;font:inherit;touch-action:manipulation}
 #topbar .tb-lang{position:relative;order:3;min-width:50px;height:36px;padding:0 11px;border-radius:7px;background:var(--tb-deep);box-shadow:0 0 0 1px var(--tb-line);font:800 16px/1 var(--tb-shout);text-align:center}
@@ -583,7 +584,9 @@ html:not([lang^=zh]) #topbar .tb-lang{font:600 16px/1 "PingFang SC","Hiragino Sa
   #topbar .tb-more>.tb-git:hover{color:#04060C;background:var(--tb-cy)}
   #topbar .tb-more>a:hover{color:var(--tb-cy)}#topbar .tb-more>a[aria-current]{color:var(--tb-cy);box-shadow:inset 0 -3px 0 var(--tb-cy)}
 }
-@media (min-width:1300px){#topbar .tb-films{display:flex}}
+/* the word Films stands in the box of the three titles, and where there is room each has its length */
+@media (min-width:861px){#topbar .tb-films{display:flex;align-self:center;height:38px;padding:0 5px 0 12px;margin:0 -14px 0 6px;background:var(--tb-deep);box-shadow:0 0 0 1px var(--tb-line)}}
+@media (min-width:1300px){#topbar>.fx-films a small{display:inline}}
 /* narrow: they come down on a sheet under the bar, large, each with a line that says what is there */
 @media (max-width:1179px){
   #topbar .tb-lang{margin-left:auto;order:2}
@@ -662,24 +665,33 @@ body{background:radial-gradient(90vw 1100px at 0 1500px,rgba(34,104,255,.26),tra
 
 </style>
 <script>
+/* which file of a film: the plain one runs everywhere. The sharp one only when this browser says, asked once as the page loads, that it plays it smoothly; until the answer is there, and wherever something is missing, the plain one. tall: for a screen held upright. nwt-720: the sharp one did not run here, it is left alone for thirty days */
+window.FILMFILE = (() => {
+  const F = {"ring":{"file":"/nobody-wrote-this-films/v0102/let_it_ring_720.mp4","fine":"/nobody-wrote-this-films/v0102/let_it_ring_1080.mp4"},"uncut":{"file":"/nobody-wrote-this-films/v0102/one_night_720.mp4","fine":"/nobody-wrote-this-films/v0102/one_night_1080.mp4"},"drive":{"file":"/nobody-wrote-this-films/v0102/drive_720.mp4","fine":"/nobody-wrote-this-films/v0102/drive_1080.mp4"},"takeA":{"file":"/nobody-wrote-this-films/v0102/drive_take_a_720.mp4","fine":"/nobody-wrote-this-films/v0102/drive_take_a_1080.mp4"},"takeB":{"file":"/nobody-wrote-this-films/v0102/drive_take_b_720.mp4","fine":"/nobody-wrote-this-films/v0102/drive_take_b_1080.mp4"},"update":{"file":"/nobody-wrote-this-films/v0102/driver_update_1080.mp4"},"trailer":{"file":"/nobody-wrote-this-films/v0102/trailer_wide.mp4","tall":"/nobody-wrote-this-films/v0102/trailer_upright.mp4"}}, get = k => { const f = F[k]; return f.tall && innerHeight > innerWidth ? f.tall : f.fine && get.fine ? f.fine : f.file; }; get.all = F; get.fine = false; get.ask = Promise.resolve();
+  try {
+    const C = navigator.connection || {}, AV = 'video/mp4; codecs="av01.0.08M.10', late = Date.now() - localStorage.getItem('nwt-720') < 2592e6;
+    if (!late && !C.saveData && !/2g|3g/.test(C.effectiveType) && document.createElement('video').canPlayType(AV + ', mp4a.40.2"')) get.ask = navigator.mediaCapabilities.decodingInfo({ type: 'file', video: { contentType: AV + '"', width: 1920, height: 1080, bitrate: 2200000, framerate: 30 } }).then(r => { get.fine = !!(r.supported && r.smooth && (r.powerEfficient || !matchMedia('(pointer:coarse)').matches)); }).catch(() => { });
+  } catch { }
+  return get;
+})();
 /* a press on a film counts from the first moment one can see the button: it is kept here until the player is there, and the film is on its way already */
-addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'), F = {"ring":"films/let_it_ring.mp4","uncut":"films/one_night_uncut.mp4","drive":"drive/media/film.mp4","takeA":"drive/media/takeA.mp4","takeB":"drive/media/takeB.mp4","update":"update/media/driver_update.mp4"}; if (!b) return; const p = b.dataset.play, k = F[p] ? p : Object.keys(F).find(x => p.endsWith(F[x])); if (!k) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = '../' + F[k]; if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
+addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && e.target.closest && e.target.closest('[data-play]'); if (!b) return; const k = b.dataset.play; if (!FILMFILE.all[k]) return; e.preventDefault(); e.stopImmediatePropagation(); if (window.FILMDUE) return; let t = +b.dataset.t || 0; if (!b.dataset.t) try { t = JSON.parse(localStorage.getItem('nwt-at'))[k] || 0; } catch { } const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = FILMFILE(k); if (t) try { v.currentTime = t; } catch { } v.play().then(() => { if (!window.FILM) v.pause(); }).catch(() => { }); window.FILMDUE = { b, v }; document.documentElement.classList.add('film-due'); }, true);
 </script>
-<link rel="stylesheet" href="../player.css?8a7a8de6"><script src="../player.js?8a7a8de6" defer></script>
+<link rel="stylesheet" href="../player.css?4334e848"><script src="../player.js?4334e848" defer></script>
 </head>
 <body>
 <nav id="topbar" class="tb-room" aria-label="The bar / 顶栏">
   <a class="tb-back" data-back data-from='{&quot;../how/index.html&quot;:[&quot;How it works&quot;,&quot;怎么做到的&quot;],&quot;../evidence/index.html&quot;:[&quot;The record&quot;,&quot;全部记录&quot;],&quot;../programs/index.html&quot;:[&quot;The programs&quot;,&quot;全部程序&quot;]}' href="../index.html" aria-label="Back to: Main page / 返回：主页"><svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2.500 10l7.500 8" fill="none" stroke="currentColor" stroke-width="3.200"/></svg><span><span class="fx-en">Main page</span><span class="fx-zh">回主页</span></span></a>
   <a class="tb-home" href="../index.html" data-back><span class="fx-en"><i>NOBODY</i> <i>WROTE THIS</i></span><span class="fx-zh"><i>没人</i><i>写过</i></span></a>
   <span class="tb-films" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M1 0v22l18-11z" fill="currentColor"/></svg><span class="en">Films</span><span class="zh">短片</span></span>
-  <span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="../ring/index.html" data-film="ring"><span class="fx-en">LET IT RING</span><span class="fx-zh">别接</span></a><a href="../drive/index.html" data-film="drive">DRIVE</a><a href="../update/index.html" data-film="update" aria-current="page">DRIVER UPDATE</a></span>
+  <span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="../ring/index.html" data-film="ring"><span class="fx-en">LET IT RING</span><span class="fx-zh"><i>《</i>别接<i>》</i></span><small><span class="fx-en">5 min</span><span class="fx-zh">5 分钟</span></small></a><a href="../drive/index.html" data-film="drive"><span class="fx-en">DRIVE</span><span class="fx-zh"><i>《</i>DRIVE<i>》</i></span><small><span class="fx-en">6½ min</span><span class="fx-zh">6 分半</span></small></a><a href="../update/index.html" data-film="update" aria-current="page"><span class="fx-en">DRIVER UPDATE</span><span class="fx-zh"><i>《</i>DRIVER UPDATE<i>》</i></span><small><span class="fx-en">4 min</span><span class="fx-zh">4 分钟</span></small></a></span>
   <button type="button" class="tb-menu" aria-expanded="false" aria-controls="tb-more" aria-label="Menu / 菜单"><i></i><i></i><i></i></button>
   <div class="tb-more" id="tb-more">
     <p class="tb-lab"><span class="en">Three films</span><span class="zh">三部短片</span></p>
-    <span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="../ring/index.html" data-film="ring"><span class="fx-en">LET IT RING</span><span class="fx-zh">别接</span></a><a href="../drive/index.html" data-film="drive">DRIVE</a><a href="../update/index.html" data-film="update" aria-current="page">DRIVER UPDATE</a></span>
+    <span class="fx-films" role="group" aria-label="Three films 三部短片"><a href="../ring/index.html" data-film="ring"><span class="fx-en">LET IT RING</span><span class="fx-zh"><i>《</i>别接<i>》</i></span><small><span class="fx-en">5 min</span><span class="fx-zh">5 分钟</span></small></a><a href="../drive/index.html" data-film="drive"><span class="fx-en">DRIVE</span><span class="fx-zh"><i>《</i>DRIVE<i>》</i></span><small><span class="fx-en">6½ min</span><span class="fx-zh">6 分半</span></small></a><a href="../update/index.html" data-film="update" aria-current="page"><span class="fx-en">DRIVER UPDATE</span><span class="fx-zh"><i>《</i>DRIVER UPDATE<i>》</i></span><small><span class="fx-en">4 min</span><span class="fx-zh">4 分钟</span></small></a></span>
     <a href="../index.html#night" data-to="night"><span class="en">Read their minds</span><span class="zh">看他们在想什么</span><small><span class="en">Next to the video, with a map of the street</span><span class="zh">边看片子边看，还有整条街的地图</span></small></a>
     <a href="../how/index.html" data-to="how"><span class="en">How it works</span><span class="zh">怎么做到的</span><small><span class="en">For whoever wants to look under the lid</span><span class="zh">想掀开盖子看看的，走这边</span></small></a>
-    <a href="../index.html#take" data-to="take"><span class="en">Stickers</span><span class="zh">贴纸</span><small><span class="en">Cards and wallpapers, too</span><span class="zh">还有卡片和壁纸</span></small></a>
+    <a href="../index.html#take" data-to="take"><span class="en">Stickers</span><span class="zh">下载贴纸</span><small><span class="en">Cards and wallpapers, too</span><span class="zh">还有卡片和壁纸</span></small></a>
     <a class="tb-git" href="https://github.com/u7079256/nobody-wrote-this" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><b>GitHub</b><small><span class="en">The project, on GitHub</span><span class="zh">项目主页</span></small></a>
     <button type="button" class="motion" aria-pressed="true"><span class="en">Motion</span><span class="zh">动效</span></button>
   </div>
@@ -695,7 +707,7 @@ addEventListener('click', e => { const b = !window.FILM && !e.button && !(e.ctrl
 <main id="deck">
   <div class="slot" id="slot">
     <div id="film">
-      <video id="vid" preload="none" playsinline poster="media/poster.jpg" src="media/driver_update.mp4"></video>
+      <video id="vid" preload="none" playsinline poster="media/poster.jpg" src="/nobody-wrote-this-films/v0102/driver_update_1080.mp4"></video>
       <img class="still" id="still" src="media/poster.jpg" alt="">
       <div class="shade"></div>
       <span class="sb-end" data-of="#vid"><a class="fx-next" href="../ring/index.html" data-film="ring" aria-label="LET IT RING 别接" hidden><img src="../media/cab.jpg" alt="" loading="lazy"><span class="fx-tell"><small><span class="fx-en">Next film</span><span class="fx-zh">下一部</span></small><span class="fx-name fx-ring" aria-hidden="true"><span class="fx-en">LET IT <b>RING</b></span><span class="fx-zh">别<b>接</b></span></span><em><span class="fx-en">5 min</span><span class="fx-zh">5 分钟</span></em></span><i class="fx-go"><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M4 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></i></a></span>
@@ -1090,6 +1102,7 @@ words(); const m0 = /[#&]t=(\d+)(?::(\d+))?/.exec(location.hash); if (m0) { S = 
   const label = (b, en, cn) => { b.setAttribute('aria-label', /^zh/i.test(H.lang) ? cn : en); };
   for (const [sel, film, by, words] of INLINE) {
     const v = document.querySelector(sel); if (!v) continue; const box = v.parentElement, own = by && document.querySelector(by), secs = () => v.duration || +v.dataset.secs || 0;
+    if (film && window.FILMFILE) FILMFILE.ask.then(() => { const f = FILMFILE(film); if (v.paused && !v.readyState && v.networkState !== 2 && !v.src.endsWith(f)) v.src = f; });        // the sharp file, where it runs (src/player/head.html); once something of the film is there, its file stays
     v.controls = false; v.removeAttribute('controls'); Object.defineProperty(v, 'controls', { get: () => false, set() { }, configurable: true }); box.classList.add('rf-box');
     const toggle = () => { if (own) own.click(); else if (v.paused) { if (v.error) v.load(); v.play().catch(() => { }); } else v.pause(); };
     const wide = () => { const t = v.currentTime || 0; if (film && window.FILM) { v.pause(); window.FILM.open(film, { t }); return; } try { if (document.fullscreenElement) document.exitFullscreen(); else if (box.requestFullscreen) box.requestFullscreen().catch(() => { }); else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen(); } catch { } };
